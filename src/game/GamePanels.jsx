@@ -2,19 +2,93 @@ import { useEffect, useRef, useState } from "react";
 import { projects } from "../data/questProjects";
 import { profile, skills, chapters, dialogue } from "../data/villageContent";
 import { drawAvatar } from "./engine";
-const sprite = {
-  groundwork: "0116",
-  "recon-qa": "0113",
-  tenvora: "0089",
-  logiflow: "0103",
+
+const CraftsmanIcon = ({ id = "default", className = "" }) => {
+  if (id === "groundwork" || id === "desktop" || id.includes("diagnostic") || id.includes("storage")) {
+    return (
+      <svg className={"pixel-item " + className} width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="2" y="3" width="16" height="11" rx="1" fill="#20372a" stroke="#e7cb86" strokeWidth="1.5" />
+        <rect x="4" y="5" width="12" height="7" fill="#12251f" />
+        <line x1="10" y1="14" x2="10" y2="17" stroke="#e7cb86" strokeWidth="2" />
+        <line x1="6" y1="17" x2="14" y2="17" stroke="#e7cb86" strokeWidth="1.5" />
+      </svg>
+    );
+  }
+  if (id === "recon-qa" || id === "terminal" || id.includes("practice") || id.includes("test")) {
+    return (
+      <svg className={"pixel-item " + className} width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="2" y="3" width="16" height="14" rx="1" fill="#12251f" stroke="#e7cb86" strokeWidth="1.5" />
+        <path d="M5 7l3 3-3 3" stroke="#b5be78" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <line x1="10" y1="13" x2="14" y2="13" stroke="#e7cb86" strokeWidth="1.5" />
+      </svg>
+    );
+  }
+  if (id === "tenvora" || id === "ledger" || id.includes("front") || id.includes("mobile")) {
+    return (
+      <svg className={"pixel-item " + className} width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="3" y="3" width="14" height="14" rx="1" fill="#20372a" stroke="#e7cb86" strokeWidth="1.5" />
+        <line x1="7" y1="3" x2="7" y2="17" stroke="#a58161" strokeWidth="1.5" />
+        <line x1="10" y1="7" x2="14" y2="7" stroke="#d5d8a4" strokeWidth="1.2" />
+        <line x1="10" y1="10" x2="14" y2="10" stroke="#d5d8a4" strokeWidth="1.2" />
+        <line x1="10" y1="13" x2="13" y2="13" stroke="#e7cb86" strokeWidth="1.2" />
+      </svg>
+    );
+  }
+  if (id === "logiflow" || id === "freight" || id.includes("back") || id.includes("distrib")) {
+    return (
+      <svg className={"pixel-item " + className} width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="2" y="5" width="11" height="9" fill="#20372a" stroke="#e7cb86" strokeWidth="1.5" />
+        <path d="M13 8h3l2 3v3h-5V8z" fill="#304b35" stroke="#e7cb86" strokeWidth="1.5" />
+        <circle cx="5.5" cy="15.5" r="1.5" fill="#e7cb86" />
+        <circle cx="15.5" cy="15.5" r="1.5" fill="#e7cb86" />
+      </svg>
+    );
+  }
+  if (id === "resume" || id === "scroll") {
+    return (
+      <svg className={"pixel-item " + className} width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="4" y="2" width="12" height="16" rx="1" fill="#20372a" stroke="#e7cb86" strokeWidth="1.5" />
+        <line x1="7" y1="6" x2="13" y2="6" stroke="#e7cb86" strokeWidth="1.2" />
+        <line x1="7" y1="9" x2="13" y2="9" stroke="#d5d8a4" strokeWidth="1.2" />
+        <line x1="7" y1="12" x2="11" y2="12" stroke="#d5d8a4" strokeWidth="1.2" />
+      </svg>
+    );
+  }
+  return (
+    <svg className={"pixel-item " + className} width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <rect x="3" y="4" width="14" height="5" rx="1" fill="#20372a" stroke="#e7cb86" strokeWidth="1.2" />
+      <rect x="3" y="11" width="14" height="5" rx="1" fill="#20372a" stroke="#e7cb86" strokeWidth="1.2" />
+      <circle cx="6" cy="6.5" r="1" fill="#b5be78" />
+      <circle cx="6" cy="13.5" r="1" fill="#b5be78" />
+    </svg>
+  );
 };
-const Item = ({ id = "0089", className = "" }) => (
-  <img
-    className={"pixel-item " + className}
-    src={"/styles/rpg/dungeon/tile_" + id + ".png"}
-    alt=""
-  />
-);
+
+const PixelArrowIcon = ({ download = false }) =>
+  download ? (
+    <svg
+      className="pixel-inline-icon"
+      width="11"
+      height="11"
+      viewBox="0 0 11 11"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M5 1h1v6H5V1zm-2 4h1v1H3V5zm4 0h1v1H7V5zM4 6h1v1H4V6zm2 0h1v1H6V6zM2 9h7v1H2V9z" />
+    </svg>
+  ) : (
+    <svg
+      className="pixel-inline-icon"
+      width="11"
+      height="11"
+      viewBox="0 0 11 11"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M4 2h5v5H8V4H6V3H4V2zm3 2h1v1H7V4zM6 5h1v1H6V5zM5 6h1v1H5V6zM4 7h1v1H4V7zM3 8h1v1H3V8z" />
+    </svg>
+  );
+
 const Link = ({ href, children, primary = false, download = false }) => (
   <a
     className={primary ? "pixel-button primary-action" : "real-link"}
@@ -23,78 +97,114 @@ const Link = ({ href, children, primary = false, download = false }) => (
     rel="noreferrer"
     download={download || undefined}
   >
-    {children}
-    {download ? " ↓" : " ↗"}
+    <span>{children}</span>
+    <PixelArrowIcon download={download} />
   </a>
 );
-function Portrait({ expression }) {
+
+function Portrait() {
   const canvas = useRef(null);
   useEffect(() => {
     const ctx = canvas.current.getContext("2d");
+    ctx.imageSmoothingEnabled = false;
     ctx.clearRect(0, 0, 32, 32);
-    drawAvatar(ctx, 8, 26, "down", 0, expression);
-  }, [expression]);
+    const img = new Image();
+    img.src = "/styles/rpg/dungeon/tiles.png";
+    const draw = () => {
+      // Tile 86 (Kenney Craftsman Engineer) scaled 2x to 32x32
+      ctx.drawImage(img, 2 * 16, 7 * 16, 16, 16, 0, 0, 32, 32);
+    };
+    img.onload = draw;
+    if (img.complete && img.naturalWidth > 0) draw();
+  }, []);
   return (
     <canvas
       width="32"
       height="32"
       ref={canvas}
       className="portrait"
-      aria-label={"Nhân, " + expression + " expression"}
+      aria-label="Nhân, Craftsman Software Engineer"
       role="img"
     />
   );
 }
+
 function Conversation({ id, onClose, onSelect, onBlip }) {
   const lines = dialogue[id],
     [line, setLine] = useState(0),
     [count, setCount] = useState(0);
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const skip=useRef(false);
+  const skip = useRef(false);
   const current = lines[line],
     finished = reduced || count >= current.text.length;
+
   useEffect(() => {
-    skip.current=false;
+    skip.current = false;
     setCount(reduced ? current.text.length : 0);
     if (reduced) return;
     let n = 0;
     const interval = setInterval(() => {
-      if(skip.current){clearInterval(interval);return;}
+      if (skip.current) {
+        clearInterval(interval);
+        return;
+      }
       n++;
       setCount(n);
       if (n % 3 === 0) onBlip?.();
       if (n >= current.text.length) clearInterval(interval);
-    }, 28);
+    }, 24);
     return () => clearInterval(interval);
   }, [line, id]);
+
   function next() {
     if (!finished) {
-      skip.current=true;
+      skip.current = true;
       setCount(current.text.length);
       return;
     }
     setLine((n) => Math.min(lines.length - 1, n + 1));
   }
+
+  const isLastLine = line >= lines.length - 1;
+
   return (
     <div className="conversation">
-      <Portrait expression={current.face} />
-      <div>
-        <p className="micro">NHÂN</p>
-        <p className="spoken-line" aria-hidden="true">
-          {current.text.slice(0, reduced ? current.text.length : count)}
-          <span className={!finished ? "text-cursor" : ""} />
-        </p>
+      <div className="portrait-column">
+        <Portrait expression={current.face} />
+        <span className="line-progress">
+          {line + 1} / {lines.length}
+        </span>
+      </div>
+      <div className="conversation-body">
+        <p className="micro">NHÂN · SOFTWARE ENGINEER</p>
+        <div className="spoken-line-box">
+          <p className="spoken-line-ghost" aria-hidden="true">
+            {current.text}
+          </p>
+          <p className="spoken-line" aria-hidden="true">
+            {current.text.slice(0, reduced ? current.text.length : count)}
+            <span className={!finished ? "text-cursor" : ""} />
+          </p>
+        </div>
         <p className="screen-reader" aria-live="polite">
           {current.text}
         </p>
         <div className="dialog-choices">
-          {line < lines.length - 1 || !finished ? (
+          {!isLastLine ? (
             <button
               data-autofocus
               className="pixel-button primary-action"
               onClick={next}
             >
-              {finished ? "Continue →" : "Finish line"}
+              Continue →
+            </button>
+          ) : !finished ? (
+            <button
+              data-autofocus
+              className="pixel-button primary-action"
+              onClick={next}
+            >
+              Continue →
             </button>
           ) : (
             <>
@@ -120,6 +230,7 @@ function Conversation({ id, onClose, onSelect, onBlip }) {
     </div>
   );
 }
+
 function ProjectCard({ project }) {
   const [shot, setShot] = useState(0),
     [copied, setCopied] = useState(false);
@@ -143,22 +254,21 @@ function ProjectCard({ project }) {
           ))}
         </div>
         <div className="equipped-tools" aria-label="Tech stack">
-          {project.stack.map((tool, i) => (
-            <span key={tool}>
-              <Item id={["0116", "0113", "0089", "0103"][i % 4]} />
+          {project.stack.map((tool) => (
+            <span key={tool} className="tech-chip">
               {tool}
             </span>
           ))}
         </div>
         <p className="project-role">{project.role}</p>
-        <details className="implementation">
-          <summary>Behind the build</summary>
+        <details className="implementation" open>
+          <summary>Architecture &amp; Engineering Details</summary>
           <ul>
             {project.features.map((f) => (
               <li key={f}>{f}</li>
             ))}
           </ul>
-          <p>{project.note}</p>
+          <p className="implementation-note">{project.note}</p>
         </details>
         {project.command && (
           <button
@@ -174,7 +284,7 @@ function ProjectCard({ project }) {
               }
             }}
           >
-            <code>{project.command}</code>
+            <code>$ {project.command}</code>
             <span>{copied ? "Copied" : "Copy"}</span>
           </button>
         )}
@@ -197,28 +307,42 @@ function ProjectCard({ project }) {
             ))}
           </div>
         )}
-        <img
-          className={
-            "project-capture " +
-            (project.images[shot].format === "phone" ? "mobile-capture" : "")
-          }
-          src={project.images[shot].image}
-          alt={project.images[shot].title}
-        />
+        <figure className="capture-frame">
+          <img
+            className={
+              "project-capture " +
+              (project.images[shot].format === "phone" ? "mobile-capture" : "")
+            }
+            src={project.images[shot].image}
+            alt={project.images[shot].title}
+          />
+          {project.images[shot].caption && (
+            <figcaption className="capture-caption">
+              {project.images[shot].caption}
+            </figcaption>
+          )}
+        </figure>
       </div>
     </div>
   );
 }
+
 function Inventory({ onSelect }) {
   return (
     <div className="inventory-grid">
       {skills.map((s) => (
         <section key={s.name}>
           <div className="inventory-title">
-            <Item id={s.icon} />
+            <CraftsmanIcon id={s.name.toLowerCase()} />
             <h3>{s.name}</h3>
           </div>
-          <p>{s.tools.join(" · ")}</p>
+          <div className="inventory-tools-list">
+            {s.tools.map((t) => (
+              <span key={t} className="tech-chip">
+                {t}
+              </span>
+            ))}
+          </div>
           <div
             className="proof-pips"
             aria-label={"Applied in " + s.proof.length + " projects"}
@@ -236,7 +360,7 @@ function Inventory({ onSelect }) {
                   onSelect(projects.find((p) => p.title === title).id)
                 }
               >
-                {title}
+                {title} →
               </button>
             ))}
           </div>
@@ -245,6 +369,7 @@ function Inventory({ onSelect }) {
     </div>
   );
 }
+
 function ChapterBook() {
   const [page, setPage] = useState(0),
     c = chapters[page];
@@ -291,6 +416,7 @@ function ChapterBook() {
     </div>
   );
 }
+
 export default function GamePanel({ id, onClose, onSelect, onBlip, visited }) {
   const ref = useRef(null),
     previous = useRef(document.activeElement);
@@ -342,7 +468,7 @@ export default function GamePanel({ id, onClose, onSelect, onBlip, visited }) {
     >
       <header className="dialog-header">
         <div className="dialog-heading">
-          {project && <Item id={sprite[project.id]} />}
+          {project && <CraftsmanIcon id={project.id} />}
           <h2 id="dialog-title">{title}</h2>
         </div>
         <button
@@ -385,7 +511,7 @@ export default function GamePanel({ id, onClose, onSelect, onBlip, visited }) {
       )}{" "}
       {id === "resume" && (
         <div className="scroll-content">
-          <Item id="0089" />
+          <CraftsmanIcon id="resume" />
           <p>
             Skills, projects, education.
             <br />
@@ -400,15 +526,22 @@ export default function GamePanel({ id, onClose, onSelect, onBlip, visited }) {
         <div className="journal-pages">
           {projects.map((p) => (
             <button key={p.id} onClick={() => onSelect(p.id)}>
-              <Item id={sprite[p.id]} />
+              <CraftsmanIcon id={p.id} />
               <div>
-                <span className="micro">
+                <span
+                  className={
+                    "micro " +
+                    (visited?.includes(p.id)
+                      ? "status-discovered"
+                      : "status-unexplored")
+                  }
+                >
                   {visited?.includes(p.id) ? "DISCOVERED" : "UNEXPLORED"}
                 </span>
                 <h3>{p.title}</h3>
                 <p>{p.summary}</p>
               </div>
-              <span>→</span>
+              <span className="journal-arrow" aria-hidden="true">→</span>
             </button>
           ))}
         </div>

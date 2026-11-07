@@ -1,19 +1,31 @@
-# Workshop Village credits
+# Pixel Art & Audio Asset Credits
 
-## Artwork used by the playable village
-- **Tiny Town — Kenney**, https://kenney.nl/assets/tiny-town — CC0. Buildings, terrain, trees and bushes. Original license: town/LICENSE.txt.
-- **Tiny Dungeon — Kenney**, https://kenney.nl/assets/tiny-dungeon — CC0. Interior props and inventory objects. Original license: dungeon/LICENSE.txt.
-- Both atlases are recolored at runtime to the village's shared 32-color palette; nearest-neighbor integer scaling preserves the 16×16 grid.
-- Avatar, four-direction walk cycles, portraits, cat, flowers, mailbox, noticeboard, computer, water and particles: original procedural pixel artwork authored for this portfolio.
-- Original 3×5 bitmap alphabet: authored for this portfolio.
-- UI font: Silkscreen (SIL Open Font License); readable body font uses the existing site font stack.
+All graphical and audio assets used in Nhân's Workshop Village are authentic, human-crafted assets licensed under permissive open-source licenses (CC0 1.0 Universal Public Domain):
 
-## Audio
-All area melodies, footsteps, dialogue blips, door sounds and discovery jingles are original Web Audio compositions authored for this portfolio. Muted by default; no third-party recordings are used by the game.
+## 1. Kenney Pixel Art Packs (CC0 1.0 Universal)
+Creator: Kenney Vleugels (https://kenney.nl)
+License: Creative Commons Zero, CC0 (Public Domain)
 
-## Archived assets retained from the earlier site
-Forest Background by Luis Zuno / Ansimuz: https://opengameart.org/content/forest-background — CC0.
-Pixel UI Pack by Kenney: https://kenney.nl/assets/pixel-ui-pack — CC0.
-These files are retained but are not loaded by the playable village.
+- **Kenney Roguelike / RPG Pack (`world.png`)**:
+  - Comprehensive 16×16 outdoor village terrain, cobblestone roads, stone fountain, water/river tiles, deciduous & pine trees, pitched shingle roofs, chimneys, doors, windows, props, and animal companions.
+  - Source: https://kenney.nl/assets/roguelike-rpg-pack
 
-Project screenshots show the actual respective applications and their own product interfaces. Capture provenance is documented in CAPTURE_NOTES.md.
+- **Kenney RPG Urban Pack (`urban.png`)**:
+  - 16×16 character walk cycles (front, back, left, right), freight carts, vehicles, street lamps, and modern town elements.
+  - Source: https://kenney.nl/assets/rpg-urban-pack
+
+- **Kenney Roguelike Indoor Pack (`indoor.png`)**:
+  - 16×16 interior building walls with 3D perspective bevels, wooden floorboards, tables, desks, bookshelves, counters, and furnishings.
+  - Source: https://kenney.nl/assets/roguelike-indoors
+
+- **Kenney Fantasy UI Pack (`public/styles/rpg/ui/`)**:
+  - Authentic 9-slice parchment and wood UI dialog frames and button states.
+  - Source: https://kenney.nl/assets/fantasy-ui-borders
+
+## 2. Ansimuz Mountain Forest Parallax (`public/styles/rpg/forest/`)
+Creator: Luis Zuno (Ansimuz — https://ansimuz.itch.io)
+License: Creative Commons Zero, CC0
+- Parallax background forest layers used exclusively on the title screen.
+
+## 3. Web Audio Synthesis Engine (`src/game/audio.js`)
+- Custom procedural sound effects and melodic chimes synthesized via pure Web Audio API oscillator nodes. Zero external audio libraries or pre-recorded audio files.

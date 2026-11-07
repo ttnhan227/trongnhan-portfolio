@@ -34,22 +34,26 @@ export const PALETTE = [
   "#868d83",
   "#616d68",
 ];
+
 export const BUILDINGS = [
-  { id: "groundwork", name: "Groundwork library", x: 5, y: 6, roof: 48 },
-  { id: "recon-qa", name: "Recon workshop", x: 23, y: 6, roof: 52 },
-  { id: "about", name: "Nhân’s workshop", x: 14, y: 12, roof: 48 },
-  { id: "tenvora", name: "Tenvora shop", x: 5, y: 20, roof: 52 },
-  { id: "logiflow", name: "LogiFlow station", x: 23, y: 20, roof: 48 },
+  { id: "groundwork", name: "Groundwork Library", x: 6, y: 5, w: 5, h: 4, doorX: 8, doorY: 9, roof: "slate", wall: 17 },
+  { id: "recon-qa", name: "Recon Workshop", x: 21, y: 5, w: 5, h: 4, doorX: 23, doorY: 9, roof: "slate", wall: 34 },
+  { id: "about", name: "Nhân’s Workshop", x: 13, y: 8, w: 6, h: 4, doorX: 16, doorY: 12, roof: "terracotta", wall: 34 },
+  { id: "tenvora", name: "Tenvora Shop", x: 6, y: 18, w: 5, h: 4, doorX: 8, doorY: 22, roof: "terracotta", wall: 34 },
+  { id: "logiflow", name: "LogiFlow Station", x: 21, y: 18, w: 5, h: 4, doorX: 23, doorY: 22, roof: "slate", wall: 17 },
 ];
+
 export const ROOM_NAMES = {
   village: "Workshop Village",
-  about: "Nhân’s workshop",
-  groundwork: "Groundwork library",
-  "recon-qa": "Recon testing room",
-  tenvora: "Tenvora shop",
-  logiflow: "LogiFlow dispatch room",
+  about: "Nhân’s Workshop",
+  groundwork: "Groundwork Library",
+  "recon-qa": "Recon Testing Room",
+  tenvora: "Tenvora Shop",
+  logiflow: "LogiFlow Dispatch Room",
 };
-export const spawn = { x: 18.5 * TILE, y: 28 * TILE };
+
+export const spawn = { x: 15.5 * TILE, y: 28 * TILE };
+
 const entity = (id, name, x, y, type = "content") => ({
   id,
   name,
@@ -57,6 +61,7 @@ const entity = (id, name, x, y, type = "content") => ({
   y: y * TILE,
   type,
 });
+
 export function createScene(id = "village") {
   if (id !== "village") {
     const project = id !== "about";
@@ -99,54 +104,113 @@ export function createScene(id = "village") {
       paths: new Set(),
     };
   }
+
+  // 1. Organic, Interconnected Village Road Network
   const paths = new Set();
   const road = (x, y, w, h) => {
     for (let j = y; j < y + h; j++)
       for (let i = x; i < x + w; i++) paths.add(i + "," + j);
   };
-  road(7, 9, 20, 2);
-  road(7, 23, 20, 2);
-  road(7, 9, 2, 16);
-  road(25, 9, 2, 16);
-  road(18, 9, 2, 21);
-  road(7, 16, 20, 2);
-  road(16, 15, 4, 2);
-  road(11, 27, 9, 2);
-  road(3, 3, 3, 1);
-  road(5, 3, 1, 6);
+
+  // South High Street (welcomes player north from spawn into Central Plaza)
+  road(15, 17, 2, 14);
+
+  // Grand Central Plaza (x: 12..19, y: 13..17)
+  road(12, 13, 8, 5);
+
+  // Workshop Approach (x: 15..16, y: 12)
+  road(15, 12, 2, 1);
+
+  // West Market Street (connecting Central Plaza west to Tenvora Market Quarter)
+  road(8, 16, 5, 2);
+  road(8, 18, 2, 5);
+
+  // East Logistics Way (connecting Central Plaza east to LogiFlow Cargo Bay)
+  road(19, 16, 5, 2);
+  road(22, 18, 2, 5);
+
+  // Northwest Scholar's Walk (connecting Central Plaza north to Groundwork Archive)
+  road(8, 13, 5, 2);
+  road(8, 9, 2, 5);
+
+  // Northeast Lakeside Promenade (connecting Central Plaza north over bridge to Recon QA)
+  road(19, 13, 4, 2);
+  road(22, 9, 2, 5);
+
+  // Secret woodland trail to old terminal (x: 3..4, y: 3..5)
+  road(4, 4, 1, 4);
+  road(3, 4, 2, 1);
+
+  // 2. Hand-Crafted Lush Forest Borders & Natural Groves
   const trees = [];
-  for (let y = 1; y < 31; y += 2)
-    for (let x = 1; x < 31; x += 2) {
-      const border = x < 3 || x > 28 || y < 3 || y > 29;
-      const grove =
-        (x >= 10 && x <= 13 && y >= 3 && y <= 7) ||
-        (x >= 3 && x <= 5 && y >= 12 && y <= 17) ||
-        (x >= 21 && x <= 23 && y >= 12 && y <= 16) ||
-        (x >= 10 && x <= 13 && y >= 20 && y <= 23);
-      if ((border || grove) && !paths.has(x + "," + y) && !(x >= 23 && y < 7))
-        trees.push({ x, y });
+  const addTree = (x, y, kind = "green") => {
+    if (!paths.has(x + "," + y) && !paths.has(x + "," + (y + 1))) {
+      trees.push({ x, y, kind });
     }
+  };
+
+  // Dense Northern Forest Border
+  for (let x = 1; x < 31; x += 2) {
+    if (x < 12 || x > 19) addTree(x, 1, x % 4 === 1 ? "pine" : "green");
+  }
+
+  // Western Woodland Border
+  for (let y = 3; y < 29; y += 2) {
+    if (y < 17 || y > 23) addTree(1, y, y % 4 === 3 ? "autumn" : "green");
+  }
+
+  // Eastern Forest Border
+  for (let y = 12; y < 29; y += 2) {
+    addTree(29, y, y % 4 === 0 ? "pine" : "green");
+  }
+
+  // Southern Border Groves
+  for (let x = 1; x <= 13; x += 2) addTree(x, 29, "green");
+  for (let x = 18; x <= 29; x += 2) addTree(x, 29, "green");
+
+  // Interior natural groves
+  addTree(3, 11, "green");
+  addTree(4, 13, "pine");
+  addTree(27, 13, "pine");
+  addTree(28, 15, "green");
+
+  // Building & Prop Obstacles
   const obstacles = [
-    ...BUILDINGS.map((b) => ({ x: b.x * TILE, y: b.y * TILE, w: 48, h: 48 })),
+    // Buildings (solid roof and walls, clear doorway)
+    ...BUILDINGS.map((b) => ({
+      x: b.x * TILE,
+      y: b.y * TILE,
+      w: b.w * TILE,
+      h: (b.h - 0.2) * TILE,
+    })),
+    // Multi-tile Trees
     ...trees.map((t) => ({
       x: t.x * TILE + 3,
       y: t.y * TILE + 7,
       w: 10,
       h: 21,
     })),
-    { x: 24 * TILE, y: 2 * TILE, w: 5 * TILE, h: 4 * TILE },
+    // Central Plaza Fountain Obstacle (32x32, x: 15..16, y: 14..15)
+    { x: 15 * TILE, y: 14 * TILE, w: 32, h: 32 },
+    // Northeast River Water Obstacle (North of bridge at y: 9)
+    { x: 20 * TILE, y: 0 * TILE, w: 4 * TILE, h: 8.8 * TILE },
+    // Northeast Lake Water Obstacle (South of bridge at y: 9)
+    { x: 20 * TILE, y: 10.2 * TILE, w: 4 * TILE, h: 3 * TILE },
   ];
+
   const entities = BUILDINGS.map((b) => ({
-    ...entity(b.id, b.name, b.x + 2.5, b.y + 3.4, "door"),
+    ...entity(b.id, b.name, b.doorX, b.doorY, "door"),
     building: b,
   }));
   entities.push(
-    entity("experience", "Read the noticeboard", 12.5, 26, "board"),
-    entity("contact", "Open the mailbox", 20.5, 27, "mailbox"),
-    entity("secret", "Inspect the old computer", 3.5, 3.6, "secret"),
+    entity("experience", "Read the noticeboard", 14, 17, "board"),
+    entity("contact", "Open the mailbox", 17.5, 17, "mailbox"),
+    entity("secret", "Inspect the old computer", 3.5, 3.5, "secret"),
   );
+
   return { id, width: 32, height: 32, paths, trees, obstacles, entities };
 }
+
 export function blocked(scene, x, y) {
   const r = 3;
   if (
@@ -160,6 +224,7 @@ export function blocked(scene, x, y) {
     (o) => x + r > o.x && x - r < o.x + o.w && y + 1 > o.y && y - r < o.y + o.h,
   );
 }
+
 // Breadth-first paths cannot cross solid tiles; taps never teleport the player.
 export function findPath(scene, start, target) {
   const key = (x, y) => x + "," + y;

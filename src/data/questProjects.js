@@ -23,7 +23,7 @@ export const projects = [
     images: [
       {
         image: "/styles/projects/groundwork/groundwork-in-action.gif",
-        title: "Groundwork in Action",
+        title: "Overview",
         caption:
           "Native WinUI 3 desktop utility in action: storage space maps, Storage Sense cleanup, and hardware diagnostics.",
       },
@@ -35,19 +35,19 @@ export const projects = [
       },
       {
         image: "/styles/projects/groundwork/groundwork-hardware.png",
-        title: "Hardware Diagnostics",
+        title: "Diagnostics",
         caption:
           "Live CPU topology, dual GPU metrics, RAM SPD timings, motherboard firmware, and signed drivers.",
       },
       {
         image: "/styles/projects/groundwork/groundwork-cleanup.png",
-        title: "Storage Sense Cleanup",
+        title: "Storage Sense",
         caption:
           "Dynamic reclaimable space calculation, expandable file accordions, and Recycle Bin safety protections.",
       },
       {
         image: "/styles/projects/groundwork/groundwork-apps.png",
-        title: "Application Leftover Cleaner",
+        title: "Clean Uninstaller",
         caption:
           "Catalog desktop and Store apps sorted by size, run official uninstallers, and clean residual AppData traces.",
       },
@@ -110,15 +110,9 @@ export const projects = [
     live: "https://tenvora-client.onrender.com/",
     images: [
       {
-        image: "/styles/projects/tenvora/tenvora-in-action.gif",
-        title: "Tenvora in Action",
-        caption: "Interactive ledger walkthrough: live sales, real-time debt tracking, and AI Copilot business assistant.",
-      },
-      {
-        image: "/styles/projects/tenvora/tenvora-mobile-demo.gif",
-        title: "Mobile Companion in Action",
-        format: "phone",
-        caption: "Fast 5-second counter sales, mobile receivables, and grounded AI Copilot.",
+        image: "/styles/projects/tenvora/tenvora-dashboard.png",
+        title: "Bilingual Ledger & Analytics",
+        caption: "Bilingual business ledger: live sales, real-time debt tracking, and transaction analytics.",
       },
       {
         image: "/styles/projects/tenvora/fresh/sales.png",
@@ -130,6 +124,11 @@ export const projects = [
         title: "Mobile sales ledger",
         format: "phone",
         caption: "The Flutter companion: invoices, payments and outstanding balances.",
+      },
+      {
+        image: "/styles/projects/tenvora/tenvora-in-action.gif",
+        title: "Tenvora Walkthrough Demo",
+        caption: "Interactive ledger walkthrough: live sales, real-time debt tracking, and AI Copilot business assistant.",
       },
     ],
     downloads: [
