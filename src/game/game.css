@@ -361,8 +361,26 @@ h1, h2, h3, h4, p {
 .hud-location {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   min-width: 0;
+}
+
+.hud-portrait-frame {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  padding: 5px;
+  background: url('/styles/village/ui/FacesetBox.png') center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+
+.hud-portrait-img {
+  width: 34px;
+  height: 34px;
+  image-rendering: pixelated;
+  display: block;
 }
 
 .hud-titles {
@@ -448,33 +466,43 @@ h1, h2, h3, h4, p {
 .game-viewport {
   position: relative;
   line-height: 0;
-  border: 3px solid #62804d;
-  outline: 2px solid #0d1d17;
-  box-shadow: 5px 5px #0d1d17;
-  width: fit-content;
+  border: 10px solid transparent;
+  border-image: url('/styles/rpg/ui/brown.png') 6 stretch;
+  background-color: #12251f;
+  background-clip: padding-box;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.58);
+  width: min(768px, calc(100vw - 40px));
+  aspect-ratio: 4 / 3;
   margin: auto;
   max-width: 100%;
-  background: #12251f;
+  overflow: hidden;
+}
+
+.phaser-stage {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
 }
 
 .game-canvas {
   display: block;
-  width: 960px;
-  height: 720px;
+  width: 100% !important;
+  height: 100% !important;
   max-width: 100%;
   image-rendering: pixelated;
+  image-rendering: crisp-edges;
   touch-action: none;
   cursor: crosshair;
 }
 
-/* Unified Bottom Control & Status Dock */
+/* Unified Bottom RPG Hotbar & Control Dock */
 .game-dock {
-  display: grid;
-  grid-template-columns: 1fr auto auto;
-  align-items: center;
-  gap: 16px;
-  padding: 6px 12px;
-  background-color: #162b22;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 12px;
+  background-color: #211913;
   background-clip: padding-box;
   border: 8px solid transparent;
   border-image: url('/styles/rpg/ui/brown.png') 6 stretch;
@@ -482,13 +510,66 @@ h1, h2, h3, h4, p {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
 }
 
+.rpg-hotbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.hotbar-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 10px;
+  min-height: 42px;
+  border: 6px solid transparent;
+  border-image: url('/styles/rpg/ui/brown.png') 6 stretch;
+  background-color: #2b1e15;
+  background-clip: padding-box;
+  image-rendering: pixelated;
+  font: 10px 'Silkscreen', monospace;
+  color: var(--cream);
+  transition: filter 0.12s ease, transform 0.1s ease;
+}
+
+.hotbar-slot:hover {
+  filter: brightness(1.1);
+}
+
+.hotbar-slot:active,
+.hotbar-slot[aria-pressed="true"] {
+  border-image-source: url('/styles/rpg/ui/brown_pressed.png');
+  background-color: #3c291c;
+  color: var(--gold);
+}
+
+.hotbar-slot.hotbar-primary {
+  border-image: url('/styles/rpg/ui/tan.png') 6 fill stretch;
+  background-color: transparent;
+  color: #24160d;
+  font-weight: 700;
+}
+
+.hotbar-icon {
+  width: 20px;
+  height: 20px;
+  image-rendering: pixelated;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
 .game-caption {
   display: flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 10px;
   font-size: 12.5px;
-  color: #d5d8a4;
-  min-height: 28px;
+  color: #dfd2b0;
+  min-height: 24px;
 }
 
 .caption-near {
@@ -496,9 +577,14 @@ h1, h2, h3, h4, p {
   color: #e7cb86;
 }
 
+.game-controls {
+  display: flex;
+  justify-content: center;
+}
+
 .game-controls p {
   font-size: 11px;
-  color: #b5be78;
+  color: #c9b78a;
   margin: 0;
   white-space: nowrap;
 }
@@ -1727,8 +1813,33 @@ h1, h2, h3, h4, p {
   }
   .hud-actions {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 5px;
+  }
+  .game-viewport {
+    width: 100%;
+    border-width: 6px;
+  }
+  .rpg-hotbar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .rpg-hotbar .hotbar-portfolio {
+    grid-column: 1 / -1;
+  }
+  .hotbar-slot {
+    font-size: 9px;
+    padding: 5px 6px;
+  }
+  .hud-portrait-frame {
+    width: 38px;
+    height: 38px;
+    padding: 4px;
+  }
+  .hud-portrait-img {
+    width: 28px;
+    height: 28px;
   }
   .hud-actions button,
   .hud-actions a {

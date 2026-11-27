@@ -63,7 +63,6 @@ export default function VillageApp() {
     document.title = titles[mode] || "Tran Trong Nhan — Software Engineer";
   }, [mode]);
 
-  // Handle URL hash changes & browser back/forward buttons
   useEffect(() => {
     const handleHash = () => {
       const hash = window.location.hash;
@@ -142,7 +141,6 @@ export default function VillageApp() {
   if (mode === "title") {
     return (
       <main className="title-screen">
-        {/* Authentic Ansimuz Pixel-Art Parallax Forest Background */}
         <div className="title-art" aria-hidden="true">
           <div className="forest-layer forest-back" />
           <div className="forest-layer forest-middle" />
@@ -171,10 +169,17 @@ export default function VillageApp() {
               An interactive 16-bit village showcasing four software engineering builds.
             </p>
             <div className="title-menu">
-              <button className="ui-btn-parchment primary-action" onClick={() => start(false)}>
+              <button
+                className="ui-btn-parchment primary-action"
+                onClick={() => start(false)}
+              >
                 New game
               </button>
-              <button className="ui-btn-wood" onClick={() => start(true)} disabled={!save}>
+              <button
+                className="ui-btn-wood"
+                onClick={() => start(true)}
+                disabled={!save}
+              >
                 Continue
               </button>
               <a className="ui-btn-wood" href="#portfolio" onClick={toList}>
@@ -202,8 +207,18 @@ export default function VillageApp() {
   return (
     <main className="village-screen">
       <div className={"game-shell" + (crt ? " crt-on" : "")}>
+        {/* Top-Left Portrait + Status HUD */}
         <header className="game-hud">
           <div className="hud-location">
+            <div className="hud-portrait-frame" aria-hidden="true">
+              <img
+                src="/styles/village/sprites/VillagerFace.png"
+                alt=""
+                width="38"
+                height="38"
+                className="hud-portrait-img"
+              />
+            </div>
             <MiniMap state={state} />
             <div className="hud-titles">
               <span className="micro">NHÂN’S WORKSHOP VILLAGE</span>
@@ -218,30 +233,8 @@ export default function VillageApp() {
               </div>
             </div>
           </div>
+
           <div className="hud-actions">
-            <button
-              className="hud-btn hud-journal-btn"
-              onClick={() => setPanel("journal")}
-            >
-              Journal
-            </button>
-            <button
-              className="hud-btn"
-              aria-pressed={sound}
-              onClick={async () => {
-                try {
-                  await audio.current.enable(!sound);
-                  setSound(!sound);
-                } catch {
-                  achievement(
-                    "Sound unavailable",
-                    "You can keep exploring quietly."
-                  );
-                }
-              }}
-            >
-              {sound ? "Sound on" : "Sound off"}
-            </button>
             <button
               className="hud-btn"
               onClick={() => setNight((v) => !v)}
@@ -249,18 +242,26 @@ export default function VillageApp() {
             >
               {night ? "Night" : "Day"}
             </button>
-            <a
-              className="hud-btn hud-portfolio-link"
-              href="#portfolio"
-              onClick={toList}
+            <button
+              className="hud-btn"
+              onClick={() => setCrt((v) => !v)}
+              aria-pressed={crt}
             >
-              Portfolio list
-            </a>
+              CRT
+            </button>
+            <button className="hud-btn" onClick={toTitle}>
+              Title
+            </button>
           </div>
         </header>
 
         <Suspense
-          fallback={<div className="world-loading">Opening the village…</div>}
+          fallback={
+            <div className="world-loading" role="status">
+              <span>Opening the village…</span>
+              <progress />
+            </div>
+          }
         >
           <CanvasGame
             save={initialSave}
@@ -277,19 +278,100 @@ export default function VillageApp() {
           />
         </Suspense>
 
+        {/* Bottom RPG Hotbar + Context Status + Touch Controls */}
         <footer className="game-dock">
           <div className="game-caption" role="status">
             <span className={state?.near ? "caption-near" : ""}>
               {state?.near
                 ? `[E] ${state.near.name}`
-                : "Walk north to Nhân’s workshop, or tap any building to explore."}
+                : "Walk north to Nhân’s workshop, or click any building to explore."}
             </span>
           </div>
 
+          <nav className="rpg-hotbar" aria-label="Village quick actions">
+            <button
+              className="hotbar-slot hotbar-primary"
+              onClick={() => setPanel("journal")}
+            >
+              <img
+                src="/styles/icons/32x32/13.png"
+                alt=""
+                width="20"
+                height="20"
+                className="hotbar-icon"
+              />
+              <span>Journal</span>
+            </button>
+            <button
+              className="hotbar-slot"
+              onClick={() => setPanel("groundwork")}
+            >
+              <img
+                src="/styles/icons/32x32/29.png"
+                alt=""
+                width="20"
+                height="20"
+                className="hotbar-icon"
+              />
+              <span>Projects</span>
+            </button>
+            <button
+              className="hotbar-slot"
+              onClick={() => setPanel("skills")}
+            >
+              <img
+                src="/styles/icons/32x32/11.png"
+                alt=""
+                width="20"
+                height="20"
+                className="hotbar-icon"
+              />
+              <span>Skills</span>
+            </button>
+            <button
+              className="hotbar-slot"
+              aria-pressed={sound}
+              onClick={async () => {
+                try {
+                  await audio.current.enable(!sound);
+                  setSound(!sound);
+                } catch {
+                  achievement(
+                    "Sound unavailable",
+                    "You can keep exploring quietly.",
+                  );
+                }
+              }}
+            >
+              <img
+                src="/styles/icons/32x32/16.png"
+                alt=""
+                width="20"
+                height="20"
+                className="hotbar-icon"
+              />
+              <span>{sound ? "Audio on" : "Audio"}</span>
+            </button>
+            <a
+              className="hotbar-slot hotbar-portfolio"
+              href="#portfolio"
+              onClick={toList}
+            >
+              <img
+                src="/styles/icons/32x32/1.png"
+                alt=""
+                width="20"
+                height="20"
+                className="hotbar-icon"
+              />
+              <span>Portfolio list</span>
+            </a>
+          </nav>
+
           <div className="game-controls">
             <p className="desktop-key-hints">
-              <kbd>WASD</kbd> / <kbd>↑↓←→</kbd> move · <kbd>E</kbd> /{" "}
-              <kbd>Space</kbd> interact · click to walk
+              <kbd>WASD</kbd>/<kbd>↑↓←→</kbd> move · <kbd>E</kbd>/<kbd>Space</kbd>{" "}
+              interact · click to walk
             </p>
             <div
               className="dpad"
@@ -329,16 +411,6 @@ export default function VillageApp() {
               </button>
             </div>
           </div>
-
-          <div className="game-footer">
-            <button onClick={() => setCrt((v) => !v)} aria-pressed={crt}>
-              Scanlines
-            </button>
-            <button onClick={toTitle}>Title screen</button>
-            <a href="/styles/rpg/CREDITS.md" target="_blank" rel="noreferrer">
-              Credits
-            </a>
-          </div>
         </footer>
       </div>
 
@@ -362,7 +434,7 @@ export default function VillageApp() {
           visited={state?.visited}
           onClose={() => {
             setPanel(null);
-            engine.current?.canvas.focus();
+            engine.current?.canvas?.focus();
           }}
         />
       )}

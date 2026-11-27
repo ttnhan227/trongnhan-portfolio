@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from "react";
-import { VillageEngine } from "./engine";
+import { PhaserVillageController } from "./phaserEngine";
 
 export default function CanvasGame({ events, save, paused, night, engineRef }) {
-  const canvas = useRef(null),
-    callbacks = useRef(events);
+  const hostRef = useRef(null);
+  const callbacks = useRef(events);
   callbacks.current = events;
-  const [progress, setProgress] = useState(0),
-    [error, setError] = useState("");
+  const [progress, setProgress] = useState(0);
+  const [error, setError] = useState("");
+
   useEffect(() => {
-    const engine = new VillageEngine(
-      canvas.current,
+    const controller = new PhaserVillageController(
+      hostRef.current,
       {
         state: (s) => callbacks.current.state?.(s),
         interact: (id) => callbacks.current.interact?.(id),
@@ -21,24 +22,24 @@ export default function CanvasGame({ events, save, paused, night, engineRef }) {
       },
       save,
     );
-    engineRef.current = engine;
+    engineRef.current = controller;
     return () => {
-      engine.destroy();
+      controller.destroy();
       engineRef.current = null;
     };
   }, []);
-  useEffect(() => engineRef.current?.setPaused(paused), [paused]);
+
+  useEffect(() => {
+    engineRef.current?.setPaused(paused);
+  }, [paused]);
+
   useEffect(() => {
     if (engineRef.current) engineRef.current.night = night;
   }, [night]);
+
   return (
     <div className="game-viewport">
-      <canvas
-        ref={canvas}
-        tabIndex={0}
-        className="game-canvas"
-        aria-label="Workshop Village. Move with arrows or WASD. Press E, Enter, or Space to interact. Tap to walk."
-      />
+      <div ref={hostRef} className="phaser-stage" />
       {progress < 1 && !error && (
         <div className="world-loading" role="status">
           <span>Opening the village…</span>

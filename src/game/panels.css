@@ -29,7 +29,7 @@
   padding: 6px 14px;
   border: 8px solid transparent;
   border-image: url('/styles/rpg/ui/brown.png') 6 stretch;
-  background-color: #1c3327;
+  background-color: #2b1e15;
   background-clip: padding-box;
   image-rendering: pixelated;
   font: 11px 'Silkscreen', monospace;
@@ -42,7 +42,7 @@
 .pixel-button.primary-action {
   border-image: url('/styles/rpg/ui/tan.png') 6 fill stretch;
   background-color: transparent;
-  color: #12251f;
+  color: #24160d;
   font-weight: 700;
 }
 
@@ -64,11 +64,11 @@
   align-items: center;
   gap: 5px;
   padding: 8px 12px;
-  border: 1px solid #446345;
-  background: #12251f;
+  border: 2px solid #8a643d;
+  background: #231810;
   font: 12px 'Plus Jakarta Sans', sans-serif;
   font-weight: 600;
-  color: #e7cb86;
+  color: #f3e8bd;
   text-decoration: none !important;
   min-height: 42px;
   transition: border-color 0.15s ease, background 0.15s ease;
@@ -76,27 +76,156 @@
 
 .real-link:hover {
   border-color: #e7cb86;
-  background: #284435;
-  color: #f3e8bd;
+  background: #362519;
+  color: #e7cb86;
 }
 
+/* ==========================================================================
+   Bottom-Anchored Parchment RPG Dialogue Box
+   ========================================================================== */
+.rpg-dialogue-box {
+  position: fixed;
+  bottom: 20px;
+  top: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0;
+  width: min(760px, calc(100vw - 24px));
+  background: transparent;
+  border: 0;
+  overflow: visible;
+  color: #2a1b11;
+}
+
+.rpg-dialogue-box::backdrop {
+  background: rgba(12, 24, 19, 0.55);
+}
+
+.parchment-dialogue {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.dialogue-nameplate {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  align-self: flex-start;
+  margin-left: 16px;
+  margin-bottom: -4px;
+  z-index: 2;
+  padding: 6px 14px 8px;
+  background: #4e311d;
+  border: 3px solid #2b1a0e;
+  border-bottom: 0;
+  color: #f3e8bd;
+  font: 11px 'Silkscreen', monospace;
+  letter-spacing: 0.04em;
+  box-shadow: inset 0 2px 0 #7b5134;
+}
+
+.dialogue-step {
+  font: 10px 'JetBrains Mono', monospace;
+  color: #e7cb86;
+}
+
+.dialogue-body {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 18px;
+  align-items: center;
+  padding: 16px 20px;
+  background-color: #f3e5c3;
+  background-clip: padding-box;
+  border: 12px solid transparent;
+  border-image: url('/styles/rpg/ui/brown.png') 6 stretch;
+  image-rendering: pixelated;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+}
+
+.dialogue-portrait-frame {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  background: url('/styles/village/ui/FacesetBox.png') center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  padding: 8px;
+}
+
+.dialogue-portrait-img {
+  width: 58px;
+  height: 58px;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.dialogue-text-col {
+  min-width: 0;
+}
+
+.spoken-line-box {
+  position: relative;
+  margin: 0 0 12px;
+  min-height: 64px;
+}
+
+.spoken-line-ghost {
+  visibility: hidden;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.65;
+  margin: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.spoken-line {
+  position: absolute;
+  inset: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.65;
+  margin: 0;
+  color: #26180f;
+}
+
+.text-cursor::after {
+  content: '▌';
+  color: #7d4f28;
+  font-size: 13px;
+  margin-left: 2px;
+}
+
+.dialogue-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* ==========================================================================
+   Tabbed Wood & Parchment RPG Ledger Modal
+   ========================================================================== */
 .rpg-dialog {
   padding: 0;
   width: min(880px, calc(100vw - 32px));
   max-height: calc(100dvh - 48px);
-  background-color: #162b22;
+  background-color: #211913;
   background-clip: padding-box;
   color: #f3e8bd;
   border: 12px solid transparent;
   border-image: url('/styles/rpg/ui/brown.png') 6 stretch;
   image-rendering: pixelated;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.72);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.78);
   overflow: auto;
   overscroll-behavior: contain;
 }
 
 .rpg-dialog::backdrop {
-  background: rgba(18, 37, 31, 0.8);
+  background: rgba(14, 24, 19, 0.8);
   overflow: hidden;
   overscroll-behavior: contain;
 }
@@ -106,12 +235,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  background: #1f372b;
+  background: #332419;
   border-bottom: 2px solid #755333;
   padding: 12px 20px;
   position: sticky;
   top: 0;
-  z-index: 3;
+  z-index: 4;
 }
 
 .dialog-heading {
@@ -121,7 +250,7 @@
 }
 
 .dialog-header h2 {
-  font: 16px/1.35 'Silkscreen', monospace;
+  font: 15px/1.35 'Silkscreen', monospace;
   margin: 0;
   color: #f3e8bd;
 }
@@ -129,8 +258,8 @@
 .dialog-close {
   width: 42px;
   height: 42px;
-  border: 1px solid #62804d;
-  background: #12251f;
+  border: 2px solid #8a643d;
+  background: #1b130d;
   color: #f3e8bd;
   font-size: 22px;
   line-height: 1;
@@ -144,76 +273,51 @@
   color: #e7cb86;
 }
 
-/* Conversation & Typewriter Stability */
-.conversation {
-  display: grid;
-  grid-template-columns: 96px 1fr;
-  gap: 24px;
-  padding: 28px;
-  align-items: start;
-}
-
-.portrait-column {
+/* Tabbed Parchment/Wood Ribbon */
+.rpg-tabs {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 8px 18px;
+  background: #291d14;
+  border-bottom: 2px solid #593e28;
 }
 
-.portrait {
-  width: 96px;
-  height: 96px;
-  image-rendering: pixelated;
-  background: #12251f;
-  border: 2px solid #62804d;
-  box-shadow: 3px 3px #12251f;
+.rpg-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  min-height: 38px;
+  background: #1c140e;
+  border: 2px solid #593e28;
+  color: #d5c79e;
+  font: 10px 'Silkscreen', monospace;
+  transition: background 0.12s ease, border-color 0.12s ease;
 }
 
-.line-progress {
-  font: 10px 'JetBrains Mono', monospace;
-  color: #b5be78;
-}
-
-.conversation-body {
-  min-width: 0;
-}
-
-.spoken-line-box {
-  position: relative;
-  margin: 10px 0 22px;
-  max-width: 560px;
-  min-height: 88px;
-}
-
-.spoken-line-ghost {
-  visibility: hidden;
-  font-size: 16px;
-  line-height: 1.75;
-  margin: 0;
-  pointer-events: none;
-  user-select: none;
-}
-
-.spoken-line {
-  position: absolute;
-  inset: 0;
-  font-size: 16px;
-  line-height: 1.75;
-  margin: 0;
+.rpg-tab:hover {
+  border-color: #c58c58;
   color: #f3e8bd;
 }
 
-.text-cursor::after {
-  content: '▌';
-  color: #e7cb86;
-  font-size: 13px;
-  margin-left: 2px;
+.rpg-tab.is-active {
+  background: #f3e5c3;
+  border-color: #c58c58;
+  color: #24160d;
+  font-weight: 700;
 }
 
-.dialog-choices {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
+.tab-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.rpg-tab-breadcrumb {
+  margin-left: auto;
+  font: 10px 'Silkscreen', monospace;
+  color: #e7cb86;
 }
 
 /* Project Showcase Modal */
@@ -227,6 +331,7 @@
   gap: 28px;
   padding: 24px;
   align-items: start;
+  background: #211913;
 }
 
 .project-story h3 {
@@ -240,7 +345,7 @@
 
 .project-story > p {
   font-size: 13.5px;
-  color: #d5d8a4;
+  color: #dfd2b0;
   line-height: 1.7;
   margin-bottom: 14px;
 }
@@ -270,21 +375,21 @@
   align-items: center;
   font: 11px 'JetBrains Mono', monospace;
   padding: 4px 9px;
-  background: #12251f;
+  background: #17110c;
   color: #f3e8bd;
-  border: 1px solid #446345;
+  border: 1px solid #6b4d33;
 }
 
 .project-role {
   font-size: 12px !important;
-  color: #b5be78 !important;
+  color: #c9b78a !important;
   margin: 12px 0;
 }
 
 .implementation {
   font-size: 12.5px;
-  color: #d5d8a4;
-  border-top: 1px solid #446345;
+  color: #dfd2b0;
+  border-top: 1px solid #593e28;
   padding-top: 14px;
   margin-top: 14px;
 }
@@ -308,7 +413,7 @@
 
 .implementation-note {
   font-size: 12px;
-  color: #b5be78;
+  color: #c9b78a;
   margin: 10px 0 0;
 }
 
@@ -317,10 +422,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  border: 1px solid #62804d;
+  border: 1px solid #8a643d;
   padding: 10px 12px;
   width: 100%;
-  background: #12251f;
+  background: #17110c;
   font: 12px 'JetBrains Mono', monospace;
   margin: 14px 0 0;
   min-height: 42px;
@@ -353,24 +458,25 @@
 }
 
 .capture-switch button {
-  border: 1px solid #446345;
-  background: #12251f;
+  border: 2px solid #593e28;
+  background: #17110c;
   padding: 8px 12px;
   font: 10px 'Silkscreen', monospace;
-  color: #d5d8a4;
+  color: #d5c79e;
   min-height: 42px;
 }
 
 .capture-switch button[aria-pressed="true"] {
-  border-color: #e7cb86;
-  background: #304b35;
-  color: #f3e8bd;
+  border-color: #c58c58;
+  background: #f3e5c3;
+  color: #24160d;
+  font-weight: 700;
 }
 
 .capture-frame {
   margin: 0;
-  background: #12251f;
-  border: 1px solid #446345;
+  background: #140e0a;
+  border: 2px solid #593e28;
   padding: 10px;
   display: flex;
   flex-direction: column;
@@ -381,20 +487,20 @@
   width: 100%;
   height: auto;
   object-fit: contain;
-  max-height: calc(100dvh - 240px);
+  max-height: calc(100dvh - 260px);
   display: block;
 }
 
 .project-capture.mobile-capture {
   width: auto;
   max-width: 100%;
-  height: calc(100dvh - 260px);
+  height: calc(100dvh - 280px);
   max-height: 500px;
 }
 
 .capture-caption {
   font-size: 12px;
-  color: #b5be78;
+  color: #c9b78a;
   margin-top: 10px;
   text-align: center;
 }
@@ -404,11 +510,11 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1px;
-  background: #446345;
+  background: #593e28;
 }
 
 .inventory-grid section {
-  background: #20372a;
+  background: #241b14;
   padding: 22px;
 }
 
@@ -440,17 +546,17 @@
 .proof-pips i {
   width: 10px;
   height: 10px;
-  border: 1px solid #62804d;
-  background: #12251f;
+  border: 1px solid #8a643d;
+  background: #17110c;
 }
 
 .proof-pips .earned {
-  background: #b5be78;
+  background: #e7cb86;
 }
 
 .proof-pips span {
   font-size: 11px;
-  color: #b5be78;
+  color: #c9b78a;
   margin-left: 6px;
 }
 
@@ -462,8 +568,8 @@
 }
 
 .proof-links button {
-  border: 1px solid #446345;
-  background: #12251f;
+  border: 1px solid #6b4d33;
+  background: #17110c;
   color: #e7cb86;
   padding: 8px 12px;
   font: 10px 'Silkscreen', monospace;
@@ -472,7 +578,7 @@
 
 .proof-links button:hover {
   border-color: #e7cb86;
-  background: #304b35;
+  background: #362519;
 }
 
 /* Chapter Book / Noticeboard */
@@ -487,8 +593,8 @@
   flex-direction: column;
   padding: 16px;
   gap: 6px;
-  border-right: 1px solid #446345;
-  background: #12251f;
+  border-right: 1px solid #593e28;
+  background: #17110c;
 }
 
 .chapter-spine button {
@@ -498,7 +604,7 @@
   padding: 12px;
   border: 1px solid transparent;
   background: none;
-  color: #b5be78;
+  color: #c9b78a;
   text-align: left;
   font-size: 12px;
   line-height: 1.45;
@@ -506,8 +612,8 @@
 }
 
 .chapter-spine button[aria-pressed="true"] {
-  background: #304b35;
-  border-color: #62804d;
+  background: #362519;
+  border-color: #c58c58;
   color: #f3e8bd;
 }
 
@@ -531,7 +637,7 @@
 .chapter-book article > p:last-of-type {
   font-size: 15px;
   line-height: 1.8;
-  color: #d5d8a4;
+  color: #dfd2b0;
 }
 
 .chapter-actions {
@@ -544,7 +650,7 @@
 
 .chapter-actions > span {
   font: 11px 'JetBrains Mono', monospace;
-  color: #b5be78;
+  color: #c9b78a;
 }
 
 /* Mailbox & Scroll Panels */
@@ -558,7 +664,7 @@
 .scroll-content > p {
   font-size: 16px;
   line-height: 1.75;
-  color: #d5d8a4;
+  color: #dfd2b0;
 }
 
 .mailbox-content .real-links {
@@ -568,7 +674,7 @@
 
 .mail-address {
   font: 13px 'JetBrains Mono', monospace !important;
-  color: #b5be78 !important;
+  color: #e7cb86 !important;
   margin-top: 14px;
 }
 
@@ -578,9 +684,9 @@
   margin: 8px auto 14px;
 }
 
-/* Project Journal Modal */
+/* Project Journal Modal (Warm Parchment Cards on Timber) */
 .journal-pages {
-  padding: 16px;
+  padding: 18px;
   display: grid;
   gap: 10px;
 }
@@ -588,13 +694,14 @@
 .journal-pages > button {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
   width: 100%;
-  padding: 16px 18px;
-  border: 1px solid #446345;
-  background: #12251f;
+  padding: 14px 18px;
+  border: 2px solid #7a5838;
+  background: #f3e5c3;
+  color: #24160d;
   text-align: left;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  transition: transform 0.1s ease, border-color 0.15s ease, filter 0.15s ease;
 }
 
 .journal-pages .pixel-item {
@@ -604,13 +711,13 @@
 
 .journal-pages h3 {
   font: 14px 'Silkscreen', monospace;
-  margin: 6px 0;
-  color: #f3e8bd;
+  margin: 4px 0;
+  color: #24160d;
 }
 
 .journal-pages p {
   font-size: 12.5px;
-  color: #d5d8a4;
+  color: #4f3723;
   margin: 0;
 }
 
@@ -619,22 +726,23 @@
 }
 
 .status-discovered {
-  color: #89a25b;
+  color: #2f6b3c;
 }
 
 .status-unexplored {
-  color: #e7cb86;
+  color: #8c4c14;
 }
 
 .journal-arrow {
   margin-left: auto;
   font: 14px 'Silkscreen', monospace;
-  color: #e7cb86;
+  color: #6b421c;
 }
 
 .journal-pages > button:hover {
-  background: #284435;
+  filter: brightness(1.04);
   border-color: #e7cb86;
+  transform: translateY(-1px);
 }
 
 @media (max-width: 760px) {
@@ -642,47 +750,42 @@
     width: calc(100vw - 16px);
     max-height: calc(100dvh - 20px);
   }
+  .rpg-dialogue-box {
+    bottom: 10px;
+    width: calc(100vw - 16px);
+  }
+  .dialogue-body {
+    grid-template-columns: 60px 1fr;
+    padding: 12px;
+    gap: 12px;
+  }
+  .dialogue-portrait-frame {
+    width: 60px;
+    height: 60px;
+    padding: 6px;
+  }
+  .dialogue-portrait-img {
+    width: 46px;
+    height: 46px;
+  }
+  .spoken-line,
+  .spoken-line-ghost {
+    font-size: 13.5px;
+  }
   .dialog-header {
     padding: 12px 14px;
   }
   .dialog-header h2 {
     font-size: 13px;
   }
-  .dialog-close {
-    width: 42px;
-    height: 42px;
-  }
-  .conversation {
-    grid-template-columns: 64px 1fr;
-    padding: 18px 14px;
-    gap: 14px;
-  }
-  .portrait {
-    width: 64px;
-    height: 64px;
-  }
-  .spoken-line-box {
-    min-height: 112px;
-  }
-  .spoken-line,
-  .spoken-line-ghost {
-    font-size: 14px;
-  }
-  .dialog-choices .pixel-button {
-    font-size: 10px;
-    padding: 10px 12px;
+  .rpg-tabs {
+    padding: 8px 12px;
   }
   .project-card {
     display: flex;
     flex-direction: column;
     padding: 16px 14px;
     gap: 18px;
-  }
-  .project-story h3 {
-    font-size: 18px;
-  }
-  .project-story > p {
-    font-size: 13px;
   }
   .project-captures {
     width: 100%;
@@ -699,9 +802,6 @@
   .inventory-grid {
     grid-template-columns: 1fr;
   }
-  .inventory-grid section {
-    padding: 18px 14px;
-  }
   .chapter-book {
     display: block;
   }
@@ -709,33 +809,12 @@
     flex-direction: row;
     overflow-x: auto;
     border-right: 0;
-    border-bottom: 1px solid #446345;
+    border-bottom: 1px solid #593e28;
     padding: 10px;
   }
   .chapter-spine button {
     font-size: 11px;
     min-width: 148px;
     padding: 10px;
-  }
-  .chapter-book article {
-    padding: 18px 14px;
-  }
-  .chapter-book h3 {
-    font-size: 19px;
-  }
-  .chapter-book article > p:last-of-type {
-    font-size: 14px;
-  }
-  .chapter-actions .pixel-button {
-    font-size: 10px;
-    padding: 8px 10px;
-  }
-  .mailbox-content,
-  .scroll-content {
-    padding: 24px 14px;
-  }
-  .mailbox-content > p,
-  .scroll-content > p {
-    font-size: 14px;
   }
 }
