@@ -232,7 +232,7 @@ export default function PlainPortfolio({ onPlay }) {
 
       {/* Top Banner Navigation */}
       <nav className="portfolio-top-nav" aria-label="Portfolio mode navigation">
-        <a className="plain-back" href="#home" onClick={onPlay}>
+        <a className="plain-back ui-btn-wood" href="#home" onClick={onPlay}>
           ← Back to the village
         </a>
         <div className="nav-jump-links">
@@ -243,10 +243,10 @@ export default function PlainPortfolio({ onPlay }) {
         </div>
       </nav>
 
-      {/* Hero / Recruiter Header */}
-      <header className="portfolio-header">
+      {/* Hero / Field Manual Header */}
+      <header className="portfolio-header ui-frame-wood">
         <p className="micro hero-eyebrow">
-          HO CHI MINH CITY, VIETNAM · SOFTWARE ENGINEER
+          WORKSHOP FIELD MANUAL · HO CHI MINH CITY, VIETNAM
         </p>
 
         <h1 id="portfolio-top" tabIndex={-1} className="portfolio-title">
@@ -268,14 +268,14 @@ export default function PlainPortfolio({ onPlay }) {
           <a
             href={profile.resume}
             download
-            className="action-btn primary-action-btn"
+            className="action-btn ui-btn-parchment primary-action-btn"
           >
             Download résumé
           </a>
 
           <button
             type="button"
-            className="action-btn secondary-action-btn"
+            className="action-btn ui-btn-wood secondary-action-btn"
             onClick={handleCopyEmail}
             aria-label="Copy email address"
           >
@@ -296,18 +296,18 @@ export default function PlainPortfolio({ onPlay }) {
       {/* Projects Section */}
       <section aria-labelledby="plain-projects-title" className="portfolio-section" id="plain-projects">
         <div className="section-title-wrap">
-          <TechGlyph kind="terminal" />
+          <img src="/styles/icons/32x32/29.png" alt="" width="24" height="24" className="manual-section-icon" />
           <h2 id="plain-projects-title">Projects</h2>
           <span className="section-count-badge">4 Featured Builds</span>
         </div>
 
         <div className="projects-list">
           {projects.map((p) => (
-            <article key={p.id} id={p.id} className="project-entry-card">
+            <article key={p.id} id={p.id} className="project-entry-card ui-frame-wood">
               <div className="project-card-header">
                 <div className="project-meta-top">
                   <span className="micro project-kind-tag">
-                    <TechGlyph kind={p.id === "groundwork" ? "desktop" : p.id === "recon-qa" ? "shield" : p.id === "tenvora" ? "database" : "network"} />
+                    <img src={`/styles/icons/32x32/${p.icon}.png`} alt="" width="24" height="24" className="manual-section-icon" />
                     {p.kind}
                   </span>
                   <span className="project-role-badge">{p.role}</span>
@@ -378,11 +378,11 @@ export default function PlainPortfolio({ onPlay }) {
               <div className="real-links project-links-row">
                 <Link
                   href={p.live}
-                  className="project-action-link primary-project-link"
+                  className="project-action-link ui-btn-parchment primary-project-link"
                 >
                   {p.liveLabel || "View project"}
                 </Link>
-                <Link href={p.repo} className="project-action-link">
+                <Link href={p.repo} className="project-action-link ui-btn-wood">
                   View source
                 </Link>
                 {p.downloads?.map((l) => (
@@ -390,7 +390,7 @@ export default function PlainPortfolio({ onPlay }) {
                     key={l.href}
                     href={l.href}
                     download
-                    className="project-action-link download-project-link"
+                    className="project-action-link ui-btn-wood download-project-link"
                   >
                     {l.label}
                   </Link>
@@ -404,7 +404,7 @@ export default function PlainPortfolio({ onPlay }) {
       {/* Skills Section */}
       <section aria-labelledby="plain-skills-title" className="portfolio-section" id="plain-skills">
         <div className="section-title-wrap">
-          <TechGlyph kind="server" />
+          <img src="/styles/icons/32x32/16.png" alt="" width="24" height="24" className="manual-section-icon" />
           <h2 id="plain-skills-title">Skills & Verification</h2>
         </div>
 
@@ -414,10 +414,16 @@ export default function PlainPortfolio({ onPlay }) {
         </p>
 
         <div className="skills-grid-layout">
-          {skills.map((s) => (
-            <div key={s.name} className="skill-category-card">
+          {skills.map((s, idx) => (
+            <div key={s.name} className="skill-category-card ui-frame-wood">
               <div className="skill-card-top">
-                <TechGlyph kind={s.name.includes("Backend") ? "server" : s.name.includes("Desktop") ? "desktop" : s.name.includes("Data") ? "database" : "shield"} />
+                <img
+                  src={`/styles/icons/32x32/${[11, 29, 18, 16][idx % 4]}.png`}
+                  alt=""
+                  width="24"
+                  height="24"
+                  className="manual-section-icon"
+                />
                 <h3 className="skill-cat-name">{s.name}</h3>
               </div>
 
@@ -458,7 +464,7 @@ export default function PlainPortfolio({ onPlay }) {
       {/* Education & Project History */}
       <section aria-labelledby="plain-education-title" className="portfolio-section" id="plain-education">
         <div className="section-title-wrap">
-          <TechGlyph kind="book" />
+          <img src="/styles/icons/32x32/13.png" alt="" width="24" height="24" className="manual-section-icon" />
           <h2 id="plain-education-title">Education & project history</h2>
         </div>
 
@@ -488,9 +494,9 @@ export default function PlainPortfolio({ onPlay }) {
 
       {/* Recruiter Contact Card */}
       <section aria-labelledby="plain-contact-title" className="portfolio-section" id="plain-contact">
-        <div className="contact-banner-card">
+        <div className="contact-banner-card ui-frame-wood">
           <div className="section-title-wrap">
-            <TechGlyph kind="mail" />
+            <img src="/styles/icons/32x32/1.png" alt="" width="24" height="24" className="manual-section-icon" />
             <h2 id="plain-contact-title">Get in Touch</h2>
           </div>
 
@@ -502,14 +508,14 @@ export default function PlainPortfolio({ onPlay }) {
           <div className="contact-cta-row">
             <a
               href={"mailto:" + profile.email}
-              className="action-btn primary-action-btn"
+              className="action-btn ui-btn-parchment primary-action-btn"
             >
               <span>Send an Email ↗</span>
             </a>
 
             <button
               type="button"
-              className="action-btn secondary-action-btn"
+              className="action-btn ui-btn-wood secondary-action-btn"
               onClick={handleCopyEmail}
             >
               <span>{copiedEmail ? "✓ Email Copied!" : "Copy: " + profile.email}</span>
@@ -518,7 +524,7 @@ export default function PlainPortfolio({ onPlay }) {
             <a
               href={profile.resume}
               download
-              className="action-btn secondary-action-btn"
+              className="action-btn ui-btn-wood secondary-action-btn"
             >
               <span>Open PDF CV ↓</span>
             </a>

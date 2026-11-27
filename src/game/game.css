@@ -74,6 +74,68 @@ h1, h2, h3, h4, p {
   color: var(--muted);
 }
 
+/* ==========================================================================
+   Kenney 9-Slice Pixel UI Primitives (CC0)
+   ========================================================================== */
+.ui-frame-wood {
+  border: 12px solid transparent;
+  border-image: url('/styles/rpg/ui/brown.png') 6 stretch;
+  background-color: #162b22;
+  background-clip: padding-box;
+  image-rendering: pixelated;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+}
+
+.ui-btn-wood {
+  border: 8px solid transparent !important;
+  border-image: url('/styles/rpg/ui/brown.png') 6 stretch !important;
+  background-color: #1c3327 !important;
+  background-clip: padding-box !important;
+  image-rendering: pixelated;
+  color: var(--cream) !important;
+  box-shadow: none !important;
+  transition: filter 0.12s ease, transform 0.1s ease;
+}
+
+.ui-btn-wood:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.ui-btn-wood:active:not(:disabled),
+.ui-btn-wood[aria-pressed="true"] {
+  border-image-source: url('/styles/rpg/ui/brown_pressed.png') !important;
+  background-color: #284435 !important;
+  color: var(--gold) !important;
+}
+
+.ui-btn-parchment {
+  border: 8px solid transparent !important;
+  border-image: url('/styles/rpg/ui/tan.png') 6 fill stretch !important;
+  background-color: transparent !important;
+  image-rendering: pixelated;
+  color: #12251f !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+  transition: filter 0.12s ease, transform 0.1s ease;
+}
+
+.ui-btn-parchment:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.ui-btn-parchment:active:not(:disabled) {
+  border-image-source: url('/styles/rpg/ui/tan_pressed.png') !important;
+  transform: translateY(1px);
+}
+
+.manual-section-icon {
+  width: 24px;
+  height: 24px;
+  image-rendering: pixelated;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
 .screen-reader {
   position: absolute;
   width: 1px;
@@ -170,11 +232,24 @@ h1, h2, h3, h4, p {
 }
 
 .title-card {
-  background: #142820;
-  border: 3px solid #62804d;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7), 10px 10px #0d1d17;
-  padding: 36px 32px 28px;
-  border-radius: 4px;
+  padding: 28px 28px 24px;
+}
+
+.title-crest {
+  display: inline-grid;
+  place-items: center;
+  padding: 6px;
+  margin-bottom: 14px;
+  border: 6px solid transparent;
+  border-image: url('/styles/rpg/ui/tan.png') 6 fill stretch;
+  image-rendering: pixelated;
+}
+
+.title-avatar {
+  display: block;
+  width: 64px;
+  height: 64px;
+  image-rendering: pixelated;
 }
 
 .title-content h1 {
@@ -201,9 +276,9 @@ h1, h2, h3, h4, p {
 .title-menu {
   display: grid;
   gap: 10px;
-  width: 260px;
+  width: 268px;
   max-width: 100%;
-  margin: 0 auto 22px;
+  margin: 0 auto 20px;
 }
 
 .title-menu button,
@@ -212,27 +287,19 @@ h1, h2, h3, h4, p {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 13px 18px;
-  border: 1px solid #62804d;
-  background: #20372a;
+  padding: 8px 16px;
   min-height: 46px;
-  color: var(--cream);
-  box-shadow: 3px 3px #12251f;
-  transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+  position: relative;
 }
 
-.title-menu .primary-action {
-  background: var(--sand);
-  color: #12251f;
-  border-color: var(--gold);
-  box-shadow: 3px 3px #80634f;
-  font-weight: 700;
-}
-
-.title-menu button:hover:not(:disabled),
-.title-menu a:hover {
-  border-color: var(--gold);
-  transform: translateY(-1px);
+.title-menu button:hover:not(:disabled)::before,
+.title-menu a:hover::before,
+.title-menu button:focus-visible:not(:disabled)::before,
+.title-menu a:focus-visible::before {
+  content: '▶';
+  position: absolute;
+  left: 12px;
+  font-size: 10px;
 }
 
 .title-footer-meta {
@@ -282,10 +349,13 @@ h1, h2, h3, h4, p {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  padding: 8px 12px;
-  background: #20372a;
-  border: 2px solid #446345;
-  box-shadow: 4px 4px #0d1d17;
+  padding: 6px 10px;
+  background-color: #162b22;
+  background-clip: padding-box;
+  border: 8px solid transparent;
+  border-image: url('/styles/rpg/ui/brown.png') 6 stretch;
+  image-rendering: pixelated;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
 }
 
 .hud-location {
@@ -341,34 +411,38 @@ h1, h2, h3, h4, p {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid #62804d;
-  background: #12251f;
-  padding: 8px 11px;
+  border: 6px solid transparent;
+  border-image: url('/styles/rpg/ui/brown.png') 6 stretch;
+  background-color: #1c3327;
+  background-clip: padding-box;
+  image-rendering: pixelated;
+  padding: 6px 10px;
   min-height: 42px;
   color: var(--cream);
-  transition: border-color 0.15s ease, background 0.15s ease;
+  transition: filter 0.15s ease;
 }
 
 .hud-actions .hud-journal-btn {
-  background: #304b35;
-  border-color: #e7cb86;
-  color: #e7cb86;
+  border-image-source: url('/styles/rpg/ui/tan.png');
+  border-image-slice: 6 fill;
+  background-color: transparent;
+  color: #12251f;
+  font-weight: 700;
 }
 
 .hud-actions .hud-portfolio-link {
-  background: #284435;
+  background-color: #20372a;
 }
 
 .hud-actions button[aria-pressed="true"] {
-  background: #304b35;
-  border-color: #e7cb86;
+  border-image-source: url('/styles/rpg/ui/brown_pressed.png');
+  background-color: #284435;
   color: #e7cb86;
 }
 
 .hud-actions button:hover,
 .hud-actions a:hover {
-  border-color: var(--gold);
-  background: #304b35;
+  filter: brightness(1.1);
 }
 
 .game-viewport {
@@ -399,10 +473,13 @@ h1, h2, h3, h4, p {
   grid-template-columns: 1fr auto auto;
   align-items: center;
   gap: 16px;
-  padding: 8px 14px;
-  background: #20372a;
-  border: 2px solid #446345;
-  box-shadow: 4px 4px #0d1d17;
+  padding: 6px 12px;
+  background-color: #162b22;
+  background-clip: padding-box;
+  border: 8px solid transparent;
+  border-image: url('/styles/rpg/ui/brown.png') 6 stretch;
+  image-rendering: pixelated;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
 }
 
 .game-caption {
@@ -616,8 +693,8 @@ h1, h2, h3, h4, p {
 
 /* Header / Hero Section */
 .portfolio-header {
-  padding: 20px 0 40px;
-  border-bottom: 1px solid var(--edge);
+  padding: 28px 32px;
+  margin-bottom: 12px;
 }
 
 .hero-eyebrow {
@@ -789,18 +866,9 @@ h1, h2, h3, h4, p {
 }
 
 .project-entry-card {
-  background: var(--panel);
-  border: 1px solid var(--edge);
-  border-radius: 8px;
-  padding: 32px;
-  box-shadow: 4px 4px #0d1d17;
+  padding: 28px;
   max-width: 100%;
   overflow: hidden;
-  transition: border-color 0.15s ease;
-}
-
-.project-entry-card:hover {
-  border-color: var(--edge-highlight);
 }
 
 .project-card-header {
@@ -1142,11 +1210,7 @@ h1, h2, h3, h4, p {
 }
 
 .skill-category-card {
-  background: var(--panel);
-  border: 1px solid var(--edge);
-  border-radius: 6px;
-  padding: 24px;
-  box-shadow: 3px 3px #0d1d17;
+  padding: 22px;
 }
 
 .skill-card-top {
@@ -1304,11 +1368,7 @@ h1, h2, h3, h4, p {
    Dedicated Recruiter Contact Banner
    ========================================================================== */
 .contact-banner-card {
-  background: var(--panel);
-  border: 2px solid var(--edge-highlight);
-  border-radius: 8px;
-  padding: 36px;
-  box-shadow: 4px 4px #0d1d17;
+  padding: 32px;
 }
 
 .contact-lead-text {
@@ -1353,14 +1413,16 @@ h1, h2, h3, h4, p {
 .lightbox-dialog {
   padding: 0;
   margin: auto;
-  background: var(--panel);
+  background-color: #162b22;
+  background-clip: padding-box;
   color: var(--cream);
-  border: 2px solid var(--edge-highlight);
-  border-radius: 6px;
+  border: 12px solid transparent;
+  border-image: url('/styles/rpg/ui/brown.png') 6 stretch;
+  image-rendering: pixelated;
   max-width: min(1100px, 94vw);
   max-height: 90dvh;
   overflow: hidden;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.72);
   overscroll-behavior: contain;
 }
 
@@ -1539,12 +1601,13 @@ h1, h2, h3, h4, p {
   .dpad-btn {
     width: 48px;
     height: 48px;
-    border: 2px solid #446345;
-    border-radius: 4px;
-    background: #20372a;
+    border: 6px solid transparent;
+    border-image: url('/styles/rpg/ui/brown.png') 6 stretch;
+    background-color: #1c3327;
+    background-clip: padding-box;
+    image-rendering: pixelated;
     color: var(--cream);
     font: 16px 'Silkscreen', monospace;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 3px 0 #0d1d17;
     touch-action: none;
     user-select: none;
     display: grid;
@@ -1552,21 +1615,20 @@ h1, h2, h3, h4, p {
   }
 
   .dpad-btn:active {
-    background: #304b35;
-    border-color: var(--gold);
+    border-image-source: url('/styles/rpg/ui/brown_pressed.png');
+    background-color: #284435;
     color: var(--gold);
-    transform: translateY(2px);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 1px 0 #0d1d17;
+    transform: translateY(1px);
   }
 
   .dpad .interact-button {
     width: 64px;
     height: 64px;
-    border: 2px solid var(--gold);
-    border-radius: 6px;
-    background: #20372a;
-    color: var(--gold);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 3px 0 #0d1d17;
+    border: 8px solid transparent;
+    border-image: url('/styles/rpg/ui/tan.png') 6 fill stretch;
+    background-color: transparent;
+    image-rendering: pixelated;
+    color: #12251f;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1577,9 +1639,8 @@ h1, h2, h3, h4, p {
   }
 
   .dpad .interact-button:active {
-    transform: translateY(2px);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 1px 0 #0d1d17;
-    background: #304b35;
+    transform: translateY(1px);
+    border-image-source: url('/styles/rpg/ui/tan_pressed.png');
   }
 
   .interact-key {

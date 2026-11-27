@@ -151,7 +151,16 @@ export default function VillageApp() {
         </div>
 
         <div className="title-content">
-          <div className="title-card">
+          <div className="title-card ui-frame-wood">
+            <div className="title-crest">
+              <img
+                src="/styles/characters/avatar.gif"
+                alt=""
+                width="64"
+                height="64"
+                className="title-avatar"
+              />
+            </div>
             <p className="micro">TRAN TRONG NHAN · SOFTWARE ENGINEER</p>
             <h1>
               Workshop
@@ -162,13 +171,13 @@ export default function VillageApp() {
               An interactive 16-bit village showcasing four software engineering builds.
             </p>
             <div className="title-menu">
-              <button className="primary-action" onClick={() => start(false)}>
+              <button className="ui-btn-parchment primary-action" onClick={() => start(false)}>
                 New game
               </button>
-              <button onClick={() => start(true)} disabled={!save}>
+              <button className="ui-btn-wood" onClick={() => start(true)} disabled={!save}>
                 Continue
               </button>
-              <a href="#portfolio" onClick={toList}>
+              <a className="ui-btn-wood" href="#portfolio" onClick={toList}>
                 Skip to portfolio
               </a>
             </div>

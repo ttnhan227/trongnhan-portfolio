@@ -3,66 +3,15 @@ import { projects } from "../data/questProjects";
 import { profile, skills, chapters, dialogue } from "../data/villageContent";
 import { drawAvatar } from "./engine";
 
-const CraftsmanIcon = ({ id = "default", className = "" }) => {
-  if (id === "groundwork" || id === "desktop" || id.includes("diagnostic") || id.includes("storage")) {
-    return (
-      <svg className={"pixel-item " + className} width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <rect x="2" y="3" width="16" height="11" rx="1" fill="#20372a" stroke="#e7cb86" strokeWidth="1.5" />
-        <rect x="4" y="5" width="12" height="7" fill="#12251f" />
-        <line x1="10" y1="14" x2="10" y2="17" stroke="#e7cb86" strokeWidth="2" />
-        <line x1="6" y1="17" x2="14" y2="17" stroke="#e7cb86" strokeWidth="1.5" />
-      </svg>
-    );
-  }
-  if (id === "recon-qa" || id === "terminal" || id.includes("practice") || id.includes("test")) {
-    return (
-      <svg className={"pixel-item " + className} width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <rect x="2" y="3" width="16" height="14" rx="1" fill="#12251f" stroke="#e7cb86" strokeWidth="1.5" />
-        <path d="M5 7l3 3-3 3" stroke="#b5be78" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-        <line x1="10" y1="13" x2="14" y2="13" stroke="#e7cb86" strokeWidth="1.5" />
-      </svg>
-    );
-  }
-  if (id === "tenvora" || id === "ledger" || id.includes("front") || id.includes("mobile")) {
-    return (
-      <svg className={"pixel-item " + className} width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <rect x="3" y="3" width="14" height="14" rx="1" fill="#20372a" stroke="#e7cb86" strokeWidth="1.5" />
-        <line x1="7" y1="3" x2="7" y2="17" stroke="#a58161" strokeWidth="1.5" />
-        <line x1="10" y1="7" x2="14" y2="7" stroke="#d5d8a4" strokeWidth="1.2" />
-        <line x1="10" y1="10" x2="14" y2="10" stroke="#d5d8a4" strokeWidth="1.2" />
-        <line x1="10" y1="13" x2="13" y2="13" stroke="#e7cb86" strokeWidth="1.2" />
-      </svg>
-    );
-  }
-  if (id === "logiflow" || id === "freight" || id.includes("back") || id.includes("distrib")) {
-    return (
-      <svg className={"pixel-item " + className} width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <rect x="2" y="5" width="11" height="9" fill="#20372a" stroke="#e7cb86" strokeWidth="1.5" />
-        <path d="M13 8h3l2 3v3h-5V8z" fill="#304b35" stroke="#e7cb86" strokeWidth="1.5" />
-        <circle cx="5.5" cy="15.5" r="1.5" fill="#e7cb86" />
-        <circle cx="15.5" cy="15.5" r="1.5" fill="#e7cb86" />
-      </svg>
-    );
-  }
-  if (id === "resume" || id === "scroll") {
-    return (
-      <svg className={"pixel-item " + className} width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <rect x="4" y="2" width="12" height="16" rx="1" fill="#20372a" stroke="#e7cb86" strokeWidth="1.5" />
-        <line x1="7" y1="6" x2="13" y2="6" stroke="#e7cb86" strokeWidth="1.2" />
-        <line x1="7" y1="9" x2="13" y2="9" stroke="#d5d8a4" strokeWidth="1.2" />
-        <line x1="7" y1="12" x2="11" y2="12" stroke="#d5d8a4" strokeWidth="1.2" />
-      </svg>
-    );
-  }
-  return (
-    <svg className={"pixel-item " + className} width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <rect x="3" y="4" width="14" height="5" rx="1" fill="#20372a" stroke="#e7cb86" strokeWidth="1.2" />
-      <rect x="3" y="11" width="14" height="5" rx="1" fill="#20372a" stroke="#e7cb86" strokeWidth="1.2" />
-      <circle cx="6" cy="6.5" r="1" fill="#b5be78" />
-      <circle cx="6" cy="13.5" r="1" fill="#b5be78" />
-    </svg>
-  );
-};
+const PixelAssetIcon = ({ icon = 29, className = "" }) => (
+  <img
+    src={`/styles/icons/32x32/${icon}.png`}
+    alt=""
+    width="32"
+    height="32"
+    className={"pixel-item " + className}
+  />
+);
 
 const PixelArrowIcon = ({ download = false }) =>
   download ? (
@@ -330,12 +279,13 @@ function ProjectCard({ project }) {
 }
 
 function Inventory({ onSelect }) {
+  const skillIcons = [11, 29, 18, 16];
   return (
     <div className="inventory-grid">
-      {skills.map((s) => (
+      {skills.map((s, idx) => (
         <section key={s.name}>
           <div className="inventory-title">
-            <CraftsmanIcon id={s.name.toLowerCase()} />
+            <PixelAssetIcon icon={skillIcons[idx % skillIcons.length]} />
             <h3>{s.name}</h3>
           </div>
           <div className="inventory-tools-list">
@@ -470,7 +420,7 @@ export default function GamePanel({ id, onClose, onSelect, onBlip, visited }) {
     >
       <header className="dialog-header">
         <div className="dialog-heading">
-          {project && <CraftsmanIcon id={project.id} />}
+          {project && <PixelAssetIcon icon={project.icon} />}
           <h2 id="dialog-title">{title}</h2>
         </div>
         <button
@@ -513,7 +463,7 @@ export default function GamePanel({ id, onClose, onSelect, onBlip, visited }) {
       )}{" "}
       {id === "resume" && (
         <div className="scroll-content">
-          <CraftsmanIcon id="resume" />
+          <PixelAssetIcon icon={13} />
           <p>
             Skills, projects, education.
             <br />
@@ -528,7 +478,7 @@ export default function GamePanel({ id, onClose, onSelect, onBlip, visited }) {
         <div className="journal-pages">
           {projects.map((p) => (
             <button key={p.id} onClick={() => onSelect(p.id)}>
-              <CraftsmanIcon id={p.id} />
+              <PixelAssetIcon icon={p.icon} />
               <div>
                 <span
                   className={
