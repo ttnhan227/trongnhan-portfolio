@@ -315,6 +315,8 @@ function ProjectCard({ project }) {
             }
             src={project.images[shot].image}
             alt={project.images[shot].title}
+            width={project.images[shot].width}
+            height={project.images[shot].height}
           />
           {project.images[shot].caption && (
             <figcaption className="capture-caption">

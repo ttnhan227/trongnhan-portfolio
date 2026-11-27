@@ -152,12 +152,20 @@ function ProjectGallery({ project, onOpenLightbox }) {
           <img
             src={currentImg.image}
             alt={currentImg.title}
+            width={currentImg.width}
+            height={currentImg.height}
             loading="lazy"
             decoding="async"
             className={`gallery-preview-img ${currentImg.format === "phone" ? "mobile-aspect" : ""}`}
           />
           <div className="gallery-zoom-badge" aria-hidden="true">
-            <span>🔍 Click to expand</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+            <span>Expand</span>
           </div>
         </div>
         <figcaption className="gallery-caption">
@@ -173,6 +181,7 @@ export default function PlainPortfolio({ onPlay }) {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedCmd, setCopiedCmd] = useState(null);
   const [lightboxImg, setLightboxImg] = useState(null);
+  const lightboxRef = useRef(null);
   const emailTimer = useRef(null);
   const cmdTimer = useRef(null);
 
@@ -183,16 +192,14 @@ export default function PlainPortfolio({ onPlay }) {
     };
   }, []);
 
-  // Handle Escape key to close lightbox
   useEffect(() => {
-    if (!lightboxImg) return;
-    const handleKeyDown = (e) => {
-      if (e.key === "Escape") {
-        setLightboxImg(null);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    const dialog = lightboxRef.current;
+    if (!dialog) return;
+    if (lightboxImg && !dialog.open) {
+      dialog.showModal();
+    } else if (!lightboxImg && dialog.open) {
+      dialog.close();
+    }
   }, [lightboxImg]);
 
   const handleCopyEmail = async () => {
@@ -219,6 +226,10 @@ export default function PlainPortfolio({ onPlay }) {
 
   return (
     <main className="plain-portfolio" id="portfolio">
+      <a href="#portfolio-top" className="visually-hidden skip-link">
+        Skip to main content
+      </a>
+
       {/* Top Banner Navigation */}
       <nav className="portfolio-top-nav" aria-label="Portfolio mode navigation">
         <a className="plain-back" href="#home" onClick={onPlay}>
@@ -234,27 +245,22 @@ export default function PlainPortfolio({ onPlay }) {
 
       {/* Hero / Recruiter Header */}
       <header className="portfolio-header">
-        <div className="header-badge-row">
-          <span className="micro-badge">
-            <TechGlyph kind="craftsman" />
-            FULL-STACK & BACKEND ENGINEER
-          </span>
-          <span className="status-pill">
-            <span className="status-dot" aria-hidden="true" />
-            AVAILABLE FOR OPPORTUNITIES
-          </span>
-        </div>
+        <p className="micro hero-eyebrow">
+          HO CHI MINH CITY, VIETNAM · SOFTWARE ENGINEER
+        </p>
 
-        <h1 className="portfolio-title">{profile.name}</h1>
+        <h1 id="portfolio-top" tabIndex={-1} className="portfolio-title">
+          {profile.name}
+        </h1>
 
         <p className="portfolio-subtitle">
-          {profile.role} · {profile.location}
+          {profile.role} · Backend, Desktop &amp; Full-Stack Systems
         </p>
 
         <p className="portfolio-summary-statement">
-          Building high-performance native desktop utilities, automated API testing platforms,
-          and distributed transaction systems with C# / .NET 10, Python / FastAPI, Java / Spring Boot, and React.
-          Dedicated to verified implementations, offline guarantees, and clean system architectures.
+          Building native Windows utilities, automated API testing tools, and
+          transactional web and mobile systems in C# (.NET 10), Python
+          (FastAPI), Java (Spring Boot), and React.
         </p>
 
         {/* Primary Action Buttons */}
@@ -367,18 +373,6 @@ export default function PlainPortfolio({ onPlay }) {
                 project={p}
                 onOpenLightbox={(img) => setLightboxImg(img)}
               />
-
-              {/* Preserved details for e2e / fallback compatibility */}
-              <details style={{ display: 'none' }} aria-hidden="true">
-                <summary>Project details & screenshots</summary>
-                <p>{p.role}</p>
-                {p.images.map((s) => (
-                  <figure key={s.image}>
-                    <img loading="lazy" src={s.image} alt={s.title} style={{ maxWidth: '100%', maxHeight: 500, objectFit: 'contain' }} />
-                    <figcaption>{s.title}</figcaption>
-                  </figure>
-                ))}
-              </details>
 
               {/* Action Destinations */}
               <div className="real-links project-links-row">
@@ -501,9 +495,8 @@ export default function PlainPortfolio({ onPlay }) {
           </div>
 
           <p className="contact-lead-text">
-            I am currently open to full-stack and backend software engineering positions.
-            If you have a role that matches my background, an open-source collaboration,
-            or an engineering challenge to discuss, feel free to reach out.
+            Open to full-stack and backend software engineering roles. Reach out
+            by email, download the 1-page CV, or inspect the source repositories.
           </p>
 
           <div className="contact-cta-row">
@@ -541,21 +534,35 @@ export default function PlainPortfolio({ onPlay }) {
         </div>
       </section>
 
-      {/* Lightbox Modal */}
-      {lightboxImg && (
-        <div
-          className="lightbox-overlay"
-          role="dialog"
-          aria-modal="true"
-          aria-label={lightboxImg.title}
-          onClick={() => setLightboxImg(null)}
-        >
-          <div
-            className="lightbox-dialog"
-            onClick={(e) => e.stopPropagation()}
-          >
+      {/* Native Lightbox Modal */}
+      <dialog
+        ref={lightboxRef}
+        className="lightbox-dialog"
+        aria-labelledby="lightbox-title"
+        onCancel={(e) => {
+          e.preventDefault();
+          setLightboxImg(null);
+        }}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) {
+            const r = e.currentTarget.getBoundingClientRect();
+            if (
+              e.clientX < r.left ||
+              e.clientX > r.right ||
+              e.clientY < r.top ||
+              e.clientY > r.bottom
+            ) {
+              setLightboxImg(null);
+            }
+          }
+        }}
+      >
+        {lightboxImg && (
+          <>
             <header className="lightbox-header">
-              <span className="lightbox-title">{lightboxImg.title}</span>
+              <span id="lightbox-title" className="lightbox-title">
+                {lightboxImg.title}
+              </span>
               <button
                 type="button"
                 className="lightbox-close-btn"
@@ -569,15 +576,17 @@ export default function PlainPortfolio({ onPlay }) {
               <img
                 src={lightboxImg.image}
                 alt={lightboxImg.title}
+                width={lightboxImg.width}
+                height={lightboxImg.height}
                 className="lightbox-image"
               />
               {lightboxImg.caption && (
                 <p className="lightbox-caption">{lightboxImg.caption}</p>
               )}
             </div>
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </dialog>
 
       {/* Footer */}
       <footer className="portfolio-footer">

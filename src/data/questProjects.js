@@ -7,47 +7,56 @@ export const projects = [
     color: "#b9ce91",
     summary: "Know where every gigabyte goes.",
     description:
-      "A native Windows desktop app built in WinUI 3 and .NET 10 to scan local drives, inspect hardware diagnostics, safely clean up storage via the Recycle Bin, and ask a multi-provider AI assistant about your system.",
+      "A native Windows desktop toolkit built in WinUI 3 and .NET 10 for fast Win32 drive analysis, WMI/SMBIOS hardware diagnostics, guided system investigations, and reversible maintenance gated by a 10-step Safe Operation Engine.",
     role: "Software engineer",
     stack: ["WinUI 3", "C#", ".NET 10", "Win32 API", "WMI"],
     features: [
-      "Scan local drives to visualize folder space usage, 100% proportional space breakdown, and largest files.",
-      "Inspect live CPU, GPU, memory SPD modules, motherboard topology, and WHQL drivers via WMI.",
-      "Storage Sense recommendations and leftover application uninstaller with Recycle Bin safety guarantees.",
-      "Smart file organizer with non-destructive pre-execution preview plans and one-click safe restore.",
-      "Optional multi-provider AI assistant (Ollama, LM Studio, Gemini, OpenAI, Claude, Mistral) for disk and system questions.",
+      "Parallel Win32 FindFirstFileExW directory walker with bottom-up folder rollup, proportional space breakdown, and flat largest-files view.",
+      "Live CPU, dual-GPU, RAM SPD timings, motherboard firmware, signed drivers, and active process diagnostics via WMI and Win32.",
+      "10-step Safe Operation Engine gating Recycle Bin cleanup, startup/power tweaks, and reversible file organization with one-click rollback.",
+      "Guided system investigations (Performance, Storage, Network, Windows Health) plus optional local Ollama or cloud LLM tool-calling.",
     ],
-    note: "Local scanning and hardware diagnostics work 100% offline. The AI Agent is optional and supports both offline local models and cloud APIs.",
+    note: "All diagnostics, storage scanning, and duplicate detection run 100% offline. Optional AI keys are DPAPI-encrypted at rest.",
     repo: "https://github.com/ttnhan227/Groundwork",
     live: "https://groundwork-client.onrender.com/",
     images: [
       {
-        image: "/styles/projects/groundwork/groundwork-in-action.gif",
+        image: "/styles/projects/groundwork/groundwork-in-action-poster.webp",
         title: "Overview",
+        width: 1480,
+        height: 920,
         caption:
-          "Native WinUI 3 desktop utility in action: storage space maps, Storage Sense cleanup, and hardware diagnostics.",
+          "Native WinUI 3 desktop utility: storage space maps, Storage Sense cleanup, and hardware diagnostics.",
       },
       {
         image: "/styles/projects/groundwork/groundwork-storage.png",
         title: "Storage Analyzer",
+        width: 1480,
+        height: 920,
         caption:
           "Proportional folder breakdown bar, hierarchical tree explorer, and multi-threaded traversal metrics.",
       },
       {
         image: "/styles/projects/groundwork/groundwork-hardware.png",
         title: "Diagnostics",
+        width: 1480,
+        height: 920,
         caption:
           "Live CPU topology, dual GPU metrics, RAM SPD timings, motherboard firmware, and signed drivers.",
       },
       {
         image: "/styles/projects/groundwork/groundwork-cleanup.png",
         title: "Storage Sense",
+        width: 1480,
+        height: 920,
         caption:
           "Dynamic reclaimable space calculation, expandable file accordions, and Recycle Bin safety protections.",
       },
       {
         image: "/styles/projects/groundwork/groundwork-apps.png",
         title: "Clean Uninstaller",
+        width: 1480,
+        height: 920,
         caption:
           "Catalog desktop and Store apps sorted by size, run official uninstallers, and clean residual AppData traces.",
       },
@@ -84,8 +93,18 @@ export const projects = [
       {
         image: "/styles/projects/recon/fresh/terminal.png",
         title: "Recon CLI test run",
+        width: 2880,
+        height: 1800,
         caption:
           "Actual terminal output from a local demo: 35 checks and two detected defects.",
+      },
+      {
+        image: "/styles/projects/recon/recon-report.png",
+        title: "OTel HTML Report",
+        width: 2880,
+        height: 1800,
+        caption:
+          "Self-contained HTML failure report with Phase 3 OpenTelemetry Trace IDs and Wave Latency Timeline.",
       },
     ],
   },
@@ -112,23 +131,31 @@ export const projects = [
       {
         image: "/styles/projects/tenvora/tenvora-dashboard.png",
         title: "Bilingual Ledger & Analytics",
+        width: 2880,
+        height: 1800,
         caption: "Bilingual business ledger: live sales, real-time debt tracking, and transaction analytics.",
       },
       {
         image: "/styles/projects/tenvora/fresh/sales.png",
         title: "Sales notebook",
+        width: 2880,
+        height: 1800,
         caption: "Record sales and payments in one business ledger.",
       },
       {
         image: "/styles/projects/tenvora/fresh/mobile.png",
         title: "Mobile sales ledger",
         format: "phone",
+        width: 720,
+        height: 1280,
         caption: "The Flutter companion: invoices, payments and outstanding balances.",
       },
       {
-        image: "/styles/projects/tenvora/tenvora-in-action.gif",
-        title: "Tenvora Walkthrough Demo",
-        caption: "Interactive ledger walkthrough: live sales, real-time debt tracking, and AI Copilot business assistant.",
+        image: "/styles/projects/tenvora/tenvora-reconciliation.png",
+        title: "Reconciliation & Audit",
+        width: 2880,
+        height: 1800,
+        caption: "Double-entry reconciliation view with tenant-isolated balance checks and audit trails.",
       },
     ],
     downloads: [
@@ -168,12 +195,17 @@ export const projects = [
       {
         image: "/styles/projects/logiflow/logiflow-map.png",
         title: "Logistics Corridor & GIS Network",
+        width: 2880,
+        height: 1800,
         caption:
-          "Pan-Vietnam shipping corridor coverage, live vehicle status indicators, and STOMP GPS telemetry telemetry streams.",
+          "Pan-Vietnam shipping corridor coverage, live vehicle status indicators, and STOMP GPS telemetry streams.",
       },
       {
         image: "/styles/projects/logiflow/logiflow-mobile.png",
         title: "Mobile Driver Operations",
+        format: "phone",
+        width: 780,
+        height: 1688,
         caption:
           "Flutter mobile interface for drivers to manage linehaul trips, inspect cargo manifests, and submit proofs of delivery.",
       },

@@ -55,6 +55,12 @@ export default function VillageApp() {
       audio.current?.enable(false);
       setSound(false);
     }
+    const titles = {
+      title: "Tran Trong Nhan — Workshop Village",
+      list: "Tran Trong Nhan — Software Engineer Portfolio",
+      game: "Workshop Village — Exploring Projects",
+    };
+    document.title = titles[mode] || "Tran Trong Nhan — Software Engineer";
   }, [mode]);
 
   // Handle URL hash changes & browser back/forward buttons
@@ -153,10 +159,8 @@ export default function VillageApp() {
               <span>Village</span>
             </h1>
             <p className="title-description">
-              An interactive 16-bit craftsman village showcasing my software
-              engineering projects, architecture, and tools.
+              An interactive 16-bit village showcasing four software engineering builds.
             </p>
-            <p className="press-start">PRESS ENTER OR SELECT BELOW</p>
             <div className="title-menu">
               <button className="primary-action" onClick={() => start(false)}>
                 New game
@@ -169,9 +173,6 @@ export default function VillageApp() {
               </a>
             </div>
             <div className="title-footer-meta">
-              <p className="title-note">
-                A short walk · Four engineering builds · No wrong turns
-              </p>
               <a
                 className="credits-link"
                 href="/styles/rpg/CREDITS.md"
