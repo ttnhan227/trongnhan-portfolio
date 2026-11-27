@@ -29,6 +29,8 @@ class VillageScene extends Phaser.Scene {
     this.map = null;
     this.tileLayers = [];
     this.signObjects = [];
+    this.groundShadows = [];
+    this.nightLights = [];
     this.npcSprite = null;
     this.catSprite = null;
     this.playerSprite = null;
@@ -121,9 +123,14 @@ class VillageScene extends Phaser.Scene {
     this.tileLayers = [];
     for (const s of this.signObjects) s.destroy();
     this.signObjects = [];
+    for (const sh of this.groundShadows) sh.destroy();
+    this.groundShadows = [];
+    for (const nl of this.nightLights) nl.destroy();
+    this.nightLights = [];
     this.map?.destroy();
     this.map = null;
     this.playerShadow?.destroy();
+    this.catShadow?.destroy();
     this.playerSprite?.destroy();
     this.npcSprite?.destroy();
     this.catSprite?.destroy();
@@ -199,19 +206,22 @@ class VillageScene extends Phaser.Scene {
 
     // Contact shadow + Player sprite
     this.playerShadow = this.add
-      .ellipse(this.ctrl.player.x, this.ctrl.player.y + 1, 10, 4, 0x12251f, 0.55)
+      .ellipse(this.ctrl.player.x, this.ctrl.player.y + 1, 10, 4, 0x162417, 0.42)
       .setDepth(18);
     this.playerSprite = this.add
       .sprite(this.ctrl.player.x, this.ctrl.player.y, "player", 0)
       .setOrigin(0.5, 0.9)
       .setDepth(20);
 
-    // Village Cat companion
+    // Village Cat companion + subtle contact shadow
     if (isVillage || this.ctrl.catFollowing) {
       this.ctrl.cat = {
         x: Math.max(24, this.ctrl.player.x - 18),
         y: Math.min(map.heightInPixels - 16, this.ctrl.player.y + 4),
       };
+      this.catShadow = this.add
+        .ellipse(this.ctrl.cat.x, this.ctrl.cat.y + 1, 9, 3, 0x162417, 0.36)
+        .setDepth(18);
       this.catSprite = this.add
         .sprite(this.ctrl.cat.x, this.ctrl.cat.y, "cat", 0)
         .setOrigin(0.5, 0.85)
@@ -219,34 +229,57 @@ class VillageScene extends Phaser.Scene {
       if (!this.ctrl.reduced) this.catSprite.play("cat-walk");
     }
 
-    // Nhân NPC inside his Workshop
+    // Nhân NPC inside his Workshop + subtle contact shadow
     if (id === "about") {
+      this.groundShadows.push(
+        this.add
+          .ellipse(5.5 * TILE, 4.6 * TILE + 1, 10, 4, 0x1a1510, 0.38)
+          .setDepth(18),
+      );
       this.npcSprite = this.add
         .sprite(5.5 * TILE, 4.6 * TILE, "npc", 0)
         .setOrigin(0.5, 0.9)
         .setDepth(19);
     }
 
-    // Crisp wooden building sign plaques in village
+    // Subtle ground contact shadows under key outdoor village props
     if (isVillage) {
+      const propShadows = [
+        [9.5 * TILE, 10.9 * TILE, 14, 5], // Stone well
+        [10.5 * TILE, 11.9 * TILE, 12, 4], // Noticeboard
+        [13.5 * TILE, 11.9 * TILE, 10, 4], // Mailbox
+        [9.5 * TILE, 6.9 * TILE, 10, 4], // Workshop lantern L
+        [14.5 * TILE, 6.9 * TILE, 10, 4], // Workshop lantern R
+        [10.5 * TILE, 15.9 * TILE, 10, 4], // South lantern L
+        [13.5 * TILE, 15.9 * TILE, 10, 4], // South lantern R
+        [17 * TILE, 13.9 * TILE, 26, 6], // Cargo cart
+        [2.5 * TILE, 8.9 * TILE, 12, 4], // Secret computer
+      ];
+      for (const [sx, sy, sw, sh] of propShadows) {
+        this.groundShadows.push(
+          this.add.ellipse(sx, sy, sw, sh, 0x162417, 0.32).setDepth(9),
+        );
+      }
       this.buildBuildingSigns();
     }
 
-    // Floating [E] interaction prompt badge
+    // Floating [E] interaction prompt badge — warm carved wood & parchment
     const badgeBg = this.add.graphics();
-    badgeBg.fillStyle(0x12251f, 1);
+    badgeBg.fillStyle(0x2b1a0e, 1);
     badgeBg.fillRect(-9, -7, 18, 13);
-    badgeBg.fillStyle(0xe7cb86, 1);
+    badgeBg.fillStyle(0x9b683e, 1);
     badgeBg.fillRect(-8, -6, 16, 11);
-    badgeBg.fillStyle(0x20372a, 1);
+    badgeBg.fillStyle(0xf3e5c3, 1);
     badgeBg.fillRect(-7, -5, 14, 9);
-    badgeBg.fillStyle(0xe7cb86, 1);
-    badgeBg.fillTriangle(-2, 5, 2, 5, 0, 8);
+    badgeBg.fillStyle(0x2b1a0e, 1);
+    badgeBg.fillTriangle(-3, 5, 3, 5, 0, 9);
+    badgeBg.fillStyle(0xf3e5c3, 1);
+    badgeBg.fillTriangle(-2, 4, 2, 4, 0, 7);
     const badgeText = this.add
       .text(0, -1, "E", {
         fontFamily: "Silkscreen, monospace",
         fontSize: "8px",
-        color: "#f3e8bd",
+        color: "#24160d",
         resolution: 2,
       })
       .setOrigin(0.5, 0.5);
@@ -263,18 +296,51 @@ class VillageScene extends Phaser.Scene {
       .setDepth(17)
       .setVisible(false);
 
-    // Night atmosphere overlay
+    // Cohesive Cool-Twilight Night Atmosphere + Warm Amber Lantern & Window Pools
+    this.ensureGlowTexture();
     this.nightOverlay = this.add
       .rectangle(
         map.widthInPixels / 2,
         map.heightInPixels / 2,
         map.widthInPixels + 64,
         map.heightInPixels + 64,
-        0x0c1b28,
-        0.42,
+        0x0d1b33,
+        0.48,
       )
       .setDepth(50)
       .setVisible(this.ctrl.night);
+
+    const lightSources = isVillage
+      ? [
+          // 4 Street Lanterns (bright warm amber pools)
+          { x: 9.5 * TILE, y: 6.4 * TILE, scale: 0.92, alpha: 0.72 },
+          { x: 14.5 * TILE, y: 6.4 * TILE, scale: 0.92, alpha: 0.72 },
+          { x: 10.5 * TILE, y: 15.4 * TILE, scale: 0.92, alpha: 0.72 },
+          { x: 13.5 * TILE, y: 15.4 * TILE, scale: 0.92, alpha: 0.72 },
+          // Warm doorway / window glow for all 5 buildings
+          { x: 11.5 * TILE, y: 6.2 * TILE, scale: 1.05, alpha: 0.52 }, // Nhân's Workshop
+          { x: 5.5 * TILE, y: 5.2 * TILE, scale: 0.95, alpha: 0.48 }, // Groundwork
+          { x: 19.5 * TILE, y: 5.2 * TILE, scale: 0.95, alpha: 0.48 }, // Recon QA
+          { x: 4.5 * TILE, y: 13.2 * TILE, scale: 0.95, alpha: 0.48 }, // Tenvora
+          { x: 19.5 * TILE, y: 13.2 * TILE, scale: 0.95, alpha: 0.48 }, // LogiFlow
+        ]
+      : [
+          // Warm indoor hearth/desk lamp glow
+          { x: 7.5 * TILE, y: 4.5 * TILE, scale: 1.5, alpha: 0.55 },
+        ];
+
+    lightSources.forEach((src, i) => {
+      const glow = this.add
+        .image(src.x, src.y, "lantern-glow")
+        .setScale(src.scale)
+        .setAlpha(src.alpha)
+        .setBlendMode(Phaser.BlendModes.ADD)
+        .setDepth(51)
+        .setVisible(this.ctrl.night);
+      glow.setData("baseAlpha", src.alpha);
+      glow.setData("phase", i * 1.3);
+      this.nightLights.push(glow);
+    });
 
     // Subtle ambient fireflies
     if (!this.ctrl.reduced) {
@@ -306,6 +372,28 @@ class VillageScene extends Phaser.Scene {
     }
   }
 
+  ensureGlowTexture() {
+    if (this.textures.exists("lantern-glow")) return;
+    const size = 96;
+    const canvasTex = this.textures.createCanvas("lantern-glow", size, size);
+    const ctx = canvasTex.getContext();
+    const grad = ctx.createRadialGradient(
+      size / 2,
+      size / 2,
+      2,
+      size / 2,
+      size / 2,
+      size / 2,
+    );
+    grad.addColorStop(0, "rgba(255, 214, 128, 0.92)");
+    grad.addColorStop(0.35, "rgba(244, 174, 82, 0.45)");
+    grad.addColorStop(0.7, "rgba(218, 134, 52, 0.14)");
+    grad.addColorStop(1, "rgba(218, 134, 52, 0)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, size, size);
+    canvasTex.refresh();
+  }
+
   buildBuildingSigns() {
     for (const b of BUILDINGS) {
       const isVisited = this.ctrl.visited.has(b.id);
@@ -317,7 +405,7 @@ class VillageScene extends Phaser.Scene {
         .text(0, 0, b.label, {
           fontFamily: "Silkscreen, monospace",
           fontSize: "7px",
-          color: isWorkshop || isVisited ? "#e7cb86" : "#f3e8bd",
+          color: isWorkshop || isVisited ? "#3b210e" : "#26180f",
           resolution: 2,
         })
         .setOrigin(0.5, 0.5);
@@ -326,12 +414,17 @@ class VillageScene extends Phaser.Scene {
       const bw = Math.ceil(label.width) + padX * 2;
       const bh = 11;
       const g = this.add.graphics();
-      g.fillStyle(0x12251f, 0.95);
+      // Subtle drop shadow + carved timber border + warm parchment plaque face
+      g.fillStyle(0x1f140c, 0.45);
+      g.fillRect(-bw / 2, -bh / 2 + 2, bw, bh);
+      g.fillStyle(0x2b1a0e, 1);
       g.fillRect(-bw / 2 - 1, -bh / 2 - 1, bw + 2, bh + 2);
-      g.fillStyle(isWorkshop || isVisited ? 0xe7cb86 : 0xa58161, 1);
+      g.fillStyle(isWorkshop || isVisited ? 0xd8a856 : 0x9b683e, 1);
       g.fillRect(-bw / 2, -bh / 2, bw, bh);
-      g.fillStyle(0x20372a, 1);
+      g.fillStyle(isWorkshop || isVisited ? 0xfaecc8 : 0xf3e5c3, 1);
       g.fillRect(-bw / 2 + 1, -bh / 2 + 1, bw - 2, bh - 2);
+      g.fillStyle(0xdec79b, 1);
+      g.fillRect(-bw / 2 + 1, bh / 2 - 2, bw - 2, 1);
 
       const container = this.add.container(Math.round(cx), Math.round(cy), [
         g,
@@ -357,6 +450,17 @@ class VillageScene extends Phaser.Scene {
     if (this.nightOverlay) {
       this.nightOverlay.setVisible(this.ctrl.night);
     }
+    for (const glow of this.nightLights) {
+      glow.setVisible(this.ctrl.night);
+      if (this.ctrl.night) {
+        const base = glow.getData("baseAlpha");
+        const phase = glow.getData("phase");
+        const flicker = this.ctrl.reduced
+          ? 0
+          : Math.sin(this.ctrl.time * 3.2 + phase) * 0.05;
+        glow.setAlpha(base + flicker);
+      }
+    }
 
     if (!this.ctrl.paused) {
       this.ctrl.stepUpdate(dt);
@@ -376,13 +480,13 @@ class VillageScene extends Phaser.Scene {
       this.playerSprite.setFrame(idleFrames[p.direction] ?? 0);
     }
 
-    // Sync cat sprite
+    // Sync cat sprite & shadow
     if (this.catSprite) {
-      this.catSprite.setPosition(
-        Math.round(this.ctrl.cat.x),
-        Math.round(this.ctrl.cat.y),
-      );
+      const cx = Math.round(this.ctrl.cat.x);
+      const cy = Math.round(this.ctrl.cat.y);
+      this.catSprite.setPosition(cx, cy);
       this.catSprite.setDepth(18 + Math.floor(this.ctrl.cat.y / 16));
+      this.catShadow?.setPosition(cx, cy + 1);
     }
 
     // Sync floating [E] interaction badge

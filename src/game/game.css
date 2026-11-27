@@ -331,7 +331,7 @@ h1, h2, h3, h4, p {
   min-height: 100dvh;
   display: grid;
   place-items: center;
-  padding: 12px 20px;
+  padding: 8px 16px;
   background: #12251f;
   overflow-x: clip;
 }
@@ -341,7 +341,7 @@ h1, h2, h3, h4, p {
   width: fit-content;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .game-hud {
@@ -471,7 +471,7 @@ h1, h2, h3, h4, p {
   background-color: #12251f;
   background-clip: padding-box;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.58);
-  width: min(768px, calc(100vw - 40px));
+  width: min(704px, calc(100vw - 40px), calc((100dvh - 216px) * 4 / 3));
   aspect-ratio: 4 / 3;
   margin: auto;
   max-width: 100%;
@@ -500,8 +500,8 @@ h1, h2, h3, h4, p {
 .game-dock {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 8px 12px;
+  gap: 6px;
+  padding: 6px 10px;
   background-color: #211913;
   background-clip: padding-box;
   border: 8px solid transparent;

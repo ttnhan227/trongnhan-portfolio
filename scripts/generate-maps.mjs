@@ -112,13 +112,13 @@ function buildVillageMap() {
   const buildings = makeGrid(W, H);
   const props = makeGrid(W, H);
 
-  // 1. Lush forest grass ground with subtle tuft variety (TilesetFloor deep green row 12)
+  // 1. Cohesive Spring-Green Grass Ground (TilesetFloor cols 0..4, row 12 — matches TilesetWater grass banks seamlessly!)
   const grassTufts = [
-    t("TilesetFloor", 11, 12),
-    t("TilesetFloor", 12, 12),
-    t("TilesetFloor", 13, 12),
-    t("TilesetFloor", 14, 12),
-    t("TilesetFloor", 15, 12),
+    t("TilesetFloor", 0, 12),
+    t("TilesetFloor", 1, 12),
+    t("TilesetFloor", 2, 12),
+    t("TilesetFloor", 3, 12),
+    t("TilesetFloor", 4, 12),
   ];
   for (let y = 0; y < H; y++) {
     for (let x = 0; x < W; x++) {
@@ -137,7 +137,7 @@ function buildVillageMap() {
     }
   }
 
-  // 2. Auto-tiled dirt path network (using exact TilesetFloor cols 11..14, rows 7..10)
+  // 2. Auto-tiled warm dirt path network (TilesetFloor cols 0..3, rows 7..10 — exact matching spring-green outer grass edges!)
   const roadMask = new Set();
   const addRoad = (x, y, rw, rh) => {
     for (let j = y; j < y + rh; j++) {
@@ -147,7 +147,7 @@ function buildVillageMap() {
     }
   };
 
-  // South entrance avenue from spawn (x:11..12, y:12..17)
+  // South entrance avenue from spawn (x:11..12, y:11..17)
   addRoad(11, 11, 2, 7);
   // Central village square plaza (x:9..14, y:8..11)
   addRoad(9, 8, 6, 4);
@@ -156,135 +156,111 @@ function buildVillageMap() {
   // West lane to Groundwork Library (x:4..9, y:7..8) & doorway (x:5..6, y:6)
   addRoad(4, 7, 6, 2);
   addRoad(5, 6, 2, 1);
-  // Southwest lane to Tenvora Shop (x:4..9, y:10..11) & doorway (x:5..6, y:12..13)
-  addRoad(4, 10, 6, 2);
-  addRoad(5, 12, 2, 2);
   // East lane across wooden bridge to Recon QA Lab (x:14..19, y:7..8) & doorway (x:18..19, y:6)
   addRoad(14, 7, 6, 2);
   addRoad(18, 6, 2, 1);
-  // Southeast lane to LogiFlow Station (x:14..19, y:10..11) & doorway (x:18..19, y:12..13)
-  addRoad(14, 10, 6, 2);
-  addRoad(18, 12, 2, 2);
+  // South cross-lane connecting Tenvora & LogiFlow doorways (y:14, x:4..19)
+  addRoad(4, 14, 16, 1);
 
   const hasR = (x, y) => roadMask.has(`${x},${y}`);
   for (let y = 0; y < H; y++) {
     for (let x = 0; x < W; x++) {
       if (!hasR(x, y)) continue;
-      // Don't paint dirt under the eastern brook (x:15..16, y:0..9) — bridge covers it
-      if ((x === 15 || x === 16) && y <= 9) continue;
+      // Leave brook channel (x:15..16, y:0..10) clear of dirt so water + bridge sit cleanly
+      if ((x === 15 || x === 16) && y <= 10) continue;
       const n = hasR(x, y - 1);
       const s = hasR(x, y + 1);
       const w = hasR(x - 1, y);
       const e = hasR(x + 1, y);
 
-      let col = 12,
-        row = 8; // center dirt
+      let col = 1,
+        row = 8; // solid center dirt
       if (!n && !w && s && e) {
-        col = 11;
+        col = 0;
         row = 7;
       } else if (!n && !e && s && w) {
-        col = 13;
+        col = 2;
         row = 7;
       } else if (!s && !w && n && e) {
-        col = 11;
+        col = 0;
         row = 9;
       } else if (!s && !e && n && w) {
-        col = 13;
+        col = 2;
         row = 9;
       } else if (!n && s && w && e) {
-        col = 12;
+        col = 1;
         row = 7;
       } else if (!s && n && w && e) {
-        col = 12;
+        col = 1;
         row = 9;
       } else if (!w && e && n && s) {
-        col = 11;
+        col = 0;
         row = 8;
       } else if (!e && w && n && s) {
-        col = 13;
+        col = 2;
         row = 8;
       } else if (!w && !e && n && s) {
-        col = 14;
+        col = 3;
         row = 8;
       } else if (!n && !s && w && e) {
-        col = 12;
+        col = 1;
         row = 10;
       } else if (!n && !w && !e && s) {
-        col = 14;
+        col = 3;
         row = 7;
       } else if (!s && !w && !e && n) {
-        col = 14;
+        col = 3;
         row = 9;
       } else if (!w && !n && !s && e) {
-        col = 11;
+        col = 0;
         row = 10;
       } else if (!e && !n && !s && w) {
-        col = 13;
+        col = 2;
         row = 10;
       }
       setTile(paths, W, H, x, y, t("TilesetFloor", col, row));
     }
   }
 
-  // 3. Eastern Brook & Pond (x:15..16, y:0..8, widening to pond at y:0..2)
-  for (let y = 0; y <= 8; y++) {
-    setTile(water, W, H, 15, y, t("TilesetWater", 0, 7)); // left bank
-    setTile(water, W, H, 16, y, t("TilesetWater", 2, 7)); // right bank
+  // 3. Eastern Brook & Pond (x:15..16, y:0..10)
+  // Straight grassy riverbanks at y:0..6 and y:9; solid blue water under bridge at y:7..8 so ZERO white shore foam peeks out!
+  for (let y = 0; y <= 6; y++) {
+    setTile(water, W, H, 15, y, t("TilesetWater", 0, 7));
+    setTile(water, W, H, 16, y, t("TilesetWater", 2, 7));
   }
-  // Bottom rounded pond shore at y:9
-  setTile(water, W, H, 15, 9, t("TilesetWater", 0, 8));
-  setTile(water, W, H, 16, 9, t("TilesetWater", 2, 8));
-  // Lily pad & water sparkle accents
+  // Pure water beneath the wooden bridge (y:7..8) — clean seamless span!
+  for (let y = 7; y <= 8; y++) {
+    setTile(water, W, H, 15, y, t("TilesetWater", 1, 7));
+    setTile(water, W, H, 16, y, t("TilesetWater", 1, 7));
+  }
+  // 1-tile calm channel below bridge (y:9) and rounded pond shore at y:10
+  setTile(water, W, H, 15, 9, t("TilesetWater", 0, 7));
+  setTile(water, W, H, 16, 9, t("TilesetWater", 2, 7));
+  setTile(water, W, H, 15, 10, t("TilesetWater", 0, 8));
+  setTile(water, W, H, 16, 10, t("TilesetWater", 2, 8));
+  // Subtle lily pad & water sparkle accents (well clear of bridge)
   setTile(water, W, H, 15, 2, t("TilesetWater", 11, 3));
   setTile(water, W, H, 16, 5, t("TilesetWater", 11, 1));
 
-  // 4. Warm Wooden Bridge crossing the brook at y:7..8, x:15..16
+  // 4. Warm Wooden Bridge cleanly spanning x:15..16, y:7..8 (full-width deck planks with top & bottom rails)
   setTile(bridge, W, H, 15, 7, t("TilesetWater", 0, 12));
   setTile(bridge, W, H, 16, 7, t("TilesetWater", 2, 12));
   setTile(bridge, W, H, 15, 8, t("TilesetWater", 0, 14));
   setTile(bridge, W, H, 16, 8, t("TilesetWater", 2, 14));
 
   // 5. Five Distinct Pitched-Roof Village Buildings (TilesetHouse rows 0..2)
-  // Nhân's Workshop (center north, 4x3 at x:10..13, y:4..6, door at x:11, y:6)
+  // Nhân's Workshop (center north, 4x3 at x:10..13, y:4..6)
   stamp(buildings, W, H, "TilesetHouse", 0, 0, 4, 3, 10, 4);
-  // Groundwork Library (northwest, 4x3 at x:3..6, y:3..5, door at x:5, y:5)
+  // Groundwork Library (northwest, 4x3 at x:3..6, y:3..5)
   stamp(buildings, W, H, "TilesetHouse", 19, 0, 4, 3, 3, 3);
-  // Recon QA Lab (northeast across bridge, 3x3 at x:18..20, y:3..5, door at x:19, y:5)
+  // Recon QA Lab (northeast across bridge, 3x3 at x:18..20, y:3..5)
   stamp(buildings, W, H, "TilesetHouse", 16, 0, 3, 3, 18, 3);
-  // Tenvora Shop (southwest, 4x3 at x:3..6, y:12..14? Wait: put Tenvora at y:12..14, door facing north or south!)
-  // All TilesetHouse doors face SOUTH! So place Tenvora at x:3..6, y:11..13 with road at y:14!
-  // Let's keep Tenvora at x:3..6, y:11..13 (door at x:4.5, y:14) and LogiFlow at x:18..20, y:11..13 (door at x:19, y:14)!
-  // Let's add south roads in front of Tenvora & LogiFlow so players walk right up to their front doors!
-  for (let x = 4; x <= 11; x++) {
-    setTile(paths, W, H, x, 14, t("TilesetFloor", x === 4 ? 11 : 12, 10));
-  }
-  for (let x = 12; x <= 19; x++) {
-    setTile(paths, W, H, x, 14, t("TilesetFloor", x === 19 ? 13 : 12, 10));
-  }
-  // Connect central avenue cleanly at (11,14) & (12,14)
-  setTile(paths, W, H, 11, 14, t("TilesetFloor", 12, 8));
-  setTile(paths, W, H, 12, 14, t("TilesetFloor", 12, 8));
-  // Clear dirt under southern building footprints (y:11..13)
-  for (let y = 11; y <= 13; y++) {
-    for (let x = 3; x <= 6; x++) setTile(paths, W, H, x, y, 0);
-    for (let x = 18; x <= 20; x++) setTile(paths, W, H, x, y, 0);
-  }
-  // Clear unused side spurs at y:10..11
-  for (let x = 4; x <= 8; x++) {
-    setTile(paths, W, H, x, 10, 0);
-    setTile(paths, W, H, x, 11, 0);
-  }
-  for (let x = 15; x <= 19; x++) {
-    setTile(paths, W, H, x, 10, 0);
-    setTile(paths, W, H, x, 11, 0);
-  }
-
-  // Stamp Tenvora Shop (terracotta red gable, 4x3 at x:3..6, y:11..13)
+  // Tenvora Shop (southwest, 4x3 at x:3..6, y:11..13)
   stamp(buildings, W, H, "TilesetHouse", 12, 0, 4, 3, 3, 11);
-  // Stamp LogiFlow Station (warm timber depot, 3x3 at x:18..20, y:11..13)
+  // LogiFlow Station (southeast, 3x3 at x:18..20, y:11..13)
   stamp(buildings, W, H, "TilesetHouse", 26, 0, 3, 3, 18, 11);
 
-  // 6. Props: Lush Border Trees, Central Stone Well, Noticeboard, Mailbox, Lanterns, Flowers, Cart, Secret Computer
+  // 6. Props: Lush Border Trees, Central Stone Well, Noticeboard, Mailbox, Lanterns, Flowers, Cart, Secret Terminal
   const treePositions = [
     // Northern woodland border
     { x: 0, y: 0, kind: "pine" },
@@ -326,7 +302,7 @@ function buildVillageMap() {
     }
   }
 
-  // Central Plaza Stone Well (x:11..12? Put at x:11, y:9..10? No, keep x:11..12 clear for spawn->workshop walk! Put well at x:9, y:9!)
+  // Central Plaza Stone Well (x:9, y:9..10)
   setTile(props, W, H, 9, 9, t("TilesetElement", 7, 1));
   setTile(props, W, H, 9, 10, t("TilesetElement", 7, 2));
 
@@ -334,35 +310,36 @@ function buildVillageMap() {
   setTile(props, W, H, 10, 11, t("TilesetElement", 1, 2));
   // Village Mailbox (contact) at x:13, y:11 (right of south plaza)
   setTile(props, W, H, 13, 11, t("TilesetElement", 13, 0));
-  // Secret Old Terminal (secret) tucked in northwest grove at x:2, y:2
-  setTile(props, W, H, 2, 2, t("TilesetElement", 2, 6));
+  // Secret Old Terminal (secret) tucked in western woodland clearing at x:2, y:8 — completely clear of Groundwork & Tenvora plaques!
+  setTile(props, W, H, 2, 8, t("TilesetElement", 2, 6));
 
-  // Lanterns flanking Nhân's Workshop & South Avenue
+  // Street Lanterns flanking Nhân's Workshop & South Avenue (also emit warm amber pools in Night mode!)
   setTile(props, W, H, 9, 6, t("TilesetElement", 6, 3));
   setTile(props, W, H, 14, 6, t("TilesetElement", 6, 3));
   setTile(props, W, H, 10, 15, t("TilesetElement", 6, 3));
   setTile(props, W, H, 13, 15, t("TilesetElement", 6, 3));
 
-  // LogiFlow wooden cargo cart & crates beside LogiFlow Station
+  // LogiFlow wooden cargo cart beside LogiFlow Station (x:16..17, y:12..13 — clear of door & plaque)
   stamp(props, W, H, "TilesetElement", 0, 3, 2, 2, 16, 12);
-  // Tenvora market barrel & potted plant
+  // Tenvora market barrel (x:7, y:13 — clear of door & plaque)
   setTile(props, W, H, 7, 13, t("TilesetElement", 4, 0));
-  // Groundwork crate & sign
+  // Groundwork wooden crate (x:7, y:5 — clear of door & plaque)
   setTile(props, W, H, 7, 5, t("TilesetElement", 0, 0));
 
-  // Wildflowers & Sunflowers scattered on open grass
+  // Wildflowers & Sunflowers placed strictly on open grass away from all doors & rooftop plaques
   const flowers = [
     [3, 9, 0, 11],
     [4, 9, 1, 11],
     [7, 9, 6, 11],
     [8, 5, 3, 11],
-    [14, 4, 1, 11],
-    [17, 10, 6, 11],
+    [14, 3, 1, 11],
     [21, 9, 0, 11],
+    [21, 13, 6, 11],
     [8, 12, 2, 11],
-    [15, 12, 3, 11],
+    [14, 12, 3, 11],
     [9, 15, 6, 11],
     [14, 15, 1, 11],
+    [16, 15, 6, 11],
   ];
   for (const [fx, fy, cx, cy] of flowers) {
     setTile(props, W, H, fx, fy, t("TilesetNature", cx, cy));
@@ -376,9 +353,9 @@ function buildVillageMap() {
     { name: "building-recon-qa", x: 18 * 16, y: 3 * 16, width: 3 * 16, height: 46 },
     { name: "building-tenvora", x: 3 * 16, y: 11 * 16, width: 4 * 16, height: 46 },
     { name: "building-logiflow", x: 18 * 16, y: 11 * 16, width: 3 * 16, height: 46 },
-    // Brook water (north of bridge y:0..7, south of bridge y:9..10)
+    // Brook water (north of bridge y:0..7, south of bridge y:9..11)
     { name: "water-north", x: 15 * 16, y: 0, width: 32, height: 7 * 16 },
-    { name: "water-south", x: 15 * 16, y: 9 * 16, width: 32, height: 16 },
+    { name: "water-south", x: 15 * 16, y: 9 * 16, width: 32, height: 32 },
     // Central stone well
     { name: "well", x: 9 * 16 + 2, y: 9 * 16 + 8, width: 12, height: 20 },
     // Noticeboard & Mailbox
@@ -466,7 +443,7 @@ function buildVillageMap() {
       name: "Inspect the old computer",
       type: "secret",
       x: 2.5 * 16,
-      y: 2.5 * 16,
+      y: 8.5 * 16,
       properties: [{ name: "id", type: "string", value: "secret" }],
     },
   ];
@@ -541,18 +518,45 @@ function buildInteriorMap() {
   const walls = makeGrid(W, H);
   const props = makeGrid(W, H);
 
-  // Warm parchment-timber interior floor
+  // Clean uniform warm parchment-stone interior floor with proper perimeter border tiles (no striped seam!)
   for (let y = 2; y < H - 1; y++) {
     for (let x = 1; x < W - 1; x++) {
-      const gid = (x + y) % 2 === 0 ? t("TilesetInteriorFloor", 12, 1) : t("TilesetInteriorFloor", 13, 1);
-      setTile(ground, W, H, x, y, gid);
+      let col = 12,
+        row = 1; // clean center floor tile
+      if (y === 2 && x === 1) {
+        col = 11;
+        row = 0;
+      } else if (y === 2 && x === W - 2) {
+        col = 13;
+        row = 0;
+      } else if (y === H - 2 && x === 1) {
+        col = 11;
+        row = 2;
+      } else if (y === H - 2 && x === W - 2) {
+        col = 13;
+        row = 2;
+      } else if (y === 2) {
+        col = 12;
+        row = 0;
+      } else if (y === H - 2) {
+        col = 12;
+        row = 2;
+      } else if (x === 1) {
+        col = 11;
+        row = 1;
+      } else if (x === W - 2) {
+        col = 13;
+        row = 1;
+      }
+      setTile(ground, W, H, x, y, t("TilesetInteriorFloor", col, row));
     }
   }
-  // Woven welcome rug in center (x:6..8, y:6..8)
+
+  // Woven welcome rug centered cleanly in room (x:6..8, y:6..8)
   stamp(ground, W, H, "TilesetElement", 13, 4, 3, 3, 6, 6);
-  // Exit mat at x:6..8, y:10..11
+  // Warm wooden doorway threshold at x:6..8, y:11
   setTile(ground, W, H, 6, 11, t("TilesetInteriorFloor", 1, 1));
-  setTile(ground, W, H, 7, 11, t("TilesetInteriorFloor", 2, 1));
+  setTile(ground, W, H, 7, 11, t("TilesetInteriorFloor", 1, 1));
   setTile(ground, W, H, 8, 11, t("TilesetInteriorFloor", 1, 1));
 
   // Solid stone/timber perimeter walls (y:0..1 top, x:0 left, x:14 right, y:11 bottom except doorway x:6..8)
@@ -568,7 +572,7 @@ function buildInteriorMap() {
     setTile(walls, W, H, W - 1, y, t("TilesetInteriorFloor", 13, 13));
   }
 
-  // Interior furnishings: bookshelves along north wall, central workbench counter at x:4..11, y:3 (y:48..68), potted plants
+  // Interior furnishings: symmetrical bookshelves along north wall, central workbench counter at x:4..11, y:3, corner plants
   stamp(props, W, H, "TilesetElement", 8, 7, 2, 2, 2, 1);
   stamp(props, W, H, "TilesetElement", 8, 7, 2, 2, 11, 1);
   stamp(props, W, H, "TilesetElement", 0, 7, 1, 2, 1, 9);
@@ -579,7 +583,7 @@ function buildInteriorMap() {
   stamp(props, W, H, "TilesetElement", 2, 10, 3, 1, 6, 3);
   stamp(props, W, H, "TilesetElement", 6, 7, 2, 2, 9, 2);
 
-  // Decorative crates/chest in corners
+  // Scroll chest tucked cleanly in southeast corner of rug area
   setTile(props, W, H, 10, 8, t("TilesetElement", 6, 0));
 
   const collisions = [
@@ -627,4 +631,4 @@ const outDir = path.resolve("d:/projects/trongnhan-portfolio/public/styles/maps"
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, "village.json"), JSON.stringify(buildVillageMap(), null, 2));
 fs.writeFileSync(path.join(outDir, "interior.json"), JSON.stringify(buildInteriorMap(), null, 2));
-console.log("Generated village.json (24x18) and interior.json (15x12) cleanly!");
+console.log("Regenerated polished village.json (24x18) and interior.json (15x12)!");

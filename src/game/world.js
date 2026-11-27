@@ -92,7 +92,7 @@ export function createScene(id = "village") {
     { x: 3 * 16, y: 11 * 16, w: 4 * 16, h: 46 },
     { x: 18 * 16, y: 11 * 16, w: 3 * 16, h: 46 },
     { x: 15 * 16, y: 0, w: 32, h: 7 * 16 },
-    { x: 15 * 16, y: 9 * 16, w: 32, h: 16 },
+    { x: 15 * 16, y: 9 * 16, w: 32, h: 32 },
     { x: 9 * 16 + 2, y: 9 * 16 + 8, w: 12, h: 20 },
     { x: 10 * 16 + 2, y: 11 * 16 + 2, w: 12, h: 12 },
     { x: 13 * 16 + 2, y: 11 * 16 + 2, w: 12, h: 12 },
@@ -106,7 +106,7 @@ export function createScene(id = "village") {
   entities.push(
     entity("experience", "Read the noticeboard", 10.5, 11.5, "board"),
     entity("contact", "Open the mailbox", 13.5, 11.5, "mailbox"),
-    entity("secret", "Inspect the old computer", 2.5, 2.5, "secret"),
+    entity("secret", "Inspect the old computer", 2.5, 8.5, "secret"),
   );
 
   return { id, width: 24, height: 18, paths, obstacles, entities };
