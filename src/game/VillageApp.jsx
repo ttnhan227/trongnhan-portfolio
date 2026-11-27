@@ -142,17 +142,15 @@ export default function VillageApp() {
     return (
       <main className="title-screen">
         <div className="title-art" aria-hidden="true">
-          <div className="forest-layer forest-back" />
-          <div className="forest-layer forest-middle" />
-          <div className="forest-layer forest-lights" />
-          <div className="forest-layer forest-front" />
+          <div className="title-village-backdrop" />
+          <div className="title-village-vignette" />
         </div>
 
         <div className="title-content">
           <div className="title-card ui-frame-wood">
             <div className="title-crest">
               <img
-                src="/styles/characters/avatar.gif"
+                src="/styles/village/sprites/VillagerFace.png"
                 alt=""
                 width="64"
                 height="64"
@@ -294,7 +292,7 @@ export default function VillageApp() {
               onClick={() => setPanel("journal")}
             >
               <img
-                src="/styles/icons/32x32/13.png"
+                src="/styles/village/icons/journal.png"
                 alt=""
                 width="20"
                 height="20"
@@ -307,7 +305,7 @@ export default function VillageApp() {
               onClick={() => setPanel("groundwork")}
             >
               <img
-                src="/styles/icons/32x32/29.png"
+                src="/styles/village/icons/projects.png"
                 alt=""
                 width="20"
                 height="20"
@@ -320,7 +318,7 @@ export default function VillageApp() {
               onClick={() => setPanel("skills")}
             >
               <img
-                src="/styles/icons/32x32/11.png"
+                src="/styles/village/icons/skills.png"
                 alt=""
                 width="20"
                 height="20"
@@ -344,7 +342,7 @@ export default function VillageApp() {
               }}
             >
               <img
-                src="/styles/icons/32x32/16.png"
+                src="/styles/village/icons/audio.png"
                 alt=""
                 width="20"
                 height="20"
@@ -358,7 +356,7 @@ export default function VillageApp() {
               onClick={toList}
             >
               <img
-                src="/styles/icons/32x32/1.png"
+                src="/styles/village/icons/portfolio.png"
                 alt=""
                 width="20"
                 height="20"

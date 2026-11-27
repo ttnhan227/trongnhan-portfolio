@@ -75,11 +75,11 @@ h1, h2, h3, h4, p {
 }
 
 /* ==========================================================================
-   Kenney 9-Slice Pixel UI Primitives (CC0)
+   Ninja Adventure 9-Slice Pixel UI Primitives (CC0)
    ========================================================================== */
 .ui-frame-wood {
-  border: 12px solid transparent;
-  border-image: url('/styles/rpg/ui/brown.png') 6 stretch;
+  border: 10px solid transparent;
+  border-image: url('/styles/village/ui/panel_wood.png') 5 stretch;
   background-color: #162b22;
   background-clip: padding-box;
   image-rendering: pixelated;
@@ -87,8 +87,8 @@ h1, h2, h3, h4, p {
 }
 
 .ui-btn-wood {
-  border: 8px solid transparent !important;
-  border-image: url('/styles/rpg/ui/brown.png') 6 stretch !important;
+  border: 6px solid transparent !important;
+  border-image: url('/styles/village/ui/panel_bg.png') 4 stretch !important;
   background-color: #1c3327 !important;
   background-clip: padding-box !important;
   image-rendering: pixelated;
@@ -98,33 +98,33 @@ h1, h2, h3, h4, p {
 }
 
 .ui-btn-wood:hover:not(:disabled) {
-  filter: brightness(1.1);
+  filter: brightness(1.12);
 }
 
 .ui-btn-wood:active:not(:disabled),
 .ui-btn-wood[aria-pressed="true"] {
-  border-image-source: url('/styles/rpg/ui/brown_pressed.png') !important;
+  border-image-source: url('/styles/village/ui/panel_bg_2.png') !important;
   background-color: #284435 !important;
   color: var(--gold) !important;
 }
 
 .ui-btn-parchment {
-  border: 8px solid transparent !important;
-  border-image: url('/styles/rpg/ui/tan.png') 6 fill stretch !important;
+  border: 6px solid transparent !important;
+  border-image: url('/styles/village/ui/btn_normal.png') 3 fill stretch !important;
   background-color: transparent !important;
   image-rendering: pixelated;
-  color: #12251f !important;
+  color: #24160d !important;
   font-weight: 700 !important;
   box-shadow: none !important;
   transition: filter 0.12s ease, transform 0.1s ease;
 }
 
 .ui-btn-parchment:hover:not(:disabled) {
-  filter: brightness(1.06);
+  filter: brightness(1.08);
 }
 
 .ui-btn-parchment:active:not(:disabled) {
-  border-image-source: url('/styles/rpg/ui/tan_pressed.png') !important;
+  border-image-source: url('/styles/village/ui/btn_pressed.png') !important;
   transform: translateY(1px);
 }
 
@@ -189,39 +189,25 @@ h1, h2, h3, h4, p {
 .title-art {
   position: absolute;
   inset: 0;
-  background: #14221d;
+  background: #0f1d18;
   overflow: hidden;
 }
 
-.forest-layer {
+.title-village-backdrop {
   position: absolute;
-  inset: 0;
-  background-repeat: repeat-x;
-  background-position: center bottom;
-  background-size: auto 100%;
+  inset: -16px;
+  background: url('/styles/village/ui/title-backdrop.png') center / cover no-repeat;
   image-rendering: pixelated;
+  filter: blur(3px) brightness(0.62) saturate(0.95);
+  transform: scale(1.04);
   pointer-events: none;
 }
 
-.forest-back {
-  background-image: url('/styles/rpg/forest/parallax-forest-back-trees.png');
-  opacity: 0.65;
-}
-
-.forest-middle {
-  background-image: url('/styles/rpg/forest/parallax-forest-middle-trees.png');
-  opacity: 0.85;
-}
-
-.forest-lights {
-  background-image: url('/styles/rpg/forest/parallax-forest-lights.png');
-  mix-blend-mode: screen;
-  opacity: 0.55;
-}
-
-.forest-front {
-  background-image: url('/styles/rpg/forest/parallax-forest-front-trees.png');
-  opacity: 0.95;
+.title-village-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(16, 33, 27, 0.25) 0%, rgba(11, 23, 19, 0.86) 80%);
+  pointer-events: none;
 }
 
 .title-content {
@@ -238,17 +224,18 @@ h1, h2, h3, h4, p {
 .title-crest {
   display: inline-grid;
   place-items: center;
-  padding: 6px;
+  width: 84px;
+  height: 84px;
+  padding: 10px;
   margin-bottom: 14px;
-  border: 6px solid transparent;
-  border-image: url('/styles/rpg/ui/tan.png') 6 fill stretch;
+  background: url('/styles/village/ui/FacesetBox.png') center / 100% 100% no-repeat;
   image-rendering: pixelated;
 }
 
 .title-avatar {
   display: block;
-  width: 64px;
-  height: 64px;
+  width: 60px;
+  height: 60px;
   image-rendering: pixelated;
 }
 
@@ -353,7 +340,7 @@ h1, h2, h3, h4, p {
   background-color: #162b22;
   background-clip: padding-box;
   border: 8px solid transparent;
-  border-image: url('/styles/rpg/ui/brown.png') 6 stretch;
+  border-image: url('/styles/village/ui/panel_wood.png') 5 stretch;
   image-rendering: pixelated;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
 }
@@ -430,7 +417,7 @@ h1, h2, h3, h4, p {
   align-items: center;
   justify-content: center;
   border: 6px solid transparent;
-  border-image: url('/styles/rpg/ui/brown.png') 6 stretch;
+  border-image: url('/styles/village/ui/panel_bg.png') 4 stretch;
   background-color: #1c3327;
   background-clip: padding-box;
   image-rendering: pixelated;
@@ -441,10 +428,10 @@ h1, h2, h3, h4, p {
 }
 
 .hud-actions .hud-journal-btn {
-  border-image-source: url('/styles/rpg/ui/tan.png');
-  border-image-slice: 6 fill;
+  border-image-source: url('/styles/village/ui/btn_normal.png');
+  border-image-slice: 3 fill;
   background-color: transparent;
-  color: #12251f;
+  color: #24160d;
   font-weight: 700;
 }
 
@@ -453,7 +440,7 @@ h1, h2, h3, h4, p {
 }
 
 .hud-actions button[aria-pressed="true"] {
-  border-image-source: url('/styles/rpg/ui/brown_pressed.png');
+  border-image-source: url('/styles/village/ui/panel_bg_2.png');
   background-color: #284435;
   color: #e7cb86;
 }
@@ -467,7 +454,7 @@ h1, h2, h3, h4, p {
   position: relative;
   line-height: 0;
   border: 10px solid transparent;
-  border-image: url('/styles/rpg/ui/brown.png') 6 stretch;
+  border-image: url('/styles/village/ui/panel_wood.png') 5 stretch;
   background-color: #12251f;
   background-clip: padding-box;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.58);
@@ -505,7 +492,7 @@ h1, h2, h3, h4, p {
   background-color: #211913;
   background-clip: padding-box;
   border: 8px solid transparent;
-  border-image: url('/styles/rpg/ui/brown.png') 6 stretch;
+  border-image: url('/styles/village/ui/panel_wood.png') 5 stretch;
   image-rendering: pixelated;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
 }
@@ -526,7 +513,7 @@ h1, h2, h3, h4, p {
   padding: 6px 10px;
   min-height: 42px;
   border: 6px solid transparent;
-  border-image: url('/styles/rpg/ui/brown.png') 6 stretch;
+  border-image: url('/styles/village/ui/panel_bg.png') 4 stretch;
   background-color: #2b1e15;
   background-clip: padding-box;
   image-rendering: pixelated;
@@ -541,13 +528,13 @@ h1, h2, h3, h4, p {
 
 .hotbar-slot:active,
 .hotbar-slot[aria-pressed="true"] {
-  border-image-source: url('/styles/rpg/ui/brown_pressed.png');
+  border-image-source: url('/styles/village/ui/panel_bg_2.png');
   background-color: #3c291c;
   color: var(--gold);
 }
 
 .hotbar-slot.hotbar-primary {
-  border-image: url('/styles/rpg/ui/tan.png') 6 fill stretch;
+  border-image: url('/styles/village/ui/btn_normal.png') 3 fill stretch;
   background-color: transparent;
   color: #24160d;
   font-weight: 700;
@@ -1502,8 +1489,8 @@ h1, h2, h3, h4, p {
   background-color: #162b22;
   background-clip: padding-box;
   color: var(--cream);
-  border: 12px solid transparent;
-  border-image: url('/styles/rpg/ui/brown.png') 6 stretch;
+  border: 10px solid transparent;
+  border-image: url('/styles/village/ui/panel_wood.png') 5 stretch;
   image-rendering: pixelated;
   max-width: min(1100px, 94vw);
   max-height: 90dvh;
@@ -1688,7 +1675,7 @@ h1, h2, h3, h4, p {
     width: 48px;
     height: 48px;
     border: 6px solid transparent;
-    border-image: url('/styles/rpg/ui/brown.png') 6 stretch;
+    border-image: url('/styles/village/ui/panel_bg.png') 4 stretch;
     background-color: #1c3327;
     background-clip: padding-box;
     image-rendering: pixelated;
@@ -1701,7 +1688,7 @@ h1, h2, h3, h4, p {
   }
 
   .dpad-btn:active {
-    border-image-source: url('/styles/rpg/ui/brown_pressed.png');
+    border-image-source: url('/styles/village/ui/panel_bg_2.png');
     background-color: #284435;
     color: var(--gold);
     transform: translateY(1px);
@@ -1710,11 +1697,11 @@ h1, h2, h3, h4, p {
   .dpad .interact-button {
     width: 64px;
     height: 64px;
-    border: 8px solid transparent;
-    border-image: url('/styles/rpg/ui/tan.png') 6 fill stretch;
+    border: 6px solid transparent;
+    border-image: url('/styles/village/ui/btn_normal.png') 3 fill stretch;
     background-color: transparent;
     image-rendering: pixelated;
-    color: #12251f;
+    color: #24160d;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1726,7 +1713,7 @@ h1, h2, h3, h4, p {
 
   .dpad .interact-button:active {
     transform: translateY(1px);
-    border-image-source: url('/styles/rpg/ui/tan_pressed.png');
+    border-image-source: url('/styles/village/ui/btn_pressed.png');
   }
 
   .interact-key {

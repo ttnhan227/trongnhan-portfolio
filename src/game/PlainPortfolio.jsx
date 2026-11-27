@@ -296,7 +296,7 @@ export default function PlainPortfolio({ onPlay }) {
       {/* Projects Section */}
       <section aria-labelledby="plain-projects-title" className="portfolio-section" id="plain-projects">
         <div className="section-title-wrap">
-          <img src="/styles/icons/32x32/29.png" alt="" width="24" height="24" className="manual-section-icon" />
+          <img src="/styles/village/icons/projects.png" alt="" width="24" height="24" className="manual-section-icon" />
           <h2 id="plain-projects-title">Projects</h2>
           <span className="section-count-badge">4 Featured Builds</span>
         </div>
@@ -307,7 +307,7 @@ export default function PlainPortfolio({ onPlay }) {
               <div className="project-card-header">
                 <div className="project-meta-top">
                   <span className="micro project-kind-tag">
-                    <img src={`/styles/icons/32x32/${p.icon}.png`} alt="" width="24" height="24" className="manual-section-icon" />
+                    <img src={`/styles/village/icons/${p.icon}.png`} alt="" width="24" height="24" className="manual-section-icon" />
                     {p.kind}
                   </span>
                   <span className="project-role-badge">{p.role}</span>
@@ -404,7 +404,7 @@ export default function PlainPortfolio({ onPlay }) {
       {/* Skills Section */}
       <section aria-labelledby="plain-skills-title" className="portfolio-section" id="plain-skills">
         <div className="section-title-wrap">
-          <img src="/styles/icons/32x32/16.png" alt="" width="24" height="24" className="manual-section-icon" />
+          <img src="/styles/village/icons/skills.png" alt="" width="24" height="24" className="manual-section-icon" />
           <h2 id="plain-skills-title">Skills & Verification</h2>
         </div>
 
@@ -418,7 +418,7 @@ export default function PlainPortfolio({ onPlay }) {
             <div key={s.name} className="skill-category-card ui-frame-wood">
               <div className="skill-card-top">
                 <img
-                  src={`/styles/icons/32x32/${[11, 29, 18, 16][idx % 4]}.png`}
+                  src={`/styles/village/icons/${["skills", "groundwork", "story", "recon"][idx % 4]}.png`}
                   alt=""
                   width="24"
                   height="24"
@@ -464,7 +464,7 @@ export default function PlainPortfolio({ onPlay }) {
       {/* Education & Project History */}
       <section aria-labelledby="plain-education-title" className="portfolio-section" id="plain-education">
         <div className="section-title-wrap">
-          <img src="/styles/icons/32x32/13.png" alt="" width="24" height="24" className="manual-section-icon" />
+          <img src="/styles/village/icons/story.png" alt="" width="24" height="24" className="manual-section-icon" />
           <h2 id="plain-education-title">Education & project history</h2>
         </div>
 
@@ -496,7 +496,7 @@ export default function PlainPortfolio({ onPlay }) {
       <section aria-labelledby="plain-contact-title" className="portfolio-section" id="plain-contact">
         <div className="contact-banner-card ui-frame-wood">
           <div className="section-title-wrap">
-            <img src="/styles/icons/32x32/1.png" alt="" width="24" height="24" className="manual-section-icon" />
+            <img src="/styles/village/icons/portfolio.png" alt="" width="24" height="24" className="manual-section-icon" />
             <h2 id="plain-contact-title">Get in Touch</h2>
           </div>
 

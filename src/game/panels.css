@@ -27,8 +27,8 @@
   align-items: center;
   gap: 8px;
   padding: 6px 14px;
-  border: 8px solid transparent;
-  border-image: url('/styles/rpg/ui/brown.png') 6 stretch;
+  border: 6px solid transparent;
+  border-image: url('/styles/village/ui/panel_bg.png') 4 stretch;
   background-color: #2b1e15;
   background-clip: padding-box;
   image-rendering: pixelated;
@@ -40,7 +40,7 @@
 }
 
 .pixel-button.primary-action {
-  border-image: url('/styles/rpg/ui/tan.png') 6 fill stretch;
+  border-image: url('/styles/village/ui/btn_normal.png') 3 fill stretch;
   background-color: transparent;
   color: #24160d;
   font-weight: 700;
@@ -51,12 +51,12 @@
 }
 
 .pixel-button:active:not(:disabled) {
-  border-image-source: url('/styles/rpg/ui/brown_pressed.png');
+  border-image-source: url('/styles/village/ui/panel_bg_2.png');
   transform: translateY(1px);
 }
 
 .pixel-button.primary-action:active:not(:disabled) {
-  border-image-source: url('/styles/rpg/ui/tan_pressed.png');
+  border-image-source: url('/styles/village/ui/btn_pressed.png');
 }
 
 .real-link {
@@ -139,8 +139,8 @@
   padding: 16px 20px;
   background-color: #f3e5c3;
   background-clip: padding-box;
-  border: 12px solid transparent;
-  border-image: url('/styles/rpg/ui/brown.png') 6 stretch;
+  border: 10px solid transparent;
+  border-image: url('/styles/village/ui/panel_wood.png') 5 stretch;
   image-rendering: pixelated;
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
 }
@@ -216,8 +216,8 @@
   background-color: #211913;
   background-clip: padding-box;
   color: #f3e8bd;
-  border: 12px solid transparent;
-  border-image: url('/styles/rpg/ui/brown.png') 6 stretch;
+  border: 10px solid transparent;
+  border-image: url('/styles/village/ui/panel_wood.png') 5 stretch;
   image-rendering: pixelated;
   box-shadow: 0 16px 44px rgba(0, 0, 0, 0.78);
   overflow: auto;

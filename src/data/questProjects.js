@@ -3,7 +3,7 @@ export const projects = [
     id: "groundwork",
     title: "Groundwork",
     kind: "Windows Desktop / Storage & System Diagnostics",
-    icon: 29,
+    icon: "groundwork",
     color: "#b9ce91",
     summary: "Know where every gigabyte goes.",
     description:
@@ -72,7 +72,7 @@ export const projects = [
     id: "recon-qa",
     title: "Recon QA",
     kind: "Python package / API testing",
-    icon: 16,
+    icon: "recon",
     color: "#aebbea",
     summary: "From API schema to answers.",
     description:
@@ -112,7 +112,7 @@ export const projects = [
     id: "tenvora",
     title: "Tenvora",
     kind: "Web + mobile / Business tools",
-    icon: 13,
+    icon: "tenvora",
     color: "#e5bb7e",
     summary: "A better ledger for local businesses.",
     description:
@@ -169,7 +169,7 @@ export const projects = [
     id: "logiflow",
     title: "LogiFlow",
     kind: "Web + mobile / Logistics",
-    icon: 1,
+    icon: "logiflow",
     color: "#93c7c4",
     summary: "Keep the whole delivery in view.",
     description:

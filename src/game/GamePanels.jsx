@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { projects } from "../data/questProjects";
 import { profile, skills, chapters, dialogue } from "../data/villageContent";
 
-const PixelAssetIcon = ({ icon = 29, className = "" }) => (
+const PixelAssetIcon = ({ icon = "projects", className = "" }) => (
   <img
-    src={`/styles/icons/32x32/${icon}.png`}
+    src={`/styles/village/icons/${icon}.png`}
     alt=""
-    width="32"
-    height="32"
+    width="24"
+    height="24"
     className={"pixel-item " + className}
   />
 );
@@ -281,7 +281,7 @@ function ProjectCard({ project }) {
 }
 
 function Inventory({ onSelect }) {
-  const skillIcons = [11, 29, 18, 16];
+  const skillIcons = ["skills", "groundwork", "story", "recon"];
   return (
     <div className="inventory-grid">
       {skills.map((s, idx) => (
@@ -372,10 +372,10 @@ function ChapterBook() {
 }
 
 const LEDGER_TABS = [
-  { id: "journal", label: "Journal", icon: 13 },
-  { id: "skills", label: "Skills", icon: 11 },
-  { id: "experience", label: "Story", icon: 18 },
-  { id: "contact", label: "Contact", icon: 16 },
+  { id: "journal", label: "Journal", icon: "journal" },
+  { id: "skills", label: "Skills", icon: "skills" },
+  { id: "experience", label: "Story", icon: "story" },
+  { id: "contact", label: "Contact", icon: "portfolio" },
 ];
 
 export default function GamePanel({ id, onClose, onSelect, onBlip, visited }) {
@@ -450,7 +450,7 @@ export default function GamePanel({ id, onClose, onSelect, onBlip, visited }) {
           <header className="dialog-header">
             <div className="dialog-heading">
               {project && <PixelAssetIcon icon={project.icon} />}
-              {!project && <PixelAssetIcon icon={13} />}
+              {!project && <PixelAssetIcon icon="journal" />}
               <h2 id="dialog-title">{title}</h2>
             </div>
             <button
@@ -511,7 +511,7 @@ export default function GamePanel({ id, onClose, onSelect, onBlip, visited }) {
           )}
           {id === "resume" && (
             <div className="scroll-content">
-              <PixelAssetIcon icon={13} />
+              <PixelAssetIcon icon="journal" />
               <p>
                 Skills, projects, education.
                 <br />
