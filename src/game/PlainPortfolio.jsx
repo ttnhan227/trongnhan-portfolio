@@ -272,13 +272,11 @@ export default function PlainPortfolio({ onPlay }) {
         </h1>
 
         <p className="portfolio-subtitle">
-          {profile.role} · Backend, Desktop &amp; Full-Stack Systems
+          Backend (.NET · Java · Python) &amp; QA Automation Engineer
         </p>
 
         <p className="portfolio-summary-statement">
-          Building native Windows utilities, automated API testing tools, and
-          transactional web and mobile systems in C# (.NET 10), Python
-          (FastAPI), Java (Spring Boot), and React.
+          FPT Academy (Aptech) Software Engineering graduate (Distinction, 84.25/100) targeting Fresher/Junior Backend and QA Automation roles in Ho Chi Minh City—with 4 deployed/packaged systems backed by 700+ automated tests and CI/CD.
         </p>
 
         {/* Primary Action Buttons */}
