@@ -31,6 +31,12 @@ const entity = (id, name, x, y, type = "content") => ({
 export function createInteriorEntities(id) {
   const entities = [entity("exit", "Return to village", 7.5, 10.6, "exit")];
   if (id !== "about") {
+    const npcLabels = {
+      groundwork: "Talk to the Archivist",
+      "recon-qa": "Talk to the QA Scout",
+      tenvora: "Talk to the Shopkeeper",
+      logiflow: "Talk to the Dispatcher",
+    };
     entities.push(
       entity(
         id,
@@ -44,6 +50,7 @@ export function createInteriorEntities(id) {
         7.5,
         4.7,
       ),
+      entity(`npc-${id}`, npcLabels[id] || "Talk to the specialist", 5.2, 4.8),
     );
   } else {
     entities.push(

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { projects } from "../data/questProjects";
-import { profile, skills, chapters, dialogue } from "../data/villageContent";
+import { profile, skills, chapters, dialogue, roomNpcs } from "../data/villageContent";
 
 const PixelAssetIcon = ({ icon = "projects", className = "" }) => (
   <img
@@ -51,14 +51,17 @@ const Link = ({ href, children, primary = false, download = false }) => (
 );
 
 function SpeakerPortrait({ id }) {
+  const npcMeta = roomNpcs[id];
   const src =
-    id === "secret"
+    npcMeta?.portrait ||
+    (id === "secret"
       ? "/styles/village/sprites/CatFace.png"
-      : "/styles/village/sprites/InspectorFace.png";
+      : "/styles/village/sprites/InspectorFace.png");
   const alt =
-    id === "secret"
+    npcMeta?.alt ||
+    (id === "secret"
       ? "Village cat companion"
-      : "Nhân, Software Engineer";
+      : "Nhân, Software Engineer");
   return (
     <div className="dialogue-portrait-frame">
       <img
@@ -73,6 +76,7 @@ function SpeakerPortrait({ id }) {
 }
 
 function ParchmentDialogue({ id, onClose, onSelect, onBlip }) {
+  const npcMeta = roomNpcs[id];
   const lines = dialogue[id] || dialogue.about;
   const [line, setLine] = useState(0);
   const [count, setCount] = useState(0);
@@ -117,7 +121,8 @@ function ParchmentDialogue({ id, onClose, onSelect, onBlip }) {
     <div className="parchment-dialogue">
       <div className="dialogue-nameplate">
         <span id="dialog-title">
-          {id === "secret" ? "QUIET CORNER · CAT" : "NHÂN · SOFTWARE ENGINEER"}
+          {npcMeta?.nameplate ||
+            (id === "secret" ? "QUIET CORNER · CAT" : "NHÂN · SOFTWARE ENGINEER")}
         </span>
         <span className="dialogue-step">
           {line + 1}/{lines.length}
@@ -164,9 +169,19 @@ function ParchmentDialogue({ id, onClose, onSelect, onBlip }) {
                     Inspect toolkit
                   </button>
                 )}
+                {npcMeta && (
+                  <button
+                    className="pixel-button primary-action"
+                    onClick={() => onSelect(npcMeta.projectId)}
+                  >
+                    Inspect {npcMeta.projectTitle} →
+                  </button>
+                )}
                 <button
                   data-autofocus
-                  className="pixel-button primary-action"
+                  className={
+                    npcMeta ? "pixel-button" : "pixel-button primary-action"
+                  }
                   onClick={onClose}
                 >
                   Back to exploring
@@ -382,7 +397,7 @@ export default function GamePanel({ id, onClose, onSelect, onBlip, visited }) {
   const ref = useRef(null);
   const previous = useRef(document.activeElement);
   const project = projects.find((p) => p.id === id);
-  const isDialogue = id === "about" || id === "secret";
+  const isDialogue = id === "about" || id === "secret" || id in roomNpcs;
   const isTabbedLedger = LEDGER_TABS.some((t) => t.id === id);
 
   useEffect(() => {

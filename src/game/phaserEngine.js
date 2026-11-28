@@ -68,6 +68,22 @@ class VillageScene extends Phaser.Scene {
       frameWidth: 16,
       frameHeight: 16,
     });
+    this.load.spritesheet("npc-groundwork", "/styles/village/sprites/OldMan.png", {
+      frameWidth: 16,
+      frameHeight: 16,
+    });
+    this.load.spritesheet("npc-recon-qa", "/styles/village/sprites/NinjaBlue.png", {
+      frameWidth: 16,
+      frameHeight: 16,
+    });
+    this.load.spritesheet("npc-tenvora", "/styles/village/sprites/Woman.png", {
+      frameWidth: 16,
+      frameHeight: 16,
+    });
+    this.load.spritesheet("npc-logiflow", "/styles/village/sprites/Samurai.png", {
+      frameWidth: 16,
+      frameHeight: 16,
+    });
   }
 
   create() {
@@ -234,7 +250,7 @@ class VillageScene extends Phaser.Scene {
       if (!this.ctrl.reduced) this.catSprite.play("cat-walk");
     }
 
-    // Nhân NPC inside his Workshop + subtle contact shadow
+    // Room NPCs inside Nhân's Workshop and all 4 project buildings (+ ground contact shadows)
     if (id === "about") {
       this.groundShadows.push(
         this.add
@@ -243,6 +259,16 @@ class VillageScene extends Phaser.Scene {
       );
       this.npcSprite = this.add
         .sprite(5.5 * TILE, 4.6 * TILE, "npc", 0)
+        .setOrigin(0.5, 0.9)
+        .setDepth(19);
+    } else if (["groundwork", "recon-qa", "tenvora", "logiflow"].includes(id)) {
+      this.groundShadows.push(
+        this.add
+          .ellipse(5.2 * TILE, 4.6 * TILE + 1, 10, 4, 0x1a1510, 0.38)
+          .setDepth(18),
+      );
+      this.npcSprite = this.add
+        .sprite(5.2 * TILE, 4.6 * TILE, `npc-${id}`, 0)
         .setOrigin(0.5, 0.9)
         .setDepth(19);
     }
