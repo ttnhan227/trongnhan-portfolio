@@ -218,7 +218,7 @@ function ProjectCard({ project }) {
             </Link>
           ))}
         </div>
-        <div className="equipped-tools" aria-label="Tech stack">
+        <div className="equipped-tools" role="group" aria-label="Tech stack">
           {project.stack.map((tool) => (
             <span key={tool} className="tech-chip">
               {tool}
@@ -314,6 +314,7 @@ function Inventory({ onSelect }) {
           </div>
           <div
             className="proof-pips"
+            role="img"
             aria-label={"Applied in " + s.proof.length + " projects"}
           >
             {Array.from({ length: 4 }, (_, i) => (
@@ -396,9 +397,16 @@ const LEDGER_TABS = [
 export default function GamePanel({ id, onClose, onSelect, onBlip, visited }) {
   const ref = useRef(null);
   const previous = useRef(document.activeElement);
+  const pressedOutside = useRef(false);
   const project = projects.find((p) => p.id === id);
   const isDialogue = id === "about" || id === "secret" || id in roomNpcs;
   const isTabbedLedger = LEDGER_TABS.some((t) => t.id === id);
+
+  const isOutsideDialog = (e) => {
+    const r = ref.current?.getBoundingClientRect();
+    if (!r) return false;
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
 
   useEffect(() => {
     ref.current.showModal();
@@ -425,9 +433,23 @@ export default function GamePanel({ id, onClose, onSelect, onBlip, visited }) {
       journal: "Project journal",
     }[id];
 
+  const handleTabKeyDown = (e, idx) => {
+    let next = -1;
+    if (e.key === "ArrowRight") next = (idx + 1) % LEDGER_TABS.length;
+    else if (e.key === "ArrowLeft") next = (idx - 1 + LEDGER_TABS.length) % LEDGER_TABS.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = LEDGER_TABS.length - 1;
+    if (next !== -1) {
+      e.preventDefault();
+      onSelect(LEDGER_TABS[next].id);
+      e.currentTarget.parentElement?.querySelectorAll('[role="tab"]')[next]?.focus();
+    }
+  };
+
   return (
     <dialog
       ref={ref}
+      {...{ closedby: "any" }}
       className={
         isDialogue
           ? "rpg-dialogue-box"
@@ -438,18 +460,14 @@ export default function GamePanel({ id, onClose, onSelect, onBlip, visited }) {
         e.preventDefault();
         onClose();
       }}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) {
-          const r = e.currentTarget.getBoundingClientRect();
-          if (
-            e.clientX < r.left ||
-            e.clientX > r.right ||
-            e.clientY < r.top ||
-            e.clientY > r.bottom
-          ) {
-            onClose();
-          }
+      onPointerDown={(e) => {
+        pressedOutside.current = isOutsideDialog(e);
+      }}
+      onPointerUp={(e) => {
+        if (pressedOutside.current && isOutsideDialog(e)) {
+          onClose();
         }
+        pressedOutside.current = false;
       }}
     >
       {isDialogue ? (
@@ -480,7 +498,7 @@ export default function GamePanel({ id, onClose, onSelect, onBlip, visited }) {
           {/* Tabbed Parchment/Wood RPG Ledger Bar */}
           {(isTabbedLedger || project) && (
             <div className="rpg-tabs" role="tablist" aria-label="Village ledger tabs">
-              {LEDGER_TABS.map((tab) => {
+              {LEDGER_TABS.map((tab, idx) => {
                 const active = id === tab.id;
                 return (
                   <button
@@ -489,6 +507,7 @@ export default function GamePanel({ id, onClose, onSelect, onBlip, visited }) {
                     aria-selected={active}
                     className={"rpg-tab" + (active ? " is-active" : "")}
                     onClick={() => onSelect(tab.id)}
+                    onKeyDown={(e) => handleTabKeyDown(e, idx)}
                   >
                     <PixelAssetIcon icon={tab.icon} className="tab-icon" />
                     <span>{tab.label}</span>

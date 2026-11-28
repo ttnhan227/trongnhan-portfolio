@@ -154,6 +154,7 @@ export default function VillageApp() {
                 alt=""
                 width="64"
                 height="64"
+                fetchPriority="high"
                 className="title-avatar"
               />
             </div>
@@ -222,10 +223,7 @@ export default function VillageApp() {
               <span className="micro">NHÂN’S WORKSHOP VILLAGE</span>
               <div className="hud-place-row">
                 <h1>{state?.place || "Opening the village…"}</h1>
-                <span
-                  className="hud-quest-pill"
-                  aria-label={`${visitedCount} of 4 projects discovered`}
-                >
+                <span className="hud-quest-pill">
                   {visitedCount}/4 projects
                 </span>
               </div>

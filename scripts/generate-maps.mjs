@@ -238,9 +238,6 @@ function buildVillageMap() {
   setTile(water, W, H, 16, 9, t("TilesetWater", 2, 7));
   setTile(water, W, H, 15, 10, t("TilesetWater", 0, 8));
   setTile(water, W, H, 16, 10, t("TilesetWater", 2, 8));
-  // Subtle lily pad & water sparkle accents (well clear of bridge)
-  setTile(water, W, H, 15, 2, t("TilesetWater", 11, 3));
-  setTile(water, W, H, 16, 5, t("TilesetWater", 11, 1));
 
   // 4. Warm Wooden Bridge cleanly spanning x:15..16, y:7..8 (full-width deck planks with top & bottom rails)
   setTile(bridge, W, H, 15, 7, t("TilesetWater", 0, 12));

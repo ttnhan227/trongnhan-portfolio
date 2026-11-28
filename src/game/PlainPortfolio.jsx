@@ -104,7 +104,7 @@ function Link({ href, children, download = false, className = "" }) {
       className={className}
     >
       {children}
-      {download ? " ↓" : " ↗"}
+      <span aria-hidden="true">{download ? " \u2193\uFE0E" : " \u2197\uFE0E"}</span>
     </a>
   );
 }
@@ -112,6 +112,20 @@ function Link({ href, children, download = false, className = "" }) {
 function ProjectGallery({ project, onOpenLightbox }) {
   const [activeIdx, setActiveIdx] = useState(0);
   const currentImg = project.images[activeIdx] || project.images[0];
+
+  const handleTabKeyDown = (e, idx) => {
+    const count = project.images.length;
+    let next = -1;
+    if (e.key === "ArrowRight") next = (idx + 1) % count;
+    else if (e.key === "ArrowLeft") next = (idx - 1 + count) % count;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = count - 1;
+    if (next !== -1) {
+      e.preventDefault();
+      setActiveIdx(next);
+      e.currentTarget.parentElement?.querySelectorAll('[role="tab"]')[next]?.focus();
+    }
+  };
 
   return (
     <div className="portfolio-gallery">
@@ -124,10 +138,12 @@ function ProjectGallery({ project, onOpenLightbox }) {
           {project.images.map((img, i) => (
             <button
               key={img.image}
+              type="button"
               role="tab"
               aria-selected={i === activeIdx}
               className={`gallery-tab-btn ${i === activeIdx ? "active" : ""}`}
               onClick={() => setActiveIdx(i)}
+              onKeyDown={(e) => handleTabKeyDown(e, i)}
             >
               <span className="gallery-tab-num">0{i + 1}</span>
               <span className="gallery-tab-title">{img.title}</span>
@@ -135,44 +151,39 @@ function ProjectGallery({ project, onOpenLightbox }) {
           ))}
         </div>
       )}
-      <div
-        className="gallery-display-card"
-        onClick={() => onOpenLightbox(currentImg)}
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            onOpenLightbox(currentImg);
-          }
-        }}
-        aria-label={`View full resolution image: ${currentImg.title}`}
-      >
-        <div className="gallery-img-wrapper">
-          <img
-            src={currentImg.image}
-            alt={currentImg.title}
-            width={currentImg.width}
-            height={currentImg.height}
-            loading="lazy"
-            decoding="async"
-            className={`gallery-preview-img ${currentImg.format === "phone" ? "mobile-aspect" : ""}`}
-          />
-          <div className="gallery-zoom-badge" aria-hidden="true">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <polyline points="15 3 21 3 21 9" />
-              <polyline points="9 21 3 21 3 15" />
-              <line x1="21" y1="3" x2="14" y2="10" />
-              <line x1="3" y1="21" x2="10" y2="14" />
-            </svg>
-            <span>Expand</span>
-          </div>
-        </div>
+      <figure className="gallery-display-card">
+        <button
+          type="button"
+          className="gallery-img-btn"
+          onClick={() => onOpenLightbox(currentImg)}
+          aria-label={`View full resolution image: ${currentImg.title}`}
+        >
+          <span className="gallery-img-wrapper">
+            <img
+              src={currentImg.image}
+              alt={currentImg.title}
+              width={currentImg.width}
+              height={currentImg.height}
+              loading="lazy"
+              decoding="async"
+              className={`gallery-preview-img ${currentImg.format === "phone" ? "mobile-aspect" : ""}`}
+            />
+            <span className="gallery-zoom-badge" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="15 3 21 3 21 9" />
+                <polyline points="9 21 3 21 3 15" />
+                <line x1="21" y1="3" x2="14" y2="10" />
+                <line x1="3" y1="21" x2="10" y2="14" />
+              </svg>
+              <span>Expand</span>
+            </span>
+          </span>
+        </button>
         <figcaption className="gallery-caption">
           <strong>{currentImg.title}</strong>
           {currentImg.caption && <span> — {currentImg.caption}</span>}
         </figcaption>
-      </div>
+      </figure>
     </div>
   );
 }
@@ -182,8 +193,15 @@ export default function PlainPortfolio({ onPlay }) {
   const [copiedCmd, setCopiedCmd] = useState(null);
   const [lightboxImg, setLightboxImg] = useState(null);
   const lightboxRef = useRef(null);
+  const pressedOutsideLightbox = useRef(false);
   const emailTimer = useRef(null);
   const cmdTimer = useRef(null);
+
+  const isOutsideLightbox = (e) => {
+    const r = lightboxRef.current?.getBoundingClientRect();
+    if (!r) return false;
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
 
   useEffect(() => {
     return () => {
@@ -327,7 +345,7 @@ export default function PlainPortfolio({ onPlay }) {
                     type="button"
                     className="install-cmd-btn"
                     onClick={() => handleCopyCommand(p.command)}
-                    title="Click to copy command"
+                    aria-label={`Copy command: ${p.command}`}
                   >
                     <code>{p.command}</code>
                     <span className="copy-tag">
@@ -510,7 +528,7 @@ export default function PlainPortfolio({ onPlay }) {
               href={"mailto:" + profile.email}
               className="action-btn ui-btn-parchment primary-action-btn"
             >
-              <span>Send an Email ↗</span>
+              <span>Send an Email {"\u2197\uFE0E"}</span>
             </a>
 
             <button
@@ -526,7 +544,7 @@ export default function PlainPortfolio({ onPlay }) {
               download
               className="action-btn ui-btn-wood secondary-action-btn"
             >
-              <span>Open PDF CV ↓</span>
+              <span>Open PDF CV {"\u2193\uFE0E"}</span>
             </a>
           </div>
 
@@ -543,24 +561,21 @@ export default function PlainPortfolio({ onPlay }) {
       {/* Native Lightbox Modal */}
       <dialog
         ref={lightboxRef}
+        {...{ closedby: "any" }}
         className="lightbox-dialog"
         aria-labelledby="lightbox-title"
         onCancel={(e) => {
           e.preventDefault();
           setLightboxImg(null);
         }}
-        onClick={(e) => {
-          if (e.target === e.currentTarget) {
-            const r = e.currentTarget.getBoundingClientRect();
-            if (
-              e.clientX < r.left ||
-              e.clientX > r.right ||
-              e.clientY < r.top ||
-              e.clientY > r.bottom
-            ) {
-              setLightboxImg(null);
-            }
+        onPointerDown={(e) => {
+          pressedOutsideLightbox.current = isOutsideLightbox(e);
+        }}
+        onPointerUp={(e) => {
+          if (pressedOutsideLightbox.current && isOutsideLightbox(e)) {
+            setLightboxImg(null);
           }
+          pressedOutsideLightbox.current = false;
         }}
       >
         {lightboxImg && (

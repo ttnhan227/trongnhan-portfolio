@@ -401,9 +401,9 @@ class VillageScene extends Phaser.Scene {
 
     cam.setRoundPixels(true);
     if (isVillage) {
-      // Pick the smallest integer zoom (>= 2, clamped 2..5) that guarantees 100% edge-to-edge fill
+      // Pick the smallest integer zoom (>= 2, uncapped on ultrawide/QHD) that guarantees 100% edge-to-edge fill with zero dark gap
       const minCoverZoom = Math.max(viewW / mapW, viewH / mapH);
-      const zoom = Math.max(2, Math.min(5, Math.ceil(minCoverZoom)));
+      const zoom = Math.max(2, Math.ceil(minCoverZoom));
       cam.setZoom(zoom);
       cam.setBounds(0, 0, mapW, mapH);
       cam.startFollow(this.playerSprite, true, 0.14, 0.14);
@@ -413,7 +413,7 @@ class VillageScene extends Phaser.Scene {
         Math.floor((viewW * 0.92) / mapW),
         Math.floor((viewH * 0.72) / mapH),
       );
-      const zoom = Math.max(2, Math.min(4, fitZoom || 2));
+      const zoom = Math.max(2, Math.min(6, fitZoom || 2));
       cam.stopFollow();
       cam.removeBounds();
       cam.setZoom(zoom);

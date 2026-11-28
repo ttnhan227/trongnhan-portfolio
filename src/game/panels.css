@@ -95,11 +95,14 @@
   background: transparent;
   border: 0;
   overflow: visible;
+  overscroll-behavior: contain;
   color: #2a1b11;
 }
 
 .rpg-dialogue-box::backdrop {
   background: rgba(12, 24, 19, 0.55);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 .parchment-dialogue {
@@ -174,7 +177,7 @@
 
 .spoken-line-ghost {
   visibility: hidden;
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 500;
   line-height: 1.65;
   margin: 0;
@@ -185,7 +188,7 @@
 .spoken-line {
   position: absolute;
   inset: 0;
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 500;
   line-height: 1.65;
   margin: 0;
@@ -250,7 +253,7 @@
 }
 
 .dialog-header h2 {
-  font: 15px/1.35 'Silkscreen', monospace;
+  font: 0.9375rem/1.35 'Silkscreen', monospace;
   margin: 0;
   color: #f3e8bd;
 }
@@ -289,11 +292,11 @@
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  min-height: 38px;
+  min-height: 42px;
   background: #1c140e;
   border: 2px solid #593e28;
   color: #d5c79e;
-  font: 10px 'Silkscreen', monospace;
+  font: 0.625rem 'Silkscreen', monospace;
   transition: background 0.12s ease, border-color 0.12s ease;
 }
 

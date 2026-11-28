@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-synthesis: none;
   color: #f3e8bd;
@@ -29,7 +30,16 @@ body {
   margin: 0;
   background: var(--ink);
   color: var(--cream);
-  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 button, a {
@@ -69,8 +79,8 @@ h1, h2, h3, h4, p {
 }
 
 .micro {
-  font: 11px/1.6 'Silkscreen', monospace;
-  letter-spacing: 0.8px;
+  font: 0.6875rem/1.6 'Silkscreen', monospace;
+  letter-spacing: 0.05em;
   color: var(--muted);
 }
 
@@ -270,7 +280,7 @@ h1, h2, h3, h4, p {
 
 .title-menu button,
 .title-menu a {
-  font: 12px 'Silkscreen', monospace;
+  font: 0.75rem 'Silkscreen', monospace;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -316,7 +326,7 @@ h1, h2, h3, h4, p {
    ========================================================================== */
 .village-screen {
   position: relative;
-  width: 100vw;
+  width: 100%;
   height: 100dvh;
   overflow: hidden;
   padding: 0;
@@ -389,19 +399,19 @@ h1, h2, h3, h4, p {
 }
 
 .game-hud h1 {
-  font: 15px/1.2 'Silkscreen', monospace;
+  font: 0.9375rem/1.2 'Silkscreen', monospace;
   margin: 0;
   color: var(--cream);
 }
 
 .game-hud .micro {
-  font-size: 8px;
+  font-size: 0.5rem;
   display: block;
   line-height: 1.2;
 }
 
 .hud-quest-pill {
-  font: 9px 'Silkscreen', monospace;
+  font: 0.5625rem 'Silkscreen', monospace;
   color: #12251f;
   background: #e7cb86;
   padding: 3px 7px;
@@ -532,7 +542,7 @@ h1, h2, h3, h4, p {
   background-color: #2b1e15;
   background-clip: padding-box;
   image-rendering: pixelated;
-  font: 10px 'Silkscreen', monospace;
+  font: 0.625rem 'Silkscreen', monospace;
   color: var(--cream);
   transition: filter 0.12s ease, transform 0.1s ease;
 }
@@ -573,7 +583,7 @@ h1, h2, h3, h4, p {
   padding: 5px 14px;
   background: rgba(20, 32, 26, 0.88);
   border: 2px solid #7a5838;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: #f3e8bd;
   min-height: 26px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
@@ -932,15 +942,16 @@ h1, h2, h3, h4, p {
 }
 
 .section-title-wrap h2 {
-  font-size: 26px;
+  font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.625rem);
   font-weight: 700;
   color: var(--cream);
   margin: 0;
-  letter-spacing: -0.3px;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .section-count-badge {
-  font: 11px 'Silkscreen', monospace;
+  font: 0.6875rem 'Silkscreen', monospace;
   color: var(--muted);
   background: var(--panel);
   padding: 4px 10px;
@@ -949,10 +960,11 @@ h1, h2, h3, h4, p {
 }
 
 .section-intro {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--cream-soft);
   margin-bottom: 24px;
-  max-width: 780px;
+  max-width: 72ch;
+  text-wrap: pretty;
 }
 
 /* ==========================================================================
@@ -967,6 +979,7 @@ h1, h2, h3, h4, p {
   padding: 28px;
   max-width: 100%;
   overflow: hidden;
+  contain: layout style;
 }
 
 .project-card-header {
@@ -1000,24 +1013,26 @@ h1, h2, h3, h4, p {
 }
 
 .project-title-text {
-  font-size: 26px;
+  font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.625rem);
   font-weight: 700;
   color: var(--cream);
   margin: 6px 0 4px;
+  text-wrap: balance;
 }
 
 .project-tagline-text {
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--gold);
   font-weight: 500;
   margin: 0;
 }
 
 .project-overview-body {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--cream-soft);
   line-height: 1.8;
   margin-bottom: 20px;
+  text-wrap: pretty;
 }
 
 /* Package install box */
@@ -1190,9 +1205,19 @@ h1, h2, h3, h4, p {
 }
 
 .gallery-display-card {
+  margin: 0;
   padding: 14px;
-  cursor: pointer;
   background: #142821;
+}
+
+.gallery-img-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
 }
 
 .gallery-img-wrapper {
@@ -1220,7 +1245,7 @@ h1, h2, h3, h4, p {
   margin: 0 auto;
 }
 
-.gallery-display-card:hover .gallery-preview-img {
+.gallery-img-btn:hover .gallery-preview-img {
   transform: scale(1.008);
 }
 
@@ -1309,6 +1334,7 @@ h1, h2, h3, h4, p {
 
 .skill-category-card {
   padding: 22px;
+  contain: layout style;
 }
 
 .skill-card-top {
@@ -1449,17 +1475,18 @@ h1, h2, h3, h4, p {
 }
 
 .timeline-title {
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 600;
   color: var(--cream);
   margin: 0 0 8px;
 }
 
 .timeline-text {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--cream-soft);
   line-height: 1.75;
   margin: 0;
+  text-wrap: pretty;
 }
 
 /* ==========================================================================
@@ -1470,11 +1497,12 @@ h1, h2, h3, h4, p {
 }
 
 .contact-lead-text {
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--cream-soft);
   line-height: 1.8;
-  max-width: 780px;
+  max-width: 72ch;
   margin-bottom: 28px;
+  text-wrap: pretty;
 }
 
 .contact-cta-row {
@@ -1497,7 +1525,7 @@ h1, h2, h3, h4, p {
 .contact-footer-links a {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 42px;
   padding: 6px 10px;
 }
 
@@ -1581,7 +1609,7 @@ h1, h2, h3, h4, p {
 
 .lightbox-image {
   max-width: 100%;
-  max-height: 65vh;
+  max-height: 65dvh;
   object-fit: contain;
   border-radius: 4px;
 }
@@ -1621,7 +1649,7 @@ h1, h2, h3, h4, p {
 .footer-links-row a {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 42px;
   padding: 6px 10px;
   color: var(--gold);
   text-decoration: underline;
@@ -1646,16 +1674,26 @@ h1, h2, h3, h4, p {
   }
 
   .game-dock {
-    bottom: 8px;
+    bottom: 6px;
     left: 8px;
     right: 8px;
-    gap: 6px;
+    gap: 4px;
+  }
+
+  .game-controls {
+    order: 1;
   }
 
   .game-caption {
-    font-size: 11px;
-    padding: 4px 10px;
-    min-height: 22px;
+    order: 2;
+    font-size: 0.6875rem;
+    padding: 3px 10px;
+    min-height: 20px;
+    max-width: 100%;
+  }
+
+  .rpg-hotbar {
+    order: 3;
   }
 
   .dpad {
@@ -1755,9 +1793,6 @@ h1, h2, h3, h4, p {
 }
 
 @media (max-width: 768px) {
-  .portfolio-title {
-    font-size: 34px;
-  }
   .portfolio-action-hub {
     flex-direction: column;
     align-items: stretch;
@@ -1780,11 +1815,8 @@ h1, h2, h3, h4, p {
   .title-card {
     padding: 28px 18px 22px;
   }
-  .title-content h1 {
-    font-size: 38px;
-  }
   .title-content .micro {
-    font-size: 8px;
+    font-size: 0.5625rem;
   }
   .village-screen {
     padding: 0;
@@ -1912,8 +1944,23 @@ h1, h2, h3, h4, p {
   .timeline-entry-card,
   .contact-banner-card,
   .title-card,
-  .game-hud,
-  .game-dock {
-    border: 1px solid ButtonText;
+  .ui-frame-wood,
+  .hud-location,
+  .hud-actions,
+  .rpg-hotbar,
+  .rpg-dialog,
+  .dialogue-body {
+    border: 2px solid CanvasText !important;
+    border-image: none !important;
+  }
+  .ui-btn-wood,
+  .ui-btn-parchment,
+  .hotbar-slot,
+  .hud-actions button,
+  .dpad-btn,
+  .interact-button,
+  .pixel-button {
+    border: 2px solid ButtonText !important;
+    border-image: none !important;
   }
 }
