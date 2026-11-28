@@ -1,8 +1,25 @@
-# Nhân’s Workshop Village
+# Nhân’s Workshop Village — Engineering Portfolio
 
-A playable Canvas + React + Vite portfolio with a 16×16 village, five interiors, keyboard and mobile movement, collision, tap-to-walk pathfinding, accessible HTML dialogs and a plain portfolio view.
+**Live Site:** https://trongnhan-portfolio-mu.vercel.app/ · **CV:** [Tran_Trong_Nhan_CV.pdf](./public/Tran_Trong_Nhan_CV.pdf)
 
-## Run
+A dual-mode engineering portfolio built with **React 19**, **Vite 6**, and **Phaser 3**:
+1. **Recruiter View (`#portfolio`):** Fast-loading Field Manual showcasing verified projects, architectures, live demos, and a 1-page résumé tailored for **Backend (.NET · Java · Python)** and **QA Automation / SDET** roles.
+2. **Playable Village (`#game`):** Full-bleed responsive (`100vw × 100dvh`) 16×16 **Phaser 3** (`Scale.RESIZE`, `pixelArt: true`) village using Tiled JSON maps (`village.json`, `interior.json`) and CC0 *Ninja Adventure* pixel-art assets, with five enterable buildings, room NPCs, tap-to-walk pathfinding, and accessible native `<dialog>` panels.
+
+---
+
+## Featured Projects
+
+| Project | Stack | Verification & Deployment | Links |
+|---|---|---|---|
+| **Recon QA** | Python 3.12+, FastAPI, Playwright, OpenTelemetry | `117` pytest, Ruff, Mypy; published on PyPI | [PyPI](https://pypi.org/project/recon-qa/) · [GitHub](https://github.com/ttnhan227/recon) |
+| **Tenvora** | ASP.NET Core (.NET 10), C#, PostgreSQL (RLS), Docker, React, Flutter | `230` .NET + `149` Vitest + `66` Flutter tests; Cloud Run & Render | [Live Demo](https://tenvora-client.onrender.com/) · [GitHub](https://github.com/ttnhan227/Tenvora) |
+| **LogiFlow** *(4-Member Team Lead)* | Java 21, Spring Boot, Spring Security, WebSockets, PostgreSQL, React, Flutter | `113` JUnit/MockMvc security & concurrency tests; Render & Docker | [Live Demo](https://logiflow-client.onrender.com/) · [GitHub](https://github.com/ttnhan227/logiflow) |
+| **Groundwork** | C#, .NET 10, WinUI 3, Win32 API, WMI, DPAPI | `78` xUnit engine tests + `20` portal tests; Windows Release | [Website](https://groundwork-client.onrender.com/) · [GitHub](https://github.com/ttnhan227/Groundwork) |
+
+---
+
+## Run & Verify Locally
 
 ```sh
 npm install
@@ -11,26 +28,15 @@ npm run build
 npm run test:e2e
 ```
 
-Open http://127.0.0.1:5187/. The static build is in `dist/`. Port 5173 may be occupied by Tenvora on this workstation.
+- `npm run build` outputs the static bundle to `dist/` (Phaser 3 is lazy-loaded only when entering `#game`).
+- `npm run test:e2e` runs the 6-test Playwright suite (`e2e/portfolio-showcase.spec.js`), verifying lazy-loading, localStorage save/restore, room NPC/project interactions, solid furniture collisions, and zero horizontal overflow at `360×800` and `390×844`.
 
-## Controls and stage checks
-1. New Game: arrows/WASD move; click or tap walks along a path. Buildings, furniture, trees and pond have collision.
-2. Approach a door and press E, Space or Enter. Inspect the room object to open its showcase directly. Escape closes dialogs. Visit Nhân for short dialogue.
-3. Workbench opens skills; noticeboard opens chapters; mailbox opens contact; scroll opens the current master-CV PDF. Skip to Portfolio exposes genuine links and content without gameplay.
-4. Sound starts muted. Enable it for area loops and interaction sounds. Optional scanlines, day/night lighting, fireflies, water, dust and door dissolves add game feel. Find the old computer for a discovery and following cat; inspecting all four projects gives an achievement.
-5. Phones have a D-pad, A button and tap-to-walk. Reduced-motion preferences disable major motion effects. Continue restores locally saved progress.
+## Architecture & Key Files
 
-## Editing content
-- `src/data/questProjects.js`: project text, live/source links, tech stacks and selected screenshots. Use `format: "phone"` for portrait native captures.
-- `src/data/villageContent.js`: profile, contact links, skills with project evidence, dialogue and chapters.
-- `src/game/world.js`: buildings, scene geometry, collisions and interaction objects. Add a building and room here when adding a project.
-- `src/game/engine.js`: canvas rendering, movement and scene transitions.
-- `src/game/GamePanels.jsx`: accessible HTML content dialogs.
-- `src/game/audio.js`: original small Web Audio melodies and effects.
-
-## Swapping art
-Use a licensed 16×16 packed tileset in `public/styles/rpg/`; update atlas URLs and tile indices in the engine. Imported art is quantized to `PALETTE` in world.js. Preserve original licenses and add source, usage and modifications to `public/styles/rpg/CREDITS.md`.
-
-## Captures
-Groundwork has one current file preview; Recon shows a real CLI run in a terminal emulator; LogiFlow shows the dispatch trip map; Tenvora has web and native Flutter sales ledgers. No landing-page gallery or capture-date labels. See public/styles/projects/CAPTURE_NOTES.md for setup details.
-
+- `src/game/VillageApp.jsx`: Root mode router (`#title`, `#portfolio`, `#game`), lazy-loading `CanvasGame`.
+- `src/game/PlainPortfolio.jsx`: Accessible recruiter Field Manual (`9` `<article>` entries, native `<dialog>` lightbox, `/Tran_Trong_Nhan_CV.pdf`).
+- `src/game/phaserEngine.js` & `src/game/world.js`: Full-bleed `Phaser.Scale.RESIZE` scene, Tiled JSON loader, BFS tap-to-walk pathfinding, Day/Night lighting, and room NPCs.
+- `src/game/GamePanels.jsx`: Accessible native `<dialog>` RPG panels (Bottom Parchment Dialogue, Journal, Skills, Story, Contact) using CC0 *Ninja Adventure* frames and icons.
+- `scripts/generate-maps.mjs` → `public/styles/maps/{village,interior}.json`: Structured Tiled JSON tilemaps.
+- `src/data/questProjects.js` & `src/data/villageContent.js`: Verified project descriptions, captures, skills, chapters, and room NPC dialogue.
+- `public/styles/rpg/CREDITS.md`: CC0 *Ninja Adventure* (Pixel-Boy & AAA) asset attribution.
