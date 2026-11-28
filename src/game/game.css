@@ -312,44 +312,50 @@ h1, h2, h3, h4, p {
 }
 
 /* ==========================================================================
-   Village Game Screen & HUD
+   Full-Bleed Village Game Screen & Floating RPG Overlays
    ========================================================================== */
 .village-screen {
-  min-height: 100dvh;
-  display: grid;
-  place-items: center;
-  padding: 8px 16px;
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  padding: 0;
   background: #12251f;
-  overflow-x: clip;
 }
 
 .game-shell {
-  max-width: 100%;
-  width: fit-content;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
 }
 
 .game-hud {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 20;
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  padding: 6px 10px;
-  background-color: #162b22;
-  background-clip: padding-box;
-  border: 8px solid transparent;
-  border-image: url('/styles/village/ui/panel_wood.png') 5 stretch;
-  image-rendering: pixelated;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  align-items: flex-start;
+  gap: 12px;
+  pointer-events: none;
 }
 
 .hud-location {
+  pointer-events: auto;
   display: flex;
   align-items: center;
   gap: 10px;
   min-width: 0;
+  padding: 6px 12px 6px 8px;
+  background-color: rgba(22, 43, 34, 0.92);
+  background-clip: padding-box;
+  border: 8px solid transparent;
+  border-image: url('/styles/village/ui/panel_wood.png') 5 stretch;
+  image-rendering: pixelated;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
 }
 
 .hud-portrait-frame {
@@ -404,11 +410,19 @@ h1, h2, h3, h4, p {
 }
 
 .hud-actions {
+  pointer-events: auto;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
   font: 10px 'Silkscreen', monospace;
+  padding: 4px 6px;
+  background-color: rgba(22, 43, 34, 0.9);
+  background-clip: padding-box;
+  border: 8px solid transparent;
+  border-image: url('/styles/village/ui/panel_wood.png') 5 stretch;
+  image-rendering: pixelated;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
 }
 
 .hud-actions button,
@@ -451,58 +465,59 @@ h1, h2, h3, h4, p {
 }
 
 .game-viewport {
-  position: relative;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   line-height: 0;
-  border: 10px solid transparent;
-  border-image: url('/styles/village/ui/panel_wood.png') 5 stretch;
   background-color: #12251f;
-  background-clip: padding-box;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.58);
-  width: min(704px, calc(100vw - 40px), calc((100dvh - 216px) * 4 / 3));
-  aspect-ratio: 4 / 3;
-  margin: auto;
-  max-width: 100%;
   overflow: hidden;
 }
 
 .phaser-stage {
   width: 100%;
   height: 100%;
-  display: grid;
-  place-items: center;
+  display: block;
 }
 
 .game-canvas {
   display: block;
   width: 100% !important;
   height: 100% !important;
-  max-width: 100%;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
   touch-action: none;
   cursor: crosshair;
 }
 
-/* Unified Bottom RPG Hotbar & Control Dock */
+/* Floating Bottom RPG Hotbar & Control Dock */
 .game-dock {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 20;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 6px;
-  padding: 6px 10px;
-  background-color: #211913;
-  background-clip: padding-box;
-  border: 8px solid transparent;
-  border-image: url('/styles/village/ui/panel_wood.png') 5 stretch;
-  image-rendering: pixelated;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
 }
 
 .rpg-hotbar {
+  pointer-events: auto;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
   flex-wrap: wrap;
+  padding: 6px 8px;
+  background-color: rgba(33, 25, 19, 0.92);
+  background-clip: padding-box;
+  border: 8px solid transparent;
+  border-image: url('/styles/village/ui/panel_wood.png') 5 stretch;
+  image-rendering: pixelated;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
 }
 
 .hotbar-slot {
@@ -549,14 +564,19 @@ h1, h2, h3, h4, p {
 }
 
 .game-caption {
-  display: flex;
+  pointer-events: auto;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 10px;
-  font-size: 12.5px;
-  color: #dfd2b0;
-  min-height: 24px;
+  gap: 8px;
+  padding: 5px 14px;
+  background: rgba(20, 32, 26, 0.88);
+  border: 2px solid #7a5838;
+  font-size: 12px;
+  color: #f3e8bd;
+  min-height: 26px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
 .caption-near {
@@ -567,12 +587,17 @@ h1, h2, h3, h4, p {
 .game-controls {
   display: flex;
   justify-content: center;
+  width: 100%;
 }
 
 .game-controls p {
+  pointer-events: auto;
   font-size: 11px;
-  color: #c9b78a;
+  color: #dfd2b0;
   margin: 0;
+  padding: 3px 10px;
+  background: rgba(18, 30, 24, 0.78);
+  border: 1px solid rgba(122, 88, 56, 0.6);
   white-space: nowrap;
 }
 
@@ -1621,34 +1646,34 @@ h1, h2, h3, h4, p {
   }
 
   .game-dock {
-    grid-template-columns: 1fr;
-    gap: 10px;
-    padding: 10px 12px;
+    bottom: 8px;
+    left: 8px;
+    right: 8px;
+    gap: 6px;
   }
 
   .game-caption {
-    justify-content: center;
-    text-align: center;
-    font-size: 11.5px;
+    font-size: 11px;
+    padding: 4px 10px;
     min-height: 22px;
   }
 
   .dpad {
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
-    gap: 16px;
-    padding: 4px 8px;
+    gap: 12px;
+    padding: 0 2px;
     width: 100%;
-    max-width: 420px;
-    margin: 0 auto;
+    pointer-events: none;
   }
 
   .dpad-cross {
+    pointer-events: auto;
     display: grid;
     grid-template-columns: repeat(3, 44px);
     grid-template-rows: repeat(2, 44px);
-    gap: 5px;
+    gap: 4px;
   }
 
   .dpad-up {
@@ -1672,19 +1697,20 @@ h1, h2, h3, h4, p {
   }
 
   .dpad-btn {
-    width: 48px;
-    height: 48px;
-    border: 6px solid transparent;
+    width: 44px;
+    height: 44px;
+    border: 5px solid transparent;
     border-image: url('/styles/village/ui/panel_bg.png') 4 stretch;
-    background-color: #1c3327;
+    background-color: rgba(28, 51, 39, 0.88);
     background-clip: padding-box;
     image-rendering: pixelated;
     color: var(--cream);
-    font: 16px 'Silkscreen', monospace;
+    font: 15px 'Silkscreen', monospace;
     touch-action: none;
     user-select: none;
     display: grid;
     place-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
   }
 
   .dpad-btn:active {
@@ -1695,8 +1721,9 @@ h1, h2, h3, h4, p {
   }
 
   .dpad .interact-button {
-    width: 64px;
-    height: 64px;
+    pointer-events: auto;
+    width: 60px;
+    height: 60px;
     border: 6px solid transparent;
     border-image: url('/styles/village/ui/btn_normal.png') 3 fill stretch;
     background-color: transparent;
@@ -1709,6 +1736,7 @@ h1, h2, h3, h4, p {
     gap: 2px;
     touch-action: none;
     user-select: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
   }
 
   .dpad .interact-button:active {
@@ -1723,15 +1751,6 @@ h1, h2, h3, h4, p {
   .interact-sub {
     font: 7px/1 'Silkscreen', monospace;
     letter-spacing: 0.5px;
-  }
-
-  .game-footer {
-    border-left: 0;
-    border-top: 1px solid #304b35;
-    padding-left: 0;
-    padding-top: 8px;
-    justify-content: center;
-    gap: 16px;
   }
 }
 
@@ -1768,28 +1787,27 @@ h1, h2, h3, h4, p {
     font-size: 8px;
   }
   .village-screen {
-    padding: 8px;
-    align-items: start;
-  }
-  .game-shell {
-    width: 100%;
-    gap: 6px;
+    padding: 0;
   }
   .game-hud {
+    top: 8px;
+    left: 8px;
+    right: 8px;
     flex-direction: column;
     align-items: stretch;
-    padding: 8px 10px;
-    gap: 8px;
+    gap: 6px;
   }
   .hud-location {
-    gap: 10px;
+    gap: 8px;
+    padding: 4px 8px;
+    border-width: 6px;
   }
   .mini-map {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
   }
   .game-hud h1 {
-    font-size: 12px;
+    font-size: 11px;
   }
   .game-hud .micro {
     font-size: 7px;
@@ -1801,37 +1819,44 @@ h1, h2, h3, h4, p {
   .hud-actions {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 5px;
-  }
-  .game-viewport {
-    width: 100%;
+    gap: 4px;
+    padding: 3px 4px;
     border-width: 6px;
   }
   .rpg-hotbar {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 5px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    width: 100%;
+    padding: 4px;
+    border-width: 6px;
   }
   .rpg-hotbar .hotbar-portfolio {
-    grid-column: 1 / -1;
+    grid-column: span 2;
   }
   .hotbar-slot {
-    font-size: 9px;
-    padding: 5px 6px;
+    font-size: 8px;
+    padding: 4px 5px;
+    min-height: 42px;
+    gap: 4px;
+  }
+  .hotbar-icon {
+    width: 16px;
+    height: 16px;
   }
   .hud-portrait-frame {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
     padding: 4px;
   }
   .hud-portrait-img {
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
   }
   .hud-actions button,
   .hud-actions a {
-    font-size: 8.5px;
-    padding: 6px 4px;
+    font-size: 8px;
+    padding: 4px;
     min-height: 42px;
     text-align: center;
     line-height: 1.2;

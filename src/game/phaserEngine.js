@@ -77,7 +77,12 @@ class VillageScene extends Phaser.Scene {
     this.input.on("pointerdown", (pointer) => {
       if (this.ctrl.paused || !this.ctrl.ready) return;
       this.ctrl.canvas?.focus({ preventScroll: true });
-      this.ctrl.handleTap({ x: pointer.worldX, y: pointer.worldY });
+      const worldPt = this.cameras.main.getWorldPoint(pointer.x, pointer.y);
+      this.ctrl.handleTap({ x: worldPt.x, y: worldPt.y });
+    });
+
+    this.scale.on("resize", (gameSize) => {
+      this.applyCameraLayout(gameSize.width, gameSize.height);
     });
 
     this.ctrl.ready = true;
@@ -357,18 +362,36 @@ class VillageScene extends Phaser.Scene {
       }
     }
 
-    // Camera setup: crisp pixel-locked centering for compact 24x18 village or 15x12 room
+    // Camera setup: crisp integer zoom filling 100% of the viewport with zero letterbox bars
+    this.applyCameraLayout(this.scale.width, this.scale.height);
+  }
+
+  applyCameraLayout(viewW, viewH) {
+    if (!this.map || !this.playerSprite) return;
     const cam = this.cameras.main;
+    const isVillage = this.ctrl.sceneId === "village";
+    const mapW = this.map.widthInPixels;
+    const mapH = this.map.heightInPixels;
+
     cam.setRoundPixels(true);
     if (isVillage) {
-      cam.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
-      cam.setZoom(1);
+      // Pick the smallest integer zoom (>= 2, clamped 2..5) that guarantees 100% edge-to-edge fill
+      const minCoverZoom = Math.max(viewW / mapW, viewH / mapH);
+      const zoom = Math.max(2, Math.min(5, Math.ceil(minCoverZoom)));
+      cam.setZoom(zoom);
+      cam.setBounds(0, 0, mapW, mapH);
       cam.startFollow(this.playerSprite, true, 0.14, 0.14);
     } else {
+      // Interior rooms (240x192): crisp integer zoom centered cleanly in viewport
+      const fitZoom = Math.min(
+        Math.floor((viewW * 0.92) / mapW),
+        Math.floor((viewH * 0.72) / mapH),
+      );
+      const zoom = Math.max(2, Math.min(4, fitZoom || 2));
       cam.stopFollow();
       cam.removeBounds();
-      cam.setZoom(1.35);
-      cam.centerOn(map.widthInPixels / 2, map.heightInPixels / 2);
+      cam.setZoom(zoom);
+      cam.centerOn(mapW / 2, mapH / 2);
     }
   }
 
@@ -560,20 +583,23 @@ export class PhaserVillageController {
 
     this.scene = new VillageScene(this);
 
+    const initW = container?.clientWidth || window.innerWidth || 1280;
+    const initH = container?.clientHeight || window.innerHeight || 800;
+
     this.game = new Phaser.Game({
       type: Phaser.AUTO,
       parent: container,
-      width: 384,
-      height: 288,
+      width: initW,
+      height: initH,
       backgroundColor: "#12251f",
       pixelArt: true,
       roundPixels: true,
       antialias: false,
       scale: {
-        mode: Phaser.Scale.FIT,
-        autoCenter: Phaser.Scale.CENTER_BOTH,
-        width: 384,
-        height: 288,
+        mode: Phaser.Scale.RESIZE,
+        autoCenter: Phaser.Scale.NO_CENTER,
+        width: "100%",
+        height: "100%",
       },
       scene: [this.scene],
       audio: { noAudio: true },
