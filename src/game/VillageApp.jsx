@@ -6,6 +6,24 @@ import MiniMap from "./MiniMap";
 
 const CanvasGame = lazy(() => import("./CanvasGame"));
 const SAVE_KEY = "nhan-workshop-village-v1";
+const PORTFOLIO_HASHES = new Set([
+  "#portfolio",
+  "#portfolio-top",
+  "#plain-projects",
+  "#plain-skills",
+  "#plain-education",
+  "#plain-contact",
+  "#groundwork",
+  "#recon-qa",
+  "#tenvora",
+  "#logiflow",
+]);
+
+function modeFromHash(hash) {
+  if (PORTFOLIO_HASHES.has(hash)) return "list";
+  if (hash === "#game") return "game";
+  return "title";
+}
 
 function loadSave() {
   try {
@@ -25,11 +43,14 @@ export default function VillageApp() {
   const [save, setSave] = useState(loadSave);
   const [mode, setMode] = useState(() => {
     if (typeof window === "undefined") return "title";
-    if (window.location.hash === "#portfolio") return "list";
-    if (window.location.hash === "#game") return "game";
-    return "title";
+    return modeFromHash(window.location.hash);
   });
-  const [initialSave, setInitialSave] = useState(null);
+  const [initialSave, setInitialSave] = useState(() => {
+    if (typeof window !== "undefined" && window.location.hash === "#game") {
+      return loadSave();
+    }
+    return null;
+  });
   const [state, setState] = useState(null);
   const [night, setNight] = useState(false);
   const [panel, setPanel] = useState(null);
@@ -66,9 +87,10 @@ export default function VillageApp() {
   useEffect(() => {
     const handleHash = () => {
       const hash = window.location.hash;
-      if (hash === "#portfolio") {
+      if (PORTFOLIO_HASHES.has(hash)) {
         setMode("list");
       } else if (hash === "#game") {
+        setInitialSave(loadSave());
         setMode("game");
       } else if (hash === "#home" || hash === "" || hash === "#title") {
         setMode("title");

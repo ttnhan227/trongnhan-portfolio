@@ -407,7 +407,7 @@ export default function PlainPortfolio({ onPlay }) {
                   <Link
                     key={l.href}
                     href={l.href}
-                    download
+                    download={!l.href.startsWith("http")}
                     className="project-action-link ui-btn-wood download-project-link"
                   >
                     {l.label}

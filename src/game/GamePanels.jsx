@@ -418,7 +418,15 @@ export default function GamePanel({ id, onClose, onSelect, onBlip, visited }) {
   }, []);
 
   useEffect(() => {
-    if (ref.current) ref.current.scrollTop = 0;
+    const dialog = ref.current;
+    if (!dialog) return;
+    dialog.scrollTop = 0;
+    if (!dialog.contains(document.activeElement)) {
+      const target =
+        dialog.querySelector("[data-autofocus]") ||
+        dialog.querySelector(".dialog-close");
+      target?.focus();
+    }
   }, [id]);
 
   const title =
