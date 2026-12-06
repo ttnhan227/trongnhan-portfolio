@@ -1,0 +1,116 @@
+:root {
+  color-scheme: light dark;
+
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-pixel: "Silkscreen", monospace;
+
+  /* Warm Retro Daylight Desktop (Light default) */
+  --desktop-bg: #e9e2d0;
+  --grid-dot: #c4baa2;
+  --surface: #faf6ec;
+  --surface-alt: #f2ebda;
+  --surface-chrome: #e4dac4;
+  --surface-inset: #ebe3cf;
+
+  --ink: #17211d;
+  --ink-muted: #43524b;
+  --border-ink: #17211d;
+  --shadow-ink: #17211d;
+
+  --accent: #1d6b4d;
+  --accent-ink: #faf6ec;
+  --accent-bevel: #124733;
+  --accent-soft: #d7ece2;
+
+  --btn-bg: #faf6ec;
+  --btn-hover: #f2ebda;
+  --btn-bevel: #c9bfa7;
+
+  --highlight: #d48c24;
+  --highlight-soft: #f9ebc9;
+  --highlight-ink: #4a2e04;
+
+  --dot-red: #d45b4a;
+  --dot-yellow: #dda032;
+  --dot-green: #388e64;
+
+  --focus-ring: #d48c24;
+  --radius-window: 2px;
+  --radius-control: 2px;
+  --border-w: 3px;
+  --border-sm: 2px;
+
+  --shadow-window: 6px 6px 0 var(--shadow-ink);
+  --shadow-card: 4px 4px 0 var(--shadow-ink);
+  --shadow-btn: 3px 3px 0 var(--shadow-ink);
+}
+
+/* System Dark Preference (when meta is light dark) */
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    --desktop-bg: #101714;
+    --grid-dot: #24352d;
+    --surface: #17221d;
+    --surface-alt: #1e2c26;
+    --surface-chrome: #24342d;
+    --surface-inset: #131c18;
+
+    --ink: #f3ecd9;
+    --ink-muted: #b5c3b5;
+    --border-ink: #6f8a7c;
+    --shadow-ink: #070b09;
+
+    --accent: #4ec292;
+    --accent-ink: #0f1a15;
+    --accent-bevel: #2c7f5c;
+    --accent-soft: #1d3a2e;
+
+    --btn-bg: #1e2c26;
+    --btn-hover: #273831;
+    --btn-bevel: #0e1612;
+
+    --highlight: #ebb452;
+    --highlight-soft: #382c16;
+    --highlight-ink: #f8dfa6;
+
+    --focus-ring: #ebb452;
+  }
+}
+
+/* Explicit Dark Override */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+
+  --desktop-bg: #101714;
+  --grid-dot: #24352d;
+  --surface: #17221d;
+  --surface-alt: #1e2c26;
+  --surface-chrome: #24342d;
+  --surface-inset: #131c18;
+
+  --ink: #f3ecd9;
+  --ink-muted: #b5c3b5;
+  --border-ink: #6f8a7c;
+  --shadow-ink: #070b09;
+
+  --accent: #4ec292;
+  --accent-ink: #0f1a15;
+  --accent-bevel: #2c7f5c;
+  --accent-soft: #1d3a2e;
+
+  --btn-bg: #1e2c26;
+  --btn-hover: #273831;
+  --btn-bevel: #0e1612;
+
+  --highlight: #ebb452;
+  --highlight-soft: #382c16;
+  --highlight-ink: #f8dfa6;
+
+  --focus-ring: #ebb452;
+}
+
+/* Explicit Light Override */
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}

@@ -1,8 +1,8 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import App from "./game/VillageApp";
-import "./game/game.css";
-import './game/panels.css';
+import App from "./App";
+import "./styles/tokens.css";
+import "./styles/retro-os.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
