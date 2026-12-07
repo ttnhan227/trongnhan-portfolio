@@ -13,9 +13,9 @@ const MASCOT_LINES = {
 
 const PET_LINES = [
   "Purr~ Thanks for visiting NHAN_OS! ♥",
-  "Meow! Try clicking WALL ✦ in the HUD to browse the screenshot wall!",
+  "Meow! Try clicking any project file to run its live demo ✦",
   "Tip: You can drag windows around or maximize them! ♪",
-  "Purr~ Toggle Dark Mode in the bottom-right system tray!",
+  "Purr~ Click BOOT ↻ in the bottom-left HUD to replay the boot screen!",
 ];
 
 // Authentic oneko.gif 32x32 frame coordinates (scaled 2x -> 64px per cell)

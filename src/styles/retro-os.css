@@ -391,10 +391,6 @@ body {
   white-space: nowrap;
 }
 
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .desktop-icon:not(.is-selected) .desktop-icon-label {
-  background: rgba(35, 28, 54, 0.92);
-}
-
 .desktop-icon.is-selected .desktop-icon-label {
   background: var(--pink-bg);
   color: var(--pink-ink);

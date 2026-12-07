@@ -7,8 +7,6 @@ import {
   DownloadIcon,
   ExternalIcon,
   MailIcon,
-  MoonIcon,
-  SunIcon,
 } from "./components/Icons";
 import { DesktopIconSvg, WinStartLogo } from "./components/PixelIcons";
 import LightboxDialog from "./components/LightboxDialog";
@@ -32,32 +30,6 @@ const DESKTOP_FILES = [
 const FILE_BY_ID = Object.fromEntries(DESKTOP_FILES.map((f) => [f.id, f]));
 const PROJECT_BY_ID = Object.fromEntries(projects.map((p) => [p.id, p]));
 
-function getSystemScheme() {
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
-}
-
-function getStoredScheme() {
-  try {
-    const val = localStorage.getItem("color-scheme");
-    return val === "light" || val === "dark" ? val : null;
-  } catch {
-    return null;
-  }
-}
-
-function getResolvedScheme() {
-  return getStoredScheme() ?? getSystemScheme();
-}
-
-function applySchemeMeta(stored) {
-  const meta = document.querySelector('meta[name="color-scheme"]');
-  if (meta) {
-    meta.content = stored ?? "light dark";
-  }
-}
-
 function formatClock(date) {
   return new Intl.DateTimeFormat(undefined, {
     hour: "2-digit",
@@ -78,7 +50,6 @@ export default function App() {
   const [activeId, setActiveId] = useState("about");
   const [selectedIcon, setSelectedIcon] = useState("about");
   const [startOpen, setStartOpen] = useState(false);
-  const [renderedScheme, setRenderedScheme] = useState(getResolvedScheme);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedCmd, setCopiedCmd] = useState(null);
   const [lightboxImage, setLightboxImage] = useState(null);
@@ -112,33 +83,15 @@ export default function App() {
   };
 
   useEffect(() => {
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
     const mobileMq = window.matchMedia("(max-width: 860px)");
-
-    const handleMediaChange = () => {
-      if (!getStoredScheme()) {
-        setRenderedScheme(getSystemScheme());
-      }
-    };
     const handleMobileChange = (e) => setIsMobile(e.matches);
-    const handleStorage = (e) => {
-      if (e.key === "color-scheme") {
-        const stored = getStoredScheme();
-        applySchemeMeta(stored);
-        setRenderedScheme(stored ?? getSystemScheme());
-      }
-    };
     const clockInterval = setInterval(() => {
       setClock(formatClock(new Date()));
     }, 30_000);
 
-    media.addEventListener("change", handleMediaChange);
     mobileMq.addEventListener("change", handleMobileChange);
-    window.addEventListener("storage", handleStorage);
     return () => {
-      media.removeEventListener("change", handleMediaChange);
       mobileMq.removeEventListener("change", handleMobileChange);
-      window.removeEventListener("storage", handleStorage);
       clearInterval(clockInterval);
       clearTimeout(emailTimer.current);
       clearTimeout(cmdTimer.current);
@@ -235,25 +188,6 @@ export default function App() {
     } else {
       minimizeWindow(win.id);
     }
-  };
-
-  const handleToggleTheme = () => {
-    const target = renderedScheme === "dark" ? "light" : "dark";
-    const system = getSystemScheme();
-    const nextStored = target === system ? null : target;
-
-    try {
-      if (nextStored) {
-        localStorage.setItem("color-scheme", nextStored);
-      } else {
-        localStorage.removeItem("color-scheme");
-      }
-    } catch {
-      // Theme still applies to meta even when storage is unavailable
-    }
-
-    applySchemeMeta(nextStored);
-    setRenderedScheme(target);
   };
 
   const handleCopyEmail = async () => {
@@ -755,19 +689,6 @@ export default function App() {
             <span className="tray-eq-bar b3" />
             <span className="tray-eq-bar b4" />
           </span>
-          <button
-            type="button"
-            className="tray-theme-btn"
-            onClick={handleToggleTheme}
-            aria-label={
-              renderedScheme === "dark"
-                ? "Switch to light theme"
-                : "Switch to dark theme"
-            }
-            title="Toggle Light / Dark theme"
-          >
-            {renderedScheme === "dark" ? <SunIcon /> : <MoonIcon />}
-          </button>
           <span className="tray-pulse" aria-hidden="true" />
           <span className="tray-clock">{clock}</span>
         </div>

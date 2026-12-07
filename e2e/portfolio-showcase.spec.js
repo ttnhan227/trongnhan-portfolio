@@ -97,9 +97,9 @@ test("project windows run interactive demos and switch to Screenshots & Specs li
   const tenvoraWin = page.locator("#win-tenvora");
   await expect(tenvoraWin).toBeVisible();
 
-  // Exercise interactive bilingual ledger demo
-  await tenvoraWin.getByRole("button", { name: "VI", exact: true }).click();
-  await expect(tenvoraWin.getByText("Tiền đã thu")).toBeVisible();
+  // Exercise interactive ledger demo
+  await tenvoraWin.getByRole("button", { name: "+ New sale" }).click();
+  await expect(tenvoraWin.getByText("$45").first()).toBeVisible();
 
   // Switch to Screenshots & Specs tab and test gallery + native dialog lightbox
   await tenvoraWin
@@ -129,41 +129,6 @@ test("project windows run interactive demos and switch to Screenshots & Specs li
 
   await page.keyboard.press("Escape");
   await expect(dialog).not.toBeVisible();
-});
-
-test("system tray theme toggle updates color-scheme meta and persists across reload", async ({
-  page,
-}) => {
-  await page.emulateMedia({ colorScheme: "light" });
-  await page.goto("/");
-
-  await page.getByRole("button", { name: /Switch to dark theme/ }).click();
-
-  await expect
-    .poll(() =>
-      page
-        .locator('meta[name="color-scheme"]')
-        .getAttribute("content"),
-    )
-    .toBe("dark");
-
-  await page.reload();
-  await expect
-    .poll(() =>
-      page
-        .locator('meta[name="color-scheme"]')
-        .getAttribute("content"),
-    )
-    .toBe("dark");
-
-  await page.getByRole("button", { name: /Switch to light theme/ }).click();
-  await expect
-    .poll(() =>
-      page
-        .locator('meta[name="color-scheme"]')
-        .getAttribute("content"),
-    )
-    .toBe("light dark");
 });
 
 test("zero horizontal overflow and >=42px touch targets across mobile and desktop", async ({
