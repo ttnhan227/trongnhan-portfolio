@@ -2,158 +2,200 @@
   color-scheme: light dark;
 
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-pixel-ui: "DotGothic16", "Silkscreen", monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --font-pixel: "Silkscreen", monospace;
 
-  /* Warm Retro Stationery / Daylight OS (Light default) */
-  --desktop-bg: #f3ede0;
-  --grid-line: rgba(43, 58, 52, 0.075);
+  /* Matcha & Buttercream Retro Workshop OS (Signature Identity) */
+  --desktop-bg-a: #f9efe4;
+  --desktop-bg-b: #f3e8f6;
+  --desktop-bg-c: #e7f4ec;
+  --desktop-grid: rgba(61, 39, 50, 0.08);
+  --veil-bg: rgba(58, 36, 56, 0.34);
 
-  --surface: #fffdf7;
-  --surface-cream: #fff7e8;
-  --surface-alt: #f7eedc;
-  --surface-inset: #f2e7d3;
+  --win-chrome: #ffeff5;
+  --win-cream: #fff8ea;
+  --win-soft: #fff2de;
+  --win-inset: #f6e7d2;
 
-  --titlebar-a: #c9ecd9;
-  --titlebar-b: #eef5d2;
-  --titlebar-c: #d4e8ff;
-  --titlebar-shadow: rgba(255, 255, 255, 0.85);
+  --ink: #3d2732;
+  --ink-muted: #765666;
+  --border-ink: #4d2e3d;
+  --shadow-ink: rgba(77, 46, 61, 0.42);
+  --dash-color: #e6cbb0;
 
-  --ink: #22302a;
-  --ink-muted: #52635c;
-  --border-ink: #2b3a34;
-  --shadow-ink: rgba(43, 58, 52, 0.32);
-  --shadow-solid: #2b3a34;
-  --dash-color: #d8c6aa;
+  /* Shimmering Signature Titlebar (Strawberry-Peach-Matcha) */
+  --title-active-a: #ffb8cc;
+  --title-active-b: #ffe0b5;
+  --title-active-c: #b4edd4;
+  --title-active-ink: #3d2732;
+  --title-shadow: rgba(255, 255, 255, 0.9);
 
-  /* Tactile Color-Coded Action Palette (ii-nya inspired) */
-  --accent: #4ec492;
-  --accent-ink: #11261e;
-  --accent-bevel: #278860;
-  --accent-soft: #d7f3e5;
+  --title-inactive-a: #eadce3;
+  --title-inactive-b: #f4e8ee;
+  --title-inactive-ink: #846574;
 
-  --sky-bg: #cde4ff;
-  --sky-ink: #142a44;
-  --sky-bevel: #8eb5eb;
+  /* Juicy Saturated Retro Action Buttons */
+  --mint-bg: #6de0ad;
+  --mint-bevel: #35a676;
+  --mint-ink: #122e22;
+  --mint-soft: #dbf7ea;
 
-  --warm-bg: #ffe0b2;
-  --warm-ink: #3d2404;
-  --warm-bevel: #dca458;
+  --pink-bg: #ffb5cc;
+  --pink-bevel: #e0769a;
+  --pink-ink: #3d1826;
 
-  --btn-bg: #fffdf7;
-  --btn-hover: #fff4df;
-  --btn-bevel: #d6c5a9;
+  --sky-bg: #bddcff;
+  --sky-bevel: #7faae8;
+  --sky-ink: #152842;
 
-  --tape-a: rgba(255, 210, 148, 0.72);
-  --tape-b: rgba(255, 240, 212, 0.85);
+  --warm-bg: #ffdda6;
+  --warm-bevel: #de9d46;
+  --warm-ink: #422603;
 
-  --dot-red: #ff8e8e;
-  --dot-yellow: #ffd07b;
-  --dot-green: #7ce0b5;
+  --btn-bg: #fffaf0;
+  --btn-hover: #fff0e0;
+  --btn-bevel: #d9bf9f;
 
-  --focus-ring: #e08d22;
-  --radius-window: 4px;
-  --radius-control: 3px;
-  --border-w: 3px;
-  --border-sm: 2.5px;
+  --ctrl-min: #ffe799;
+  --ctrl-max: #a8f0cf;
+  --ctrl-close: #ffadca;
 
-  --shadow-window: 6px 6px 0 var(--shadow-ink);
-  --shadow-card: 5px 5px 0 var(--shadow-ink);
-  --shadow-btn: 3px 3px 0 var(--shadow-ink);
+  --tape-a: rgba(255, 186, 212, 0.85);
+  --tape-b: rgba(186, 240, 214, 0.9);
+
+  --selection-bg: #e0769a;
+  --selection-ink: #ffffff;
+  --accent-link: #b54572;
+  --focus-ring: #e0769a;
 }
 
-/* System Dark Preference */
 @media (prefers-color-scheme: dark) {
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
-    --desktop-bg: #0e1613;
-    --grid-line: rgba(126, 212, 174, 0.065);
+    --desktop-bg-a: #1a1024;
+    --desktop-bg-b: #241636;
+    --desktop-bg-c: #151e2c;
+    --desktop-grid: rgba(255, 184, 212, 0.065);
+    --veil-bg: rgba(14, 8, 24, 0.62);
 
-    --surface: #16221d;
-    --surface-cream: #1b2923;
-    --surface-alt: #21322b;
-    --surface-inset: #111b17;
+    --win-chrome: #2a1a38;
+    --win-cream: #20142b;
+    --win-soft: #311f42;
+    --win-inset: #160d1f;
 
-    --titlebar-a: #1e3b31;
-    --titlebar-b: #25443a;
-    --titlebar-c: #1f3647;
-    --titlebar-shadow: rgba(0, 0, 0, 0.45);
+    --ink: #fff2f8;
+    --ink-muted: #c9b0c7;
+    --border-ink: #d98cb0;
+    --shadow-ink: rgba(8, 3, 14, 0.78);
+    --dash-color: #5b3b66;
 
-    --ink: #f5efe0;
-    --ink-muted: #b3c4b7;
-    --border-ink: #6a8a7a;
-    --shadow-ink: rgba(5, 9, 7, 0.78);
-    --shadow-solid: #060a08;
-    --dash-color: #3a5247;
+    --title-active-a: #5e294a;
+    --title-active-b: #4c2d6e;
+    --title-active-c: #285452;
+    --title-active-ink: #fff6fa;
+    --title-shadow: rgba(0, 0, 0, 0.55);
 
-    --accent: #55d49f;
-    --accent-ink: #0d1d16;
-    --accent-bevel: #278860;
-    --accent-soft: #1d3c2f;
+    --title-inactive-a: #332242;
+    --title-inactive-b: #3d2a4f;
+    --title-inactive-ink: #b098b8;
 
-    --sky-bg: #294666;
-    --sky-ink: #e8f3ff;
-    --sky-bevel: #182b42;
+    --mint-bg: #58d9a6;
+    --mint-bevel: #248a62;
+    --mint-ink: #0a2118;
+    --mint-soft: #1f4238;
 
-    --warm-bg: #4d391c;
-    --warm-ink: #ffe8c2;
-    --warm-bevel: #2e210e;
+    --pink-bg: #ff99be;
+    --pink-bevel: #c4547e;
+    --pink-ink: #260a15;
 
-    --btn-bg: #1e2d26;
-    --btn-hover: #283b32;
-    --btn-bevel: #0d1511;
+    --sky-bg: #36507d;
+    --sky-bevel: #1c2f52;
+    --sky-ink: #eaf3ff;
 
-    --tape-a: rgba(94, 212, 159, 0.35);
-    --tape-b: rgba(147, 197, 253, 0.32);
+    --warm-bg: #5e421e;
+    --warm-bevel: #38240c;
+    --warm-ink: #ffebc7;
 
-    --focus-ring: #f2b955;
+    --btn-bg: #311f42;
+    --btn-hover: #3f2854;
+    --btn-bevel: #170d21;
+
+    --ctrl-min: #6e5722;
+    --ctrl-max: #205946;
+    --ctrl-close: #7a2c4a;
+
+    --tape-a: rgba(255, 153, 190, 0.42);
+    --tape-b: rgba(88, 217, 166, 0.38);
+
+    --selection-bg: #ff99be;
+    --selection-ink: #1a0b14;
+    --accent-link: #ffadcb;
+    --focus-ring: #ffadcb;
   }
 }
 
-/* Explicit Dark Override */
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
   color-scheme: dark;
 
-  --desktop-bg: #0e1613;
-  --grid-line: rgba(126, 212, 174, 0.065);
+  --desktop-bg-a: #1a1024;
+  --desktop-bg-b: #241636;
+  --desktop-bg-c: #151e2c;
+  --desktop-grid: rgba(255, 184, 212, 0.065);
+  --veil-bg: rgba(14, 8, 24, 0.62);
 
-  --surface: #16221d;
-  --surface-cream: #1b2923;
-  --surface-alt: #21322b;
-  --surface-inset: #111b17;
+  --win-chrome: #2a1a38;
+  --win-cream: #20142b;
+  --win-soft: #311f42;
+  --win-inset: #160d1f;
 
-  --titlebar-a: #1e3b31;
-  --titlebar-b: #25443a;
-  --titlebar-c: #1f3647;
-  --titlebar-shadow: rgba(0, 0, 0, 0.45);
+  --ink: #fff2f8;
+  --ink-muted: #c9b0c7;
+  --border-ink: #d98cb0;
+  --shadow-ink: rgba(8, 3, 14, 0.78);
+  --dash-color: #5b3b66;
 
-  --ink: #f5efe0;
-  --ink-muted: #b3c4b7;
-  --border-ink: #6a8a7a;
-  --shadow-ink: rgba(5, 9, 7, 0.78);
-  --shadow-solid: #060a08;
-  --dash-color: #3a5247;
+  --title-active-a: #5e294a;
+  --title-active-b: #4c2d6e;
+  --title-active-c: #285452;
+  --title-active-ink: #fff6fa;
+  --title-shadow: rgba(0, 0, 0, 0.55);
 
-  --accent: #55d49f;
-  --accent-ink: #0d1d16;
-  --accent-bevel: #278860;
-  --accent-soft: #1d3c2f;
+  --title-inactive-a: #332242;
+  --title-inactive-b: #3d2a4f;
+  --title-inactive-ink: #b098b8;
 
-  --sky-bg: #294666;
-  --sky-ink: #e8f3ff;
-  --sky-bevel: #182b42;
+  --mint-bg: #58d9a6;
+  --mint-bevel: #248a62;
+  --mint-ink: #0a2118;
+  --mint-soft: #1f4238;
 
-  --warm-bg: #4d391c;
-  --warm-ink: #ffe8c2;
-  --warm-bevel: #2e210e;
+  --pink-bg: #ff99be;
+  --pink-bevel: #c4547e;
+  --pink-ink: #260a15;
 
-  --btn-bg: #1e2d26;
-  --btn-hover: #283b32;
-  --btn-bevel: #0d1511;
+  --sky-bg: #36507d;
+  --sky-bevel: #1c2f52;
+  --sky-ink: #eaf3ff;
 
-  --tape-a: rgba(94, 212, 159, 0.35);
-  --tape-b: rgba(147, 197, 253, 0.32);
+  --warm-bg: #5e421e;
+  --warm-bevel: #38240c;
+  --warm-ink: #ffebc7;
 
-  --focus-ring: #f2b955;
+  --btn-bg: #311f42;
+  --btn-hover: #3f2854;
+  --btn-bevel: #170d21;
+
+  --ctrl-min: #6e5722;
+  --ctrl-max: #205946;
+  --ctrl-close: #7a2c4a;
+
+  --tape-a: rgba(255, 153, 190, 0.42);
+  --tape-b: rgba(88, 217, 166, 0.38);
+
+  --selection-bg: #ff99be;
+  --selection-ink: #1a0b14;
+  --accent-link: #ffadcb;
+  --focus-ring: #ffadcb;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="light"]) {

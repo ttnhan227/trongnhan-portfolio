@@ -42,7 +42,7 @@ async function run() {
     });
 
     await page.goto(baseUrl, { waitUntil: "networkidle" });
-    await page.waitForSelector("#main-workspace");
+    await page.waitForSelector("#win-about");
     await page.waitForTimeout(250);
 
     const overflow = await page.evaluate(
@@ -51,34 +51,32 @@ async function run() {
     if (overflow) report.overflows.push(`light on ${vp.name}`);
 
     await page.screenshot({
-      path: join(OUT_DIR, `light-viewport-${vp.name}.png`),
+      path: join(OUT_DIR, `win95-desktop-${vp.name}.png`),
     });
 
     if (vp.name === "desktop-1440x900") {
-      await page.getByRole("button", { name: /Switch to dark theme/ }).click();
-      await page.waitForTimeout(150);
-      await page.screenshot({
-        path: join(OUT_DIR, `dark-viewport-${vp.name}.png`),
-      });
-
-      await page.getByRole("button", { name: /Switch to light theme/ }).click();
-      await page.waitForTimeout(150);
-
+      // Open Groundwork.exe window on top of About_Me.txt
       await page
-        .locator("#groundwork")
-        .getByRole("button", { name: /Expand Groundwork screenshot/ })
+        .locator(".desktop-icons")
+        .getByRole("button", { name: "Groundwork.exe" })
         .click();
-      await page.waitForSelector("dialog.os-lightbox[open]");
-      await page.waitForTimeout(150);
+      await page.waitForTimeout(250);
       await page.screenshot({
-        path: join(OUT_DIR, `lightbox-modal-${vp.name}.png`),
+        path: join(OUT_DIR, `win95-project-open-${vp.name}.png`),
       });
-      await page.keyboard.press("Escape");
 
-      await page.getByRole("tab", { name: /Skills/ }).click();
-      await page.waitForTimeout(150);
+      // Open Start Menu
+      await page.getByRole("button", { name: "Start" }).click();
+      await page.waitForTimeout(200);
       await page.screenshot({
-        path: join(OUT_DIR, `skills-tab-${vp.name}.png`),
+        path: join(OUT_DIR, `win95-startmenu-${vp.name}.png`),
+      });
+
+      // Toggle Midnight CRT Dark Mode
+      await page.getByRole("button", { name: /Switch to dark theme/ }).click();
+      await page.waitForTimeout(200);
+      await page.screenshot({
+        path: join(OUT_DIR, `win95-dark-${vp.name}.png`),
       });
     }
 

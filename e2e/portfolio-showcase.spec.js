@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("loads above-the-fold Retro OS blog portfolio with all 4 flagship projects and real links", async ({
+test("loads Classic Windows desktop with clickable file icons and About_Me.txt open", async ({
   page,
 }) => {
   const errors = [];
@@ -23,24 +23,16 @@ test("loads above-the-fold Retro OS blog portfolio with all 4 flagship projects 
     page.getByRole("link", { name: "LinkedIn", exact: true }),
   ).toHaveAttribute("href", "https://www.linkedin.com/in/trantrongnhan");
 
-  const projectArticles = page.locator("article.project-window");
-  await expect(projectArticles).toHaveCount(4);
-
-  for (const title of ["Groundwork", "Recon QA", "Tenvora", "LogiFlow"]) {
+  for (const label of [
+    "Groundwork.exe",
+    "Recon_QA.py",
+    "Tenvora.app",
+    "LogiFlow.log",
+  ]) {
     await expect(
-      page.getByRole("heading", { name: title, level: 3 }),
+      page.locator(".desktop-icons").getByRole("button", { name: label }),
     ).toBeVisible();
   }
-
-  // Test blog category filter pills
-  await page.getByRole("button", { name: /QA & Tooling/ }).click();
-  await expect(projectArticles).toHaveCount(1);
-  await expect(
-    page.getByRole("heading", { name: "Recon QA", level: 3 }),
-  ).toBeVisible();
-
-  await page.getByRole("button", { name: /All posts/ }).click();
-  await expect(projectArticles).toHaveCount(4);
 
   expect(
     requests.filter((u) => /phaser|village|tilesets|maps\//.test(u)),
@@ -48,58 +40,76 @@ test("loads above-the-fold Retro OS blog portfolio with all 4 flagship projects 
   expect(errors).toEqual([]);
 });
 
-test("OS directory tabs switch by click and keyboard and jump back from skill proof", async ({
+test("clicking project desktop files opens dedicated Windows, minimizes, restores, and closes", async ({
   page,
 }) => {
   await page.goto("/");
 
-  const skillsTab = page.getByRole("tab", { name: /Skills/ });
-  const historyTab = page.getByRole("tab", { name: /History/ });
-  const contactTab = page.getByRole("tab", { name: /Contact/ });
-
-  await skillsTab.click();
-  await expect(
-    page.getByRole("heading", { name: /Skills & Project Proof/, level: 2 }),
-  ).toBeVisible();
-
-  await skillsTab.press("ArrowDown");
-  await expect(historyTab).toHaveAttribute("aria-selected", "true");
-  await expect(
-    page.getByRole("heading", { name: /Education & Project History/, level: 2 }),
-  ).toBeVisible();
-  await expect(
-    page.getByText("Distinction · 84.25/100", { exact: true }),
-  ).toBeVisible();
-
-  await historyTab.press("ArrowDown");
-  await expect(contactTab).toHaveAttribute("aria-selected", "true");
-  await expect(
-    page.getByRole("heading", { name: /Resume & Direct Contact/, level: 2 }),
-  ).toBeVisible();
-
-  await skillsTab.click();
   await page
-    .getByRole("button", { name: "Recon QA" })
-    .first()
+    .locator(".desktop-icons")
+    .getByRole("button", { name: "Groundwork.exe" })
     .click();
+
+  const gwWin = page.locator("#win-groundwork");
+  await expect(gwWin).toBeVisible();
   await expect(
-    page.getByRole("tab", { name: /Projects/ }),
-  ).toHaveAttribute("aria-selected", "true");
-  await expect(
-    page.getByRole("heading", { name: "Recon QA", level: 3 }),
+    gwWin.getByRole("heading", { name: "Groundwork", level: 2 }),
   ).toBeVisible();
+
+  // Minimize via titlebar button
+  await gwWin.getByRole("button", { name: /Minimize Groundwork/ }).click();
+  await expect(gwWin).not.toBeVisible();
+
+  // Restore via bottom taskbar
+  await page
+    .locator(".taskbar-windows")
+    .getByRole("button", { name: "Groundwork.exe" })
+    .click();
+  await expect(gwWin).toBeVisible();
+
+  // Close window
+  await gwWin.getByRole("button", { name: /Close Groundwork/ }).click();
+  await expect(gwWin).toHaveCount(0);
 });
 
-test("project gallery tabs switch captures and native dialog lightbox closes on Escape", async ({
+test("Start menu opens Skills.sys window", async ({ page }) => {
+  await page.goto("/");
+
+  await page.getByRole("button", { name: "Start" }).click();
+  await expect(page.getByRole("menu", { name: "Start menu" })).toBeVisible();
+
+  await page.getByRole("menuitem", { name: "Skills.sys" }).click();
+  const skillsWin = page.locator("#win-skills");
+  await expect(skillsWin).toBeVisible();
+  await expect(skillsWin.getByText("Backend & APIs")).toBeVisible();
+});
+
+test("project windows run interactive demos and switch to Screenshots & Specs lightbox", async ({
   page,
 }) => {
   await page.goto("/");
 
-  const tenvoraCard = page.locator("#tenvora");
-  await tenvoraCard
+  await page
+    .locator(".desktop-icons")
+    .getByRole("button", { name: "Tenvora.app" })
+    .click();
+
+  const tenvoraWin = page.locator("#win-tenvora");
+  await expect(tenvoraWin).toBeVisible();
+
+  // Exercise interactive bilingual ledger demo
+  await tenvoraWin.getByRole("button", { name: "VI", exact: true }).click();
+  await expect(tenvoraWin.getByText("Tiền đã thu")).toBeVisible();
+
+  // Switch to Screenshots & Specs tab and test gallery + native dialog lightbox
+  await tenvoraWin
+    .getByRole("tab", { name: /Screenshots & Specs/ })
+    .click();
+
+  await tenvoraWin
     .getByRole("tab", { name: /Mobile sales ledger/ })
     .click();
-  const previewImg = tenvoraCard.locator(".gallery-img");
+  const previewImg = tenvoraWin.locator(".gallery-img");
   await expect(previewImg).toHaveAttribute("src", /mobile\.png/);
   await expect
     .poll(() =>
@@ -107,7 +117,7 @@ test("project gallery tabs switch captures and native dialog lightbox closes on 
     )
     .toBe(true);
 
-  await tenvoraCard
+  await tenvoraWin
     .getByRole("button", { name: /Expand Tenvora screenshot/ })
     .click();
 
@@ -121,16 +131,13 @@ test("project gallery tabs switch captures and native dialog lightbox closes on 
   await expect(dialog).not.toBeVisible();
 });
 
-test("theme toggle updates color-scheme meta and persists across reload", async ({
+test("system tray theme toggle updates color-scheme meta and persists across reload", async ({
   page,
 }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/");
 
-  const toggleBtn = page.getByRole("button", {
-    name: /Switch to dark theme/,
-  });
-  await toggleBtn.click();
+  await page.getByRole("button", { name: /Switch to dark theme/ }).click();
 
   await expect
     .poll(() =>
@@ -181,7 +188,7 @@ test("zero horizontal overflow and >=42px touch targets across mobile and deskto
 
     const minTargetHeight = await page.evaluate(() => {
       const controls = Array.from(
-        document.querySelectorAll(".os-btn, .dir-row, .filter-pill, .gallery-tab"),
+        document.querySelectorAll(".win95-btn, .desktop-icon"),
       );
       return Math.min(
         ...controls.map((el) => Math.round(el.getBoundingClientRect().height)),

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { profile, skills, timeline } from "./data/profile";
+import { profile, skills } from "./data/profile";
 import { projects } from "./data/projects";
 import {
   CheckIcon,
@@ -10,26 +10,27 @@ import {
   MoonIcon,
   SunIcon,
 } from "./components/Icons";
-import {
-  PixelSectionIcon,
-  PixelWorkstationIcon,
-} from "./components/PixelIcons";
+import { DesktopIconSvg, WinStartLogo } from "./components/PixelIcons";
 import LightboxDialog from "./components/LightboxDialog";
-import ProjectCard from "./components/ProjectCard";
+import BootScreen from "./components/BootScreen";
+import FloatingCharms from "./components/FloatingCharms";
+import PixelMascot from "./components/PixelMascot";
+import ProjectWindowContent from "./components/ProjectWindowContent";
+import Win95Window from "./components/Win95Window";
 
-const TABS = [
-  { id: "projects", index: "01", label: "Devlog & Projects", short: "Projects", subtitle: "4 featured builds" },
-  { id: "skills", index: "02", label: "Skills & Proof", short: "Skills", subtitle: "Verified stack" },
-  { id: "history", index: "03", label: "Timeline & Edu", short: "History", subtitle: "2023–2026 log" },
-  { id: "contact", index: "04", label: "Resume & Contact", short: "Contact", subtitle: "CV & direct links" },
+const DESKTOP_FILES = [
+  { id: "about", label: "About_Me.txt", title: "About_Me.txt — Portfolio", path: "C:\\Users\\Nhan\\Desktop\\About_Me.txt", icon: "about", kind: "window" },
+  { id: "groundwork", label: "Groundwork.exe", title: "Groundwork.exe — Storage & Diagnostics", path: "C:\\Users\\Nhan\\Projects\\Groundwork.exe", icon: "groundwork", kind: "project" },
+  { id: "recon-qa", label: "Recon_QA.py", title: "Recon_QA.py — API & Browser QA", path: "C:\\Users\\Nhan\\Projects\\Recon_QA.py", icon: "recon-qa", kind: "project" },
+  { id: "tenvora", label: "Tenvora.app", title: "Tenvora.app — Bilingual Ledger", path: "C:\\Users\\Nhan\\Projects\\Tenvora.app", icon: "tenvora", kind: "project" },
+  { id: "logiflow", label: "LogiFlow.log", title: "LogiFlow.log — Logistics & Dispatch", path: "C:\\Users\\Nhan\\Projects\\LogiFlow.log", icon: "logiflow", kind: "project" },
+  { id: "skills", label: "Skills.sys", title: "Skills.sys — System Properties", path: "C:\\Windows\\System\\Skills.sys", icon: "skills", kind: "window" },
+  { id: "contact", label: "Contact.eml", title: "Contact.eml — Direct Mail", path: "C:\\Users\\Nhan\\Mail\\Contact.eml", icon: "contact", kind: "window" },
+  { id: "resume", label: "Resume.pdf", title: "Tran_Trong_Nhan_CV.pdf", icon: "resume", kind: "download", href: profile.resume },
 ];
 
-const CATEGORIES = [
-  { id: "all", label: "All posts", count: projects.length },
-  { id: "desktop", label: "Desktop & Systems", count: projects.filter((p) => p.category === "desktop").length },
-  { id: "qa", label: "QA & Tooling", count: projects.filter((p) => p.category === "qa").length },
-  { id: "fullstack", label: "Full-Stack & Mobile", count: projects.filter((p) => p.category === "fullstack").length },
-];
+const FILE_BY_ID = Object.fromEntries(DESKTOP_FILES.map((f) => [f.id, f]));
+const PROJECT_BY_ID = Object.fromEntries(projects.map((p) => [p.id, p]));
 
 function getSystemScheme() {
   return window.matchMedia("(prefers-color-scheme: dark)").matches
@@ -57,29 +58,69 @@ function applySchemeMeta(stored) {
   }
 }
 
+function formatClock(date) {
+  return new Intl.DateTimeFormat(undefined, {
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(date);
+}
+
 export default function App() {
-  const [activeTab, setActiveTab] = useState("projects");
-  const [activeCategory, setActiveCategory] = useState("all");
+  const [windows, setWindows] = useState([
+    {
+      id: "about",
+      minimized: false,
+      maximized: false,
+      zIndex: 10,
+      position: { x: 276, y: 18 },
+    },
+  ]);
+  const [activeId, setActiveId] = useState("about");
+  const [selectedIcon, setSelectedIcon] = useState("about");
+  const [startOpen, setStartOpen] = useState(false);
   const [renderedScheme, setRenderedScheme] = useState(getResolvedScheme);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedCmd, setCopiedCmd] = useState(null);
   const [lightboxImage, setLightboxImage] = useState(null);
+  const [clock, setClock] = useState(() => formatClock(new Date()));
+  const [sparkles, setSparkles] = useState(4);
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== "undefined" && window.innerWidth <= 860,
+  );
+  const [booting, setBooting] = useState(() => {
+    try {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return false;
+      }
+      return sessionStorage.getItem("nhan-os-booted") !== "1";
+    } catch {
+      return false;
+    }
+  });
 
+  const topZ = useRef(12);
   const emailTimer = useRef(null);
   const cmdTimer = useRef(null);
 
-  const filteredProjects =
-    activeCategory === "all"
-      ? projects
-      : projects.filter((p) => p.category === activeCategory);
+  const handleBootDone = () => {
+    setBooting(false);
+    try {
+      sessionStorage.setItem("nhan-os-booted", "1");
+    } catch {
+      // ignore storage errors
+    }
+  };
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const mobileMq = window.matchMedia("(max-width: 860px)");
+
     const handleMediaChange = () => {
       if (!getStoredScheme()) {
         setRenderedScheme(getSystemScheme());
       }
     };
+    const handleMobileChange = (e) => setIsMobile(e.matches);
     const handleStorage = (e) => {
       if (e.key === "color-scheme") {
         const stored = getStoredScheme();
@@ -87,16 +128,114 @@ export default function App() {
         setRenderedScheme(stored ?? getSystemScheme());
       }
     };
+    const clockInterval = setInterval(() => {
+      setClock(formatClock(new Date()));
+    }, 30_000);
 
     media.addEventListener("change", handleMediaChange);
+    mobileMq.addEventListener("change", handleMobileChange);
     window.addEventListener("storage", handleStorage);
     return () => {
       media.removeEventListener("change", handleMediaChange);
+      mobileMq.removeEventListener("change", handleMobileChange);
       window.removeEventListener("storage", handleStorage);
+      clearInterval(clockInterval);
       clearTimeout(emailTimer.current);
       clearTimeout(cmdTimer.current);
     };
   }, []);
+
+  const openWindow = (id) => {
+    setStartOpen(false);
+    setSelectedIcon(id);
+    topZ.current += 1;
+    const nextZ = topZ.current;
+
+    setWindows((prev) => {
+      const exists = prev.find((w) => w.id === id);
+      if (exists) {
+        return prev.map((w) =>
+          w.id === id ? { ...w, minimized: false, zIndex: nextZ } : w,
+        );
+      }
+      const offset = (prev.length % 3) * 14;
+      return [
+        ...prev,
+        {
+          id,
+          minimized: false,
+          maximized: false,
+          zIndex: nextZ,
+          position: { x: 272 + offset, y: 18 + offset },
+        },
+      ];
+    });
+    setActiveId(id);
+
+    if (isMobile) {
+      requestAnimationFrame(() => {
+        document
+          .getElementById(`win-${id}`)
+          ?.scrollIntoView({ behavior: "auto", block: "start" });
+      });
+    }
+  };
+
+  const focusWindow = (id) => {
+    setStartOpen(false);
+    topZ.current += 1;
+    const nextZ = topZ.current;
+    setWindows((prev) =>
+      prev.map((w) =>
+        w.id === id ? { ...w, minimized: false, zIndex: nextZ } : w,
+      ),
+    );
+    setActiveId(id);
+  };
+
+  const minimizeWindow = (id) => {
+    setWindows((prev) =>
+      prev.map((w) => (w.id === id ? { ...w, minimized: true } : w)),
+    );
+    if (activeId === id) {
+      setActiveId(null);
+    }
+  };
+
+  const toggleMaximizeWindow = (id) => {
+    topZ.current += 1;
+    const nextZ = topZ.current;
+    setWindows((prev) =>
+      prev.map((w) =>
+        w.id === id
+          ? { ...w, maximized: !w.maximized, minimized: false, zIndex: nextZ }
+          : w,
+      ),
+    );
+    setActiveId(id);
+  };
+
+  const closeWindow = (id) => {
+    setWindows((prev) => prev.filter((w) => w.id !== id));
+    if (activeId === id) {
+      setActiveId(null);
+    }
+  };
+
+  const moveWindow = (id, x, y) => {
+    setWindows((prev) =>
+      prev.map((w) => (w.id === id ? { ...w, position: { x, y } } : w)),
+    );
+  };
+
+  const handleTaskbarClick = (win) => {
+    setStartOpen(false);
+    if (win.minimized || activeId !== win.id) {
+      focusWindow(win.id);
+    } else {
+      minimizeWindow(win.id);
+    }
+  };
 
   const handleToggleTheme = () => {
     const target = renderedScheme === "dark" ? "light" : "dark";
@@ -139,522 +278,502 @@ export default function App() {
     }
   };
 
-  const handleTabKeyDown = (e, idx) => {
-    const count = TABS.length;
-    let next = -1;
-    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (idx + 1) % count;
-    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (idx - 1 + count) % count;
-    else if (e.key === "Home") next = 0;
-    else if (e.key === "End") next = count - 1;
-    if (next !== -1) {
-      e.preventDefault();
-      setActiveTab(TABS[next].id);
-      e.currentTarget.parentElement
-        ?.querySelectorAll('[role="tab"]')
-        [next]?.focus();
+  const renderWindowContent = (id) => {
+    if (PROJECT_BY_ID[id]) {
+      return (
+        <ProjectWindowContent
+          project={PROJECT_BY_ID[id]}
+          copiedCmd={copiedCmd}
+          onCopyCommand={handleCopyCommand}
+          onOpenLightbox={setLightboxImage}
+        />
+      );
     }
-  };
 
-  const jumpToProject = (projectId) => {
-    setActiveCategory("all");
-    setActiveTab("projects");
-    requestAnimationFrame(() => {
-      const target = document.getElementById(projectId);
-      if (target) {
-        target.scrollIntoView({ behavior: "auto", block: "start" });
-      }
-    });
-  };
-
-  return (
-    <div className="os-desktop">
-      {/* Subtle ambient drifting pixel motifs on desktop wallpaper */}
-      <div className="ambient-pixels" aria-hidden="true">
-        <span className="ambient-spark s1">✦</span>
-        <span className="ambient-spark s2">+</span>
-        <span className="ambient-spark s3">◇</span>
-        <span className="ambient-spark s4">✦</span>
-        <span className="ambient-spark s5">+</span>
-      </div>
-
-      <a href="#main-workspace" className="skip-link">
-        Skip to main content
-      </a>
-
-      {/* Top Retro OS Menubar */}
-      <header className="os-topbar">
-        <div className="os-topbar-inner">
-          <div className="os-topbar-left">
-            <span className="os-dots" aria-hidden="true">
-              <span className="os-dot os-dot-red" />
-              <span className="os-dot os-dot-yellow" />
-              <span className="os-dot os-dot-green" />
-            </span>
-            <span className="os-window-name">NHAN_OS // DEVLOG.EXE</span>
-          </div>
-
-          <div className="os-topbar-right">
-            <span className="status-chip">
-              <span className="status-pulse" aria-hidden="true" />
-              <span>OPEN TO ROLES</span>
-            </span>
-            <button
-              type="button"
-              className="os-btn os-btn-sm os-theme-btn"
-              onClick={handleToggleTheme}
-              aria-label={
-                renderedScheme === "dark"
-                  ? "Switch to light theme"
-                  : "Switch to dark theme"
-              }
-            >
-              {renderedScheme === "dark" ? <SunIcon /> : <MoonIcon />}
-              <span>{renderedScheme === "dark" ? "Light" : "Dark"}</span>
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {/* Two-Column Retro OS Blog Layout */}
-      <div className="blog-layout">
-        {/* Left Sticky Sidebar */}
-        <aside className="blog-sidebar" aria-label="Author profile and directory">
-          {/* Author Profile Card Window */}
-          <section className="os-card profile-card" style={{ "--i": 0 }}>
-            <header className="card-titlebar">
-              <span className="pixel-tag">ABOUT_ME.SYS</span>
-              <span className="os-dots os-dots-sm" aria-hidden="true">
-                <span className="os-dot os-dot-red" />
-                <span className="os-dot os-dot-yellow" />
-                <span className="os-dot os-dot-green" />
-              </span>
-            </header>
-
-            <div className="card-body">
-              <div className="author-badge-row">
-                <div className="author-avatar" aria-hidden="true">
-                  <PixelWorkstationIcon />
-                </div>
-                <div className="author-identity">
-                  <h1 className="author-name">{profile.name}</h1>
-                  <p className="author-role">{profile.role}</p>
-                  <p className="author-loc">{profile.location}</p>
-                </div>
+    if (id === "about") {
+      return (
+        <div className="explorer-body">
+          <div className="explorer-hero">
+            <div className="explorer-hero-top">
+              <div className="explorer-avatar" aria-hidden="true">
+                <DesktopIconSvg id="about" size={40} />
               </div>
-
-              <p className="author-bio">{profile.summary}</p>
-
-              <div className="author-cta-grid">
-                <a
-                  href={profile.resume}
-                  download
-                  className="os-btn os-btn-primary"
-                >
-                  <DownloadIcon />
-                  <span>Download CV</span>
-                </a>
-
-                <button
-                  type="button"
-                  className="os-btn"
-                  onClick={handleCopyEmail}
-                  aria-label="Copy email address"
-                >
-                  {copiedEmail ? <CheckIcon /> : <CopyIcon />}
-                  <span>{copiedEmail ? "Copied!" : "Copy email"}</span>
-                </button>
-
-                <a
-                  href={profile.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="os-btn os-btn-sky"
-                >
-                  <span>GitHub</span>
-                  <ExternalIcon />
-                </a>
-
-                <a
-                  href={profile.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="os-btn os-btn-sky"
-                >
-                  <span>LinkedIn</span>
-                  <ExternalIcon />
-                </a>
+              <div>
+                <h1 className="explorer-name">{profile.name}</h1>
+                <p className="explorer-role">
+                  {profile.role} · {profile.focus}
+                </p>
+                <p className="explorer-loc">{profile.location}</p>
               </div>
             </div>
-          </section>
 
-          {/* Directory Navigation Window (ii-nya.com style icon rows) */}
-          <nav className="os-card directory-card" aria-label="Portfolio sections" style={{ "--i": 1 }}>
-            <header className="card-titlebar">
-              <span className="pixel-tag">DIRECTORY.DIR</span>
-              <span className="pixel-tag muted-tag">4 SECTORS</span>
-            </header>
+            <p className="explorer-summary">{profile.summary}</p>
 
-            <div className="directory-list" role="tablist" aria-orientation="vertical">
-              {TABS.map((tab, idx) => {
-                const selected = activeTab === tab.id;
+            <div className="explorer-actions">
+              <a
+                href={profile.resume}
+                download
+                className="win95-btn win95-btn-primary"
+              >
+                <DownloadIcon />
+                <span>Download CV</span>
+              </a>
+
+              <button
+                type="button"
+                className="win95-btn"
+                onClick={handleCopyEmail}
+                aria-label="Copy email address"
+              >
+                {copiedEmail ? <CheckIcon /> : <CopyIcon />}
+                <span>{copiedEmail ? "Email copied" : "Copy email"}</span>
+              </button>
+
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noreferrer"
+                className="win95-btn"
+              >
+                <span>GitHub</span>
+                <ExternalIcon />
+              </a>
+
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="win95-btn"
+              >
+                <span>LinkedIn</span>
+                <ExternalIcon />
+              </a>
+            </div>
+          </div>
+
+          <div className="explorer-pane">
+            <div className="explorer-pane-header">
+              <span>Launch Interactive Project Demos</span>
+              <span>FPT Academy · Distinction 84.25/100</span>
+            </div>
+
+            <div className="explorer-file-grid is-compact">
+              {projects.map((p) => {
+                const fileMeta = FILE_BY_ID[p.id];
                 return (
                   <button
-                    key={tab.id}
-                    id={`tab-${tab.id}`}
+                    key={p.id}
                     type="button"
-                    role="tab"
-                    aria-selected={selected}
-                    aria-controls={`panel-${tab.id}`}
-                    tabIndex={selected ? 0 : -1}
-                    className={`dir-row ${selected ? "is-active" : ""}`}
-                    onClick={() => setActiveTab(tab.id)}
-                    onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                    className="explorer-file-card is-compact"
+                    onClick={() => openWindow(p.id)}
                   >
-                    <span className="dir-icon-box" aria-hidden="true">
-                      <PixelSectionIcon kind={tab.id} />
+                    <span className="explorer-file-icon" aria-hidden="true">
+                      <DesktopIconSvg id={p.id} size={28} />
                     </span>
-                    <span className="dir-text">
-                      <span className="dir-label">{tab.short}</span>
-                      <span className="dir-sub">{tab.subtitle}</span>
+                    <span className="explorer-file-info">
+                      <span className="explorer-file-title">{p.title}</span>
+                      <span className="explorer-file-name">
+                        {fileMeta?.label || p.title}
+                      </span>
                     </span>
-                    <span className="dir-go" aria-hidden="true">
-                      {selected ? "▶ ON" : "▶ GO"}
+                    <span className="explorer-open-tag" aria-hidden="true">
+                      Demo ▶
                     </span>
                   </button>
                 );
               })}
             </div>
-          </nav>
+          </div>
 
-          {/* Mini Retro Dev HUD Widget (inspired by ii-nya.com bottom-left HUD) */}
-          <section className="os-card hud-card" aria-label="Active workspace status" style={{ "--i": 2 }}>
-            <header className="card-titlebar">
-              <span className="pixel-tag">NOW_BUILDING.LOG</span>
-              <span className="eq-bars" aria-hidden="true">
-                <span className="eq-bar b1" />
-                <span className="eq-bar b2" />
-                <span className="eq-bar b3" />
-                <span className="eq-bar b4" />
-                <span className="eq-bar b5" />
-                <span className="eq-bar b6" />
-              </span>
-            </header>
-
-            <div className="card-body hud-body">
-              <div className="hud-track-row">
-                <span className="pixel-tag hud-badge">ACTIVE</span>
-                <span className="hud-track-text">Groundwork · Recon QA · Tenvora</span>
-              </div>
-              <div className="hud-stat-row">
-                <span className="hud-stat-label">SHIPPED</span>
-                <div className="hud-meter" aria-hidden="true">
-                  <span className="hud-meter-fill" />
-                </div>
-                <span className="pixel-tag hud-stat-val">4/4</span>
-              </div>
-              <p className="hud-footnote">
-                FPT Academy Distinction · 84.25/100
-              </p>
-            </div>
-          </section>
-        </aside>
-
-        {/* Right Main Blog Feed */}
-        <main id="main-workspace" className="blog-feed">
-          {activeTab === "projects" && (
-            <section
-              id="panel-projects"
-              role="tabpanel"
-              aria-labelledby="tab-projects"
-              className="feed-section"
+          <div className="explorer-quick-row">
+            <button
+              type="button"
+              className="win95-btn"
+              onClick={() => openWindow("skills")}
             >
-              {/* Pinned Blog Banner & Category Filter */}
-              <div className="os-card feed-banner" style={{ "--i": 0 }}>
-                <header className="card-titlebar">
-                  <span className="pixel-tag">DEVLOG // PINNED</span>
-                  <span className="pixel-tag muted-tag">
-                    {filteredProjects.length} ENTRIES
-                  </span>
-                </header>
-                <div className="card-body feed-banner-body">
-                  <h2 className="feed-heading">
-                    Engineering Devlog &amp; Projects
-                    <span className="blink-cursor" aria-hidden="true">_</span>
-                  </h2>
-                  <p className="feed-intro">
-                    Build notes, real screenshots, and source code from native Windows utilities,
-                    open-source QA tooling, and full-stack web &amp; mobile systems.
-                  </p>
+              <DesktopIconSvg id="skills" size={16} />
+              <span>Skills.sys</span>
+            </button>
+            <button
+              type="button"
+              className="win95-btn"
+              onClick={() => openWindow("contact")}
+            >
+              <DesktopIconSvg id="contact" size={16} />
+              <span>Contact.eml</span>
+            </button>
+          </div>
+        </div>
+      );
+    }
 
-                  <div className="filter-pills" role="group" aria-label="Filter projects by category">
-                    {CATEGORIES.map((cat) => {
-                      const active = activeCategory === cat.id;
+    if (id === "skills") {
+      return (
+        <div className="win-panel-stack">
+          <p className="win-panel-intro">
+            Verified technical skills mapped directly to shipped repositories.
+            Click any project file below to launch its interactive demo.
+          </p>
+          <div className="win-skills-grid">
+            {skills.map((group) => (
+              <fieldset key={group.name} className="win95-groupbox">
+                <legend>{group.name}</legend>
+                <ul className="win-tools-list">
+                  {group.tools.map((tool) => (
+                    <li key={tool} className="win-stack-tag">
+                      {tool}
+                    </li>
+                  ))}
+                </ul>
+                <div className="win-proof-row">
+                  <span className="win-proof-label">Verified in:</span>
+                  <div className="win-proof-btns">
+                    {group.proof.map((title) => {
+                      const match = projects.find((p) => p.title === title);
                       return (
                         <button
-                          key={cat.id}
+                          key={title}
                           type="button"
-                          className={`filter-pill ${active ? "is-active" : ""}`}
-                          aria-pressed={active}
-                          onClick={() => setActiveCategory(cat.id)}
+                          className="win95-btn"
+                          onClick={() => match && openWindow(match.id)}
                         >
-                          <span>{cat.label}</span>
-                          <span className="filter-count">{cat.count}</span>
+                          {title}
                         </button>
                       );
                     })}
                   </div>
                 </div>
-              </div>
+              </fieldset>
+            ))}
+          </div>
+        </div>
+      );
+    }
 
-              {/* Blog Post Feed */}
-              <div className="posts-feed">
-                {filteredProjects.map((project, idx) => (
-                  <ProjectCard
-                    key={project.id}
-                    project={project}
-                    index={idx + 1}
-                    copiedCmd={copiedCmd}
-                    onCopyCommand={handleCopyCommand}
-                    onOpenLightbox={setLightboxImage}
-                  />
-                ))}
-              </div>
-            </section>
-          )}
+    if (id === "contact") {
+      return (
+        <div className="win-panel-stack">
+          <fieldset className="win95-groupbox">
+            <legend>Direct Contact</legend>
+            <p className="win-panel-intro">
+              Open to full-stack and backend software engineering roles. Reach
+              out by email, download the 1-page PDF resume, or inspect the
+              repositories.
+            </p>
 
-          {activeTab === "skills" && (
-            <section
-              id="panel-skills"
-              role="tabpanel"
-              aria-labelledby="tab-skills"
-              className="feed-section"
-            >
-              <div className="os-card feed-banner" style={{ "--i": 0 }}>
-                <header className="card-titlebar">
-                  <span className="pixel-tag">SKILLS // VERIFIED</span>
-                  <span className="pixel-tag muted-tag">4 DOMAINS</span>
-                </header>
-                <div className="card-body feed-banner-body">
-                  <h2 className="feed-heading">
-                    Skills &amp; Project Proof
-                    <span className="blink-cursor" aria-hidden="true">_</span>
-                  </h2>
-                  <p className="feed-intro">
-                    Every technology listed below is tied directly to shipped source code in the devlog.
-                  </p>
-                </div>
-              </div>
+            <div className="win-actions-bar">
+              <a
+                href={`mailto:${profile.email}`}
+                className="win95-btn win95-btn-primary"
+              >
+                <MailIcon />
+                <span>Email {profile.email}</span>
+              </a>
+              <button
+                type="button"
+                className="win95-btn"
+                onClick={handleCopyEmail}
+              >
+                {copiedEmail ? <CheckIcon /> : <CopyIcon />}
+                <span>{copiedEmail ? "Email copied" : "Copy email"}</span>
+              </button>
+              <a href={profile.resume} download className="win95-btn">
+                <DownloadIcon />
+                <span>Download PDF resume</span>
+              </a>
+            </div>
 
-              <div className="skills-grid">
-                {skills.map((group, idx) => (
-                  <article
-                    key={group.name}
-                    className="os-card skill-card"
-                    style={{ "--i": idx + 1 }}
+            <dl className="win-contact-meta">
+              <div>
+                <dt>Location</dt>
+                <dd>{profile.location}</dd>
+              </div>
+              <div>
+                <dt>GitHub</dt>
+                <dd>
+                  <a
+                    href={profile.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="win-link"
                   >
-                    <header className="card-titlebar">
-                      <span className="pixel-tag">0{idx + 1} // {group.name}</span>
-                    </header>
-
-                    <div className="card-body">
-                      <ul className="skill-tools">
-                        {group.tools.map((tool) => (
-                          <li key={tool} className="tool-chip">
-                            {tool}
-                          </li>
-                        ))}
-                      </ul>
-
-                      <div className="dash-divider" aria-hidden="true" />
-
-                      <div className="proof-row">
-                        <span className="proof-label">Verified in:</span>
-                        <div className="proof-links">
-                          {group.proof.map((title) => {
-                            const match = projects.find(
-                              (p) => p.title === title,
-                            );
-                            return (
-                              <button
-                                key={title}
-                                type="button"
-                                className="os-btn os-btn-sm proof-btn"
-                                onClick={() =>
-                                  match && jumpToProject(match.id)
-                                }
-                              >
-                                {title}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    </div>
-                  </article>
-                ))}
+                    github.com/ttnhan227
+                  </a>
+                </dd>
               </div>
-            </section>
-          )}
-
-          {activeTab === "history" && (
-            <section
-              id="panel-history"
-              role="tabpanel"
-              aria-labelledby="tab-history"
-              className="feed-section"
-            >
-              <div className="os-card feed-banner" style={{ "--i": 0 }}>
-                <header className="card-titlebar">
-                  <span className="pixel-tag">ARCHIVE // 2023–2026</span>
-                  <span className="pixel-tag muted-tag">{timeline.length} LOGS</span>
-                </header>
-                <div className="card-body feed-banner-body">
-                  <h2 className="feed-heading">
-                    Education &amp; Project History
-                    <span className="blink-cursor" aria-hidden="true">_</span>
-                  </h2>
-                  <p className="feed-intro">
-                    Academic foundations and chronological engineering milestones.
-                  </p>
-                </div>
-              </div>
-
-              <div className="timeline-list">
-                {timeline.map((item, idx) => (
-                  <article
-                    key={item.title}
-                    className="os-card timeline-card"
-                    style={{ "--i": idx + 1 }}
+              <div>
+                <dt>LinkedIn</dt>
+                <dd>
+                  <a
+                    href={profile.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="win-link"
                   >
-                    <header className="card-titlebar">
-                      <span className="timeline-date">{item.date}</span>
-                      {item.badge && (
-                        <span className="distinction-pill">{item.badge}</span>
-                      )}
-                    </header>
-                    <div className="card-body">
-                      <h3 className="timeline-title">{item.title}</h3>
-                      <p className="timeline-text">{item.text}</p>
-                      {item.projectId && (
-                        <button
-                          type="button"
-                          className="os-btn os-btn-sm os-btn-sky timeline-jump"
-                          onClick={() => jumpToProject(item.projectId)}
-                        >
-                          Read devlog entry ▶
-                        </button>
-                      )}
-                    </div>
-                  </article>
-                ))}
+                    linkedin.com/in/trantrongnhan
+                  </a>
+                </dd>
               </div>
-            </section>
-          )}
+            </dl>
+          </fieldset>
+        </div>
+      );
+    }
 
-          {activeTab === "contact" && (
-            <section
-              id="panel-contact"
-              role="tabpanel"
-              aria-labelledby="tab-contact"
-              className="feed-section"
+    return null;
+  };
+
+  const visibleWindows = windows.filter((w) => {
+    if (w.minimized) return false;
+    if (isMobile && activeId && w.id !== activeId) return false;
+    return true;
+  });
+
+  return (
+    <div
+      className="win95-desktop"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) {
+          setStartOpen(false);
+        }
+      }}
+    >
+      {/* Clickable Floating Pixel Dev Charms */}
+      <FloatingCharms onCollect={() => setSparkles((s) => s + 1)} />
+
+      <a href="#desktop-workspace" className="skip-link">
+        Skip to desktop workspace
+      </a>
+
+      {/* Classic Desktop File Icons */}
+      <nav
+        className="desktop-icons"
+        aria-label="Desktop files and applications"
+      >
+        {DESKTOP_FILES.map((file) => {
+          if (file.kind === "download") {
+            return (
+              <a
+                key={file.id}
+                href={file.href}
+                download
+                className={`desktop-icon ${selectedIcon === file.id ? "is-selected" : ""}`}
+                onClick={() => setSelectedIcon(file.id)}
+              >
+                <span className="desktop-icon-art" aria-hidden="true">
+                  <DesktopIconSvg id={file.icon} size={34} />
+                </span>
+                <span className="desktop-icon-label">{file.label}</span>
+              </a>
+            );
+          }
+
+          return (
+            <button
+              key={file.id}
+              type="button"
+              className={`desktop-icon ${selectedIcon === file.id ? "is-selected" : ""}`}
+              onClick={() => openWindow(file.id)}
             >
-              <div className="os-card contact-window" style={{ "--i": 0 }}>
-                <header className="card-titlebar">
-                  <span className="pixel-tag">CONTACT.TXT</span>
-                  <span className="pixel-tag muted-tag">DIRECT</span>
-                </header>
+              <span className="desktop-icon-art" aria-hidden="true">
+                <DesktopIconSvg id={file.icon} size={34} />
+              </span>
+              <span className="desktop-icon-label">{file.label}</span>
+            </button>
+          );
+        })}
+      </nav>
 
-                <div className="card-body contact-body">
-                  <h2 className="feed-heading">
-                    Resume &amp; Direct Contact
-                    <span className="blink-cursor" aria-hidden="true">_</span>
-                  </h2>
-                  <p className="contact-lead">
-                    Open to full-stack and backend software engineering roles.
-                    Download the 1-page PDF resume, email directly, or inspect
-                    the source repositories.
-                  </p>
+      {/* Open Windows Layer */}
+      <main id="desktop-workspace" className="windows-layer">
+        {visibleWindows.map((win) => {
+          const meta = FILE_BY_ID[win.id];
+          const project = PROJECT_BY_ID[win.id];
+          return (
+            <Win95Window
+              key={win.id}
+              id={win.id}
+              iconId={meta?.icon || "about"}
+              title={meta?.title || win.id}
+              pathText={meta?.path}
+              statusLeft={
+                project
+                  ? `${project.scope} · ${project.stack.length} technologies`
+                  : "Ready · Click desktop icons to open project demos"
+              }
+              statusRight={project ? project.date : "NHAN_OS 98"}
+              isActive={activeId === win.id}
+              isMaximized={win.maximized}
+              position={win.position}
+              zIndex={win.zIndex}
+              onFocus={() => focusWindow(win.id)}
+              onMove={(x, y) => moveWindow(win.id, x, y)}
+              onMinimize={() => minimizeWindow(win.id)}
+              onToggleMaximize={() => toggleMaximizeWindow(win.id)}
+              onClose={() => closeWindow(win.id)}
+            >
+              {renderWindowContent(win.id)}
+            </Win95Window>
+          );
+        })}
 
-                  <div className="contact-actions">
-                    <a
-                      href={`mailto:${profile.email}`}
-                      className="os-btn os-btn-primary"
-                    >
-                      <MailIcon />
-                      <span>Email {profile.email}</span>
-                    </a>
+        {windows.every((w) => w.minimized) && (
+          <div className="desktop-empty-hint">
+            <button
+              type="button"
+              className="win95-btn"
+              onClick={() => openWindow("about")}
+            >
+              <DesktopIconSvg id="about" size={16} />
+              <span>Open About_Me.txt</span>
+            </button>
+          </div>
+        )}
+      </main>
 
-                    <button
-                      type="button"
-                      className="os-btn"
-                      onClick={handleCopyEmail}
-                    >
-                      {copiedEmail ? <CheckIcon /> : <CopyIcon />}
-                      <span>
-                        {copiedEmail ? "Email copied" : "Copy email address"}
-                      </span>
-                    </button>
+      {/* Bottom-Left Mini Pixel Status HUD */}
+      <aside className="pixel-status-hud" aria-label="System status HUD">
+        <div className="hud-top-row">
+          <span className="hud-track-label">♪ NHAN_OS · 98</span>
+          <button
+            type="button"
+            className="hud-reboot-btn"
+            onClick={() => setBooting(true)}
+            title="Replay retro OS boot animation"
+          >
+            BOOT ↻
+          </button>
+        </div>
+        <div className="hud-bar-row">
+          <span className="hud-lv">BUILDS</span>
+          <div className="hud-blocks" aria-hidden="true">
+            <span className="hud-blk is-on" />
+            <span className="hud-blk is-on" />
+            <span className="hud-blk is-on" />
+            <span className="hud-blk is-on" />
+          </div>
+          <span className="hud-score">✦ {sparkles}</span>
+        </div>
+      </aside>
 
-                    <a
-                      href={profile.resume}
-                      download
-                      className="os-btn os-btn-warm"
-                    >
-                      <DownloadIcon />
-                      <span>Download PDF resume</span>
-                    </a>
-                  </div>
+      {/* Cute Interactive Pixel Cat Mascot */}
+      <PixelMascot activeWindowId={activeId} />
 
-                  <div className="dash-divider" aria-hidden="true" />
+      {/* Classic Start Menu */}
+      {startOpen && (
+        <div
+          className="win95-startmenu"
+          role="menu"
+          aria-label="Start menu"
+        >
+          <div className="startmenu-banner" aria-hidden="true">
+            <span>NHAN_OS 98</span>
+          </div>
+          <div className="startmenu-items">
+            <div className="startmenu-section-label">Projects</div>
+            {projects.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                role="menuitem"
+                className="startmenu-item"
+                onClick={() => openWindow(p.id)}
+              >
+                <DesktopIconSvg id={p.id} size={18} />
+                <span>{FILE_BY_ID[p.id]?.label}</span>
+              </button>
+            ))}
 
-                  <dl className="contact-meta">
-                    <div>
-                      <dt>Location</dt>
-                      <dd>{profile.location}</dd>
-                    </div>
-                    <div>
-                      <dt>GitHub</dt>
-                      <dd>
-                        <a
-                          href={profile.github}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-link"
-                        >
-                          github.com/ttnhan227
-                        </a>
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>LinkedIn</dt>
-                      <dd>
-                        <a
-                          href={profile.linkedin}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-link"
-                        >
-                          linkedin.com/in/trantrongnhan
-                        </a>
-                      </dd>
-                    </div>
-                  </dl>
-                </div>
-              </div>
-            </section>
-          )}
-        </main>
-      </div>
+            <div className="startmenu-sep" aria-hidden="true" />
 
-      {/* Footer Status Strip */}
-      <footer className="os-footer">
-        <div className="os-footer-inner">
-          <span>{profile.name} · {profile.location}</span>
-          <span className="footer-right">
-            <span className="pixel-tag">4 VERIFIED BUILDS ✦</span>
+            {["about", "skills", "contact"].map((id) => (
+              <button
+                key={id}
+                type="button"
+                role="menuitem"
+                className="startmenu-item"
+                onClick={() => openWindow(id)}
+              >
+                <DesktopIconSvg id={id} size={18} />
+                <span>{FILE_BY_ID[id]?.label}</span>
+              </button>
+            ))}
+
+            <div className="startmenu-sep" aria-hidden="true" />
+
+            <a
+              href={profile.resume}
+              download
+              role="menuitem"
+              className="startmenu-item"
+              onClick={() => setStartOpen(false)}
+            >
+              <DesktopIconSvg id="resume" size={18} />
+              <span>Download Resume.pdf</span>
+            </a>
+          </div>
+        </div>
+      )}
+
+      {/* Classic Windows 95 Bottom Taskbar */}
+      <footer className="win95-taskbar">
+        <button
+          type="button"
+          className={`win95-btn win95-start-btn ${startOpen ? "is-pressed" : ""}`}
+          aria-expanded={startOpen}
+          aria-haspopup="menu"
+          onClick={() => setStartOpen((v) => !v)}
+        >
+          <WinStartLogo />
+          <span>Start</span>
+        </button>
+
+        <div className="taskbar-divider" aria-hidden="true" />
+
+        <div className="taskbar-windows" aria-label="Open windows">
+          {windows.map((win) => {
+            const meta = FILE_BY_ID[win.id];
+            const pressed = !win.minimized && activeId === win.id;
+            return (
+              <button
+                key={win.id}
+                type="button"
+                className={`win95-btn taskbar-win-btn ${pressed ? "is-pressed" : ""}`}
+                onClick={() => handleTaskbarClick(win)}
+              >
+                <DesktopIconSvg id={meta?.icon || "about"} size={16} />
+                <span className="taskbar-win-label">{meta?.label || win.id}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="taskbar-tray">
+          <span className="tray-eq" aria-hidden="true">
+            <span className="tray-eq-bar b1" />
+            <span className="tray-eq-bar b2" />
+            <span className="tray-eq-bar b3" />
+            <span className="tray-eq-bar b4" />
           </span>
+          <button
+            type="button"
+            className="tray-theme-btn"
+            onClick={handleToggleTheme}
+            aria-label={
+              renderedScheme === "dark"
+                ? "Switch to light theme"
+                : "Switch to dark theme"
+            }
+            title="Toggle Light / Dark theme"
+          >
+            {renderedScheme === "dark" ? <SunIcon /> : <MoonIcon />}
+          </button>
+          <span className="tray-pulse" aria-hidden="true" />
+          <span className="tray-clock">{clock}</span>
         </div>
       </footer>
+
+      {booting && <BootScreen onDone={handleBootDone} />}
 
       <LightboxDialog
         image={lightboxImage}
