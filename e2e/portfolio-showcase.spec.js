@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("loads above-the-fold Retro OS portfolio with all 4 flagship projects and real links", async ({
+test("loads above-the-fold Retro OS blog portfolio with all 4 flagship projects and real links", async ({
   page,
 }) => {
   const errors = [];
@@ -32,13 +32,23 @@ test("loads above-the-fold Retro OS portfolio with all 4 flagship projects and r
     ).toBeVisible();
   }
 
+  // Test blog category filter pills
+  await page.getByRole("button", { name: /QA & Tooling/ }).click();
+  await expect(projectArticles).toHaveCount(1);
+  await expect(
+    page.getByRole("heading", { name: "Recon QA", level: 3 }),
+  ).toBeVisible();
+
+  await page.getByRole("button", { name: /All posts/ }).click();
+  await expect(projectArticles).toHaveCount(4);
+
   expect(
     requests.filter((u) => /phaser|village|tilesets|maps\//.test(u)),
   ).toEqual([]);
   expect(errors).toEqual([]);
 });
 
-test("OS workspace tabs switch by click and keyboard and jump back from skill proof", async ({
+test("OS directory tabs switch by click and keyboard and jump back from skill proof", async ({
   page,
 }) => {
   await page.goto("/");
@@ -49,20 +59,22 @@ test("OS workspace tabs switch by click and keyboard and jump back from skill pr
 
   await skillsTab.click();
   await expect(
-    page.getByRole("heading", { name: "Skills & Project Proof", level: 2 }),
+    page.getByRole("heading", { name: /Skills & Project Proof/, level: 2 }),
   ).toBeVisible();
 
-  await skillsTab.press("ArrowRight");
+  await skillsTab.press("ArrowDown");
   await expect(historyTab).toHaveAttribute("aria-selected", "true");
   await expect(
-    page.getByRole("heading", { name: "Education & Project History", level: 2 }),
+    page.getByRole("heading", { name: /Education & Project History/, level: 2 }),
   ).toBeVisible();
-  await expect(page.getByText("Distinction · 84.25/100")).toBeVisible();
+  await expect(
+    page.getByText("Distinction · 84.25/100", { exact: true }),
+  ).toBeVisible();
 
-  await historyTab.press("ArrowRight");
+  await historyTab.press("ArrowDown");
   await expect(contactTab).toHaveAttribute("aria-selected", "true");
   await expect(
-    page.getByRole("heading", { name: "Resume & Direct Contact", level: 2 }),
+    page.getByRole("heading", { name: /Resume & Direct Contact/, level: 2 }),
   ).toBeVisible();
 
   await skillsTab.click();
@@ -169,7 +181,7 @@ test("zero horizontal overflow and >=42px touch targets across mobile and deskto
 
     const minTargetHeight = await page.evaluate(() => {
       const controls = Array.from(
-        document.querySelectorAll(".os-btn, .os-tab, .jump-pill, .gallery-tab"),
+        document.querySelectorAll(".os-btn, .dir-row, .filter-pill, .gallery-tab"),
       );
       return Math.min(
         ...controls.map((el) => Math.round(el.getBoundingClientRect().height)),

@@ -10,14 +10,25 @@ import {
   MoonIcon,
   SunIcon,
 } from "./components/Icons";
+import {
+  PixelSectionIcon,
+  PixelWorkstationIcon,
+} from "./components/PixelIcons";
 import LightboxDialog from "./components/LightboxDialog";
 import ProjectCard from "./components/ProjectCard";
 
 const TABS = [
-  { id: "projects", index: "01", label: "Projects" },
-  { id: "skills", index: "02", label: "Skills" },
-  { id: "history", index: "03", label: "History" },
-  { id: "contact", index: "04", label: "Contact" },
+  { id: "projects", index: "01", label: "Devlog & Projects", short: "Projects", subtitle: "4 featured builds" },
+  { id: "skills", index: "02", label: "Skills & Proof", short: "Skills", subtitle: "Verified stack" },
+  { id: "history", index: "03", label: "Timeline & Edu", short: "History", subtitle: "2023–2026 log" },
+  { id: "contact", index: "04", label: "Resume & Contact", short: "Contact", subtitle: "CV & direct links" },
+];
+
+const CATEGORIES = [
+  { id: "all", label: "All posts", count: projects.length },
+  { id: "desktop", label: "Desktop & Systems", count: projects.filter((p) => p.category === "desktop").length },
+  { id: "qa", label: "QA & Tooling", count: projects.filter((p) => p.category === "qa").length },
+  { id: "fullstack", label: "Full-Stack & Mobile", count: projects.filter((p) => p.category === "fullstack").length },
 ];
 
 function getSystemScheme() {
@@ -48,6 +59,7 @@ function applySchemeMeta(stored) {
 
 export default function App() {
   const [activeTab, setActiveTab] = useState("projects");
+  const [activeCategory, setActiveCategory] = useState("all");
   const [renderedScheme, setRenderedScheme] = useState(getResolvedScheme);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedCmd, setCopiedCmd] = useState(null);
@@ -55,6 +67,11 @@ export default function App() {
 
   const emailTimer = useRef(null);
   const cmdTimer = useRef(null);
+
+  const filteredProjects =
+    activeCategory === "all"
+      ? projects
+      : projects.filter((p) => p.category === activeCategory);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-color-scheme: dark)");
@@ -125,8 +142,8 @@ export default function App() {
   const handleTabKeyDown = (e, idx) => {
     const count = TABS.length;
     let next = -1;
-    if (e.key === "ArrowRight") next = (idx + 1) % count;
-    else if (e.key === "ArrowLeft") next = (idx - 1 + count) % count;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (idx + 1) % count;
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (idx - 1 + count) % count;
     else if (e.key === "Home") next = 0;
     else if (e.key === "End") next = count - 1;
     if (next !== -1) {
@@ -139,6 +156,7 @@ export default function App() {
   };
 
   const jumpToProject = (projectId) => {
+    setActiveCategory("all");
     setActiveTab("projects");
     requestAnimationFrame(() => {
       const target = document.getElementById(projectId);
@@ -150,24 +168,36 @@ export default function App() {
 
   return (
     <div className="os-desktop">
+      {/* Subtle ambient drifting pixel motifs on desktop wallpaper */}
+      <div className="ambient-pixels" aria-hidden="true">
+        <span className="ambient-spark s1">✦</span>
+        <span className="ambient-spark s2">+</span>
+        <span className="ambient-spark s3">◇</span>
+        <span className="ambient-spark s4">✦</span>
+        <span className="ambient-spark s5">+</span>
+      </div>
+
       <a href="#main-workspace" className="skip-link">
         Skip to main content
       </a>
 
-      <div className="os-window">
-        {/* Retro OS Titlebar */}
-        <header className="os-titlebar">
-          <div className="os-titlebar-left">
+      {/* Top Retro OS Menubar */}
+      <header className="os-topbar">
+        <div className="os-topbar-inner">
+          <div className="os-topbar-left">
             <span className="os-dots" aria-hidden="true">
               <span className="os-dot os-dot-red" />
               <span className="os-dot os-dot-yellow" />
               <span className="os-dot os-dot-green" />
             </span>
-            <span className="os-window-name">NHAN_OS // PORTFOLIO.EXE</span>
+            <span className="os-window-name">NHAN_OS // DEVLOG.EXE</span>
           </div>
 
-          <div className="os-titlebar-right">
-            <span className="os-location-pill">{profile.location}</span>
+          <div className="os-topbar-right">
+            <span className="status-chip">
+              <span className="status-pulse" aria-hidden="true" />
+              <span>OPEN TO ROLES</span>
+            </span>
             <button
               type="button"
               className="os-btn os-btn-sm os-theme-btn"
@@ -179,120 +209,210 @@ export default function App() {
               }
             >
               {renderedScheme === "dark" ? <SunIcon /> : <MoonIcon />}
-              <span className="os-theme-label">
-                {renderedScheme === "dark" ? "Light" : "Dark"}
+              <span>{renderedScheme === "dark" ? "Light" : "Dark"}</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Two-Column Retro OS Blog Layout */}
+      <div className="blog-layout">
+        {/* Left Sticky Sidebar */}
+        <aside className="blog-sidebar" aria-label="Author profile and directory">
+          {/* Author Profile Card Window */}
+          <section className="os-card profile-card" style={{ "--i": 0 }}>
+            <header className="card-titlebar">
+              <span className="pixel-tag">ABOUT_ME.SYS</span>
+              <span className="os-dots os-dots-sm" aria-hidden="true">
+                <span className="os-dot os-dot-red" />
+                <span className="os-dot os-dot-yellow" />
+                <span className="os-dot os-dot-green" />
               </span>
-            </button>
-          </div>
-        </header>
+            </header>
 
-        {/* Recruiter-First Hero Band */}
-        <section className="os-hero" aria-label="Developer overview">
-          <div className="os-hero-main">
-            <h1 className="os-hero-name">{profile.name}</h1>
-            <p className="os-hero-role">
-              {profile.role} · {profile.focus}
-            </p>
-            <p className="os-hero-summary">{profile.summary}</p>
-          </div>
+            <div className="card-body">
+              <div className="author-badge-row">
+                <div className="author-avatar" aria-hidden="true">
+                  <PixelWorkstationIcon />
+                </div>
+                <div className="author-identity">
+                  <h1 className="author-name">{profile.name}</h1>
+                  <p className="author-role">{profile.role}</p>
+                  <p className="author-loc">{profile.location}</p>
+                </div>
+              </div>
 
-          <div className="os-hero-actions">
-            <a
-              href={profile.resume}
-              download
-              className="os-btn os-btn-primary"
-            >
-              <DownloadIcon />
-              <span>Download CV</span>
-            </a>
+              <p className="author-bio">{profile.summary}</p>
 
-            <button
-              type="button"
-              className="os-btn"
-              onClick={handleCopyEmail}
-              aria-label="Copy email address"
-            >
-              {copiedEmail ? <CheckIcon /> : <CopyIcon />}
-              <span>{copiedEmail ? "Email copied" : "Copy email"}</span>
-            </button>
-
-            <a
-              href={profile.github}
-              target="_blank"
-              rel="noreferrer"
-              className="os-btn"
-            >
-              <span>GitHub</span>
-              <ExternalIcon />
-            </a>
-
-            <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="os-btn"
-            >
-              <span>LinkedIn</span>
-              <ExternalIcon />
-            </a>
-          </div>
-        </section>
-
-        {/* Sticky OS Workspace Tab Bar */}
-        <nav className="os-tabbar" aria-label="Portfolio sections">
-          <div className="os-tablist" role="tablist">
-            {TABS.map((tab, idx) => {
-              const selected = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  id={`tab-${tab.id}`}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  aria-controls={`panel-${tab.id}`}
-                  tabIndex={selected ? 0 : -1}
-                  className={`os-tab ${selected ? "is-active" : ""}`}
-                  onClick={() => setActiveTab(tab.id)}
-                  onKeyDown={(e) => handleTabKeyDown(e, idx)}
+              <div className="author-cta-grid">
+                <a
+                  href={profile.resume}
+                  download
+                  className="os-btn os-btn-primary"
                 >
-                  <span className="pixel-tag os-tab-num">{tab.index}</span>
-                  <span>{tab.label}</span>
-                  {tab.id === "projects" && (
-                    <span className="os-tab-count">{projects.length}</span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </nav>
+                  <DownloadIcon />
+                  <span>Download CV</span>
+                </a>
 
-        {/* Active Workspace Content */}
-        <main id="main-workspace" className="os-workspace">
+                <button
+                  type="button"
+                  className="os-btn"
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address"
+                >
+                  {copiedEmail ? <CheckIcon /> : <CopyIcon />}
+                  <span>{copiedEmail ? "Copied!" : "Copy email"}</span>
+                </button>
+
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="os-btn os-btn-sky"
+                >
+                  <span>GitHub</span>
+                  <ExternalIcon />
+                </a>
+
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="os-btn os-btn-sky"
+                >
+                  <span>LinkedIn</span>
+                  <ExternalIcon />
+                </a>
+              </div>
+            </div>
+          </section>
+
+          {/* Directory Navigation Window (ii-nya.com style icon rows) */}
+          <nav className="os-card directory-card" aria-label="Portfolio sections" style={{ "--i": 1 }}>
+            <header className="card-titlebar">
+              <span className="pixel-tag">DIRECTORY.DIR</span>
+              <span className="pixel-tag muted-tag">4 SECTORS</span>
+            </header>
+
+            <div className="directory-list" role="tablist" aria-orientation="vertical">
+              {TABS.map((tab, idx) => {
+                const selected = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    id={`tab-${tab.id}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    aria-controls={`panel-${tab.id}`}
+                    tabIndex={selected ? 0 : -1}
+                    className={`dir-row ${selected ? "is-active" : ""}`}
+                    onClick={() => setActiveTab(tab.id)}
+                    onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                  >
+                    <span className="dir-icon-box" aria-hidden="true">
+                      <PixelSectionIcon kind={tab.id} />
+                    </span>
+                    <span className="dir-text">
+                      <span className="dir-label">{tab.short}</span>
+                      <span className="dir-sub">{tab.subtitle}</span>
+                    </span>
+                    <span className="dir-go" aria-hidden="true">
+                      {selected ? "▶ ON" : "▶ GO"}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </nav>
+
+          {/* Mini Retro Dev HUD Widget (inspired by ii-nya.com bottom-left HUD) */}
+          <section className="os-card hud-card" aria-label="Active workspace status" style={{ "--i": 2 }}>
+            <header className="card-titlebar">
+              <span className="pixel-tag">NOW_BUILDING.LOG</span>
+              <span className="eq-bars" aria-hidden="true">
+                <span className="eq-bar b1" />
+                <span className="eq-bar b2" />
+                <span className="eq-bar b3" />
+                <span className="eq-bar b4" />
+                <span className="eq-bar b5" />
+                <span className="eq-bar b6" />
+              </span>
+            </header>
+
+            <div className="card-body hud-body">
+              <div className="hud-track-row">
+                <span className="pixel-tag hud-badge">ACTIVE</span>
+                <span className="hud-track-text">Groundwork · Recon QA · Tenvora</span>
+              </div>
+              <div className="hud-stat-row">
+                <span className="hud-stat-label">SHIPPED</span>
+                <div className="hud-meter" aria-hidden="true">
+                  <span className="hud-meter-fill" />
+                </div>
+                <span className="pixel-tag hud-stat-val">4/4</span>
+              </div>
+              <p className="hud-footnote">
+                FPT Academy Distinction · 84.25/100
+              </p>
+            </div>
+          </section>
+        </aside>
+
+        {/* Right Main Blog Feed */}
+        <main id="main-workspace" className="blog-feed">
           {activeTab === "projects" && (
             <section
               id="panel-projects"
               role="tabpanel"
               aria-labelledby="tab-projects"
-              className="os-panel"
+              className="feed-section"
             >
-              <div className="panel-toolbar">
-                <h2 className="panel-heading">Selected Engineering Work</h2>
-                <div className="project-jump-bar" aria-label="Jump to project">
-                  {projects.map((p) => (
-                    <a key={p.id} href={`#${p.id}`} className="jump-pill">
-                      <span className="pixel-tag">{p.index}</span>
-                      <span>{p.title}</span>
-                    </a>
-                  ))}
+              {/* Pinned Blog Banner & Category Filter */}
+              <div className="os-card feed-banner" style={{ "--i": 0 }}>
+                <header className="card-titlebar">
+                  <span className="pixel-tag">DEVLOG // PINNED</span>
+                  <span className="pixel-tag muted-tag">
+                    {filteredProjects.length} ENTRIES
+                  </span>
+                </header>
+                <div className="card-body feed-banner-body">
+                  <h2 className="feed-heading">
+                    Engineering Devlog &amp; Projects
+                    <span className="blink-cursor" aria-hidden="true">_</span>
+                  </h2>
+                  <p className="feed-intro">
+                    Build notes, real screenshots, and source code from native Windows utilities,
+                    open-source QA tooling, and full-stack web &amp; mobile systems.
+                  </p>
+
+                  <div className="filter-pills" role="group" aria-label="Filter projects by category">
+                    {CATEGORIES.map((cat) => {
+                      const active = activeCategory === cat.id;
+                      return (
+                        <button
+                          key={cat.id}
+                          type="button"
+                          className={`filter-pill ${active ? "is-active" : ""}`}
+                          aria-pressed={active}
+                          onClick={() => setActiveCategory(cat.id)}
+                        >
+                          <span>{cat.label}</span>
+                          <span className="filter-count">{cat.count}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
 
-              <div className="projects-stack">
-                {projects.map((project) => (
+              {/* Blog Post Feed */}
+              <div className="posts-feed">
+                {filteredProjects.map((project, idx) => (
                   <ProjectCard
                     key={project.id}
                     project={project}
+                    index={idx + 1}
                     copiedCmd={copiedCmd}
                     onCopyCommand={handleCopyCommand}
                     onOpenLightbox={setLightboxImage}
@@ -307,25 +427,36 @@ export default function App() {
               id="panel-skills"
               role="tabpanel"
               aria-labelledby="tab-skills"
-              className="os-panel"
+              className="feed-section"
             >
-              <div className="panel-toolbar">
-                <h2 className="panel-heading">Skills &amp; Project Proof</h2>
-                <p className="panel-lead">
-                  Every technology listed below is backed by shipped source code
-                  in the projects tab.
-                </p>
+              <div className="os-card feed-banner" style={{ "--i": 0 }}>
+                <header className="card-titlebar">
+                  <span className="pixel-tag">SKILLS // VERIFIED</span>
+                  <span className="pixel-tag muted-tag">4 DOMAINS</span>
+                </header>
+                <div className="card-body feed-banner-body">
+                  <h2 className="feed-heading">
+                    Skills &amp; Project Proof
+                    <span className="blink-cursor" aria-hidden="true">_</span>
+                  </h2>
+                  <p className="feed-intro">
+                    Every technology listed below is tied directly to shipped source code in the devlog.
+                  </p>
+                </div>
               </div>
 
               <div className="skills-grid">
                 {skills.map((group, idx) => (
-                  <article key={group.name} className="sub-window skill-card">
-                    <header className="sub-titlebar">
-                      <span className="pixel-tag">0{idx + 1}</span>
-                      <h3 className="sub-title">{group.name}</h3>
+                  <article
+                    key={group.name}
+                    className="os-card skill-card"
+                    style={{ "--i": idx + 1 }}
+                  >
+                    <header className="card-titlebar">
+                      <span className="pixel-tag">0{idx + 1} // {group.name}</span>
                     </header>
 
-                    <div className="sub-body">
+                    <div className="card-body">
                       <ul className="skill-tools">
                         {group.tools.map((tool) => (
                           <li key={tool} className="tool-chip">
@@ -333,6 +464,8 @@ export default function App() {
                           </li>
                         ))}
                       </ul>
+
+                      <div className="dash-divider" aria-hidden="true" />
 
                       <div className="proof-row">
                         <span className="proof-label">Verified in:</span>
@@ -345,7 +478,7 @@ export default function App() {
                               <button
                                 key={title}
                                 type="button"
-                                className="proof-btn"
+                                className="os-btn os-btn-sm proof-btn"
                                 onClick={() =>
                                   match && jumpToProject(match.id)
                                 }
@@ -368,34 +501,47 @@ export default function App() {
               id="panel-history"
               role="tabpanel"
               aria-labelledby="tab-history"
-              className="os-panel"
+              className="feed-section"
             >
-              <div className="panel-toolbar">
-                <h2 className="panel-heading">Education &amp; Project History</h2>
-                <p className="panel-lead">
-                  Academic foundations and chronological build log.
-                </p>
+              <div className="os-card feed-banner" style={{ "--i": 0 }}>
+                <header className="card-titlebar">
+                  <span className="pixel-tag">ARCHIVE // 2023–2026</span>
+                  <span className="pixel-tag muted-tag">{timeline.length} LOGS</span>
+                </header>
+                <div className="card-body feed-banner-body">
+                  <h2 className="feed-heading">
+                    Education &amp; Project History
+                    <span className="blink-cursor" aria-hidden="true">_</span>
+                  </h2>
+                  <p className="feed-intro">
+                    Academic foundations and chronological engineering milestones.
+                  </p>
+                </div>
               </div>
 
               <div className="timeline-list">
-                {timeline.map((item) => (
-                  <article key={item.title} className="sub-window timeline-card">
-                    <header className="sub-titlebar timeline-bar">
+                {timeline.map((item, idx) => (
+                  <article
+                    key={item.title}
+                    className="os-card timeline-card"
+                    style={{ "--i": idx + 1 }}
+                  >
+                    <header className="card-titlebar">
                       <span className="timeline-date">{item.date}</span>
                       {item.badge && (
                         <span className="distinction-pill">{item.badge}</span>
                       )}
                     </header>
-                    <div className="sub-body">
+                    <div className="card-body">
                       <h3 className="timeline-title">{item.title}</h3>
                       <p className="timeline-text">{item.text}</p>
                       {item.projectId && (
                         <button
                           type="button"
-                          className="os-btn os-btn-sm timeline-jump"
+                          className="os-btn os-btn-sm os-btn-sky timeline-jump"
                           onClick={() => jumpToProject(item.projectId)}
                         >
-                          Inspect project
+                          Read devlog entry ▶
                         </button>
                       )}
                     </div>
@@ -410,19 +556,23 @@ export default function App() {
               id="panel-contact"
               role="tabpanel"
               aria-labelledby="tab-contact"
-              className="os-panel"
+              className="feed-section"
             >
-              <div className="sub-window contact-window">
-                <header className="sub-titlebar">
-                  <span className="pixel-tag">04</span>
-                  <h2 className="sub-title">Resume &amp; Direct Contact</h2>
+              <div className="os-card contact-window" style={{ "--i": 0 }}>
+                <header className="card-titlebar">
+                  <span className="pixel-tag">CONTACT.TXT</span>
+                  <span className="pixel-tag muted-tag">DIRECT</span>
                 </header>
 
-                <div className="sub-body contact-body">
+                <div className="card-body contact-body">
+                  <h2 className="feed-heading">
+                    Resume &amp; Direct Contact
+                    <span className="blink-cursor" aria-hidden="true">_</span>
+                  </h2>
                   <p className="contact-lead">
                     Open to full-stack and backend software engineering roles.
-                    Download the 1-page PDF resume, email directly, or review
-                    the repositories.
+                    Download the 1-page PDF resume, email directly, or inspect
+                    the source repositories.
                   </p>
 
                   <div className="contact-actions">
@@ -448,12 +598,14 @@ export default function App() {
                     <a
                       href={profile.resume}
                       download
-                      className="os-btn"
+                      className="os-btn os-btn-warm"
                     >
                       <DownloadIcon />
                       <span>Download PDF resume</span>
                     </a>
                   </div>
+
+                  <div className="dash-divider" aria-hidden="true" />
 
                   <dl className="contact-meta">
                     <div>
@@ -492,22 +644,17 @@ export default function App() {
             </section>
           )}
         </main>
-
-        {/* Retro OS Status Bar */}
-        <footer className="os-statusbar">
-          <div className="statusbar-left">
-            <span className="status-indicator" aria-hidden="true" />
-            <span>READY · 4 VERIFIED PROJECTS</span>
-          </div>
-          <div className="statusbar-right">
-            <span>{profile.name}</span>
-            <span aria-hidden="true">·</span>
-            <a href={profile.resume} download className="status-link">
-              CV.PDF
-            </a>
-          </div>
-        </footer>
       </div>
+
+      {/* Footer Status Strip */}
+      <footer className="os-footer">
+        <div className="os-footer-inner">
+          <span>{profile.name} · {profile.location}</span>
+          <span className="footer-right">
+            <span className="pixel-tag">4 VERIFIED BUILDS ✦</span>
+          </span>
+        </div>
+      </footer>
 
       <LightboxDialog
         image={lightboxImage}

@@ -7,9 +7,11 @@ import {
   ExternalIcon,
   TerminalIcon,
 } from "./Icons";
+import { PixelProjectIcon } from "./PixelIcons";
 
 export default function ProjectCard({
   project,
+  index,
   copiedCmd,
   onCopyCommand,
   onOpenLightbox,
@@ -34,148 +36,176 @@ export default function ProjectCard({
   };
 
   return (
-    <article id={project.id} className="project-window">
-      <header className="project-titlebar">
-        <div className="project-titlebar-left">
-          <span className="pixel-tag project-index">{project.index}</span>
-          <span className="project-kind">{project.kind}</span>
+    <article
+      id={project.id}
+      className="blog-post-card project-window"
+      style={{ "--i": index }}
+    >
+      <header className="post-titlebar">
+        <div className="post-titlebar-left">
+          <span className="os-dots" aria-hidden="true">
+            <span className="os-dot os-dot-red" />
+            <span className="os-dot os-dot-yellow" />
+            <span className="os-dot os-dot-green" />
+          </span>
+          <span className="pixel-tag post-file-tag">
+            LOG_{project.index}.MD
+          </span>
+          <span className="post-date-pill">{project.date}</span>
         </div>
-        <span className="project-scope">{project.scope}</span>
+        <span className="post-category-badge">{project.categoryLabel}</span>
       </header>
 
-      <div className="project-body">
-        <div className="project-grid">
-          <div className="project-details">
-            <h3 className="project-name">{project.title}</h3>
-            <p className="project-summary">{project.summary}</p>
-            <p className="project-description">{project.description}</p>
+      <div className="post-inner">
+        <div className="post-header-row">
+          <div className="px-icon-box" aria-hidden="true">
+            <PixelProjectIcon id={project.id} />
+          </div>
+          <div className="post-heading-group">
+            <div className="post-meta-line">
+              <span className="post-kind">{project.kind}</span>
+              <span aria-hidden="true">·</span>
+              <span className="post-scope">{project.scope}</span>
+            </div>
+            <h3 className="post-title">{project.title}</h3>
+            <p className="post-tagline">{project.summary}</p>
+          </div>
+        </div>
 
-            {project.command && (
-              <div className="install-strip">
-                <span className="install-prompt" aria-hidden="true">
-                  <TerminalIcon />
-                </span>
-                <code className="install-code">{project.command}</code>
+        <div className="dash-divider" aria-hidden="true" />
+
+        <div className="post-media-block">
+          {project.images.length > 1 && (
+            <div
+              className="gallery-tabs"
+              role="tablist"
+              aria-label={`${project.title} screenshots`}
+            >
+              {project.images.map((img, i) => (
                 <button
+                  key={img.image}
                   type="button"
-                  className="os-btn os-btn-sm"
-                  onClick={() => onCopyCommand(project.command)}
-                  aria-label={`Copy command ${project.command}`}
+                  role="tab"
+                  aria-selected={i === activeImageIndex}
+                  tabIndex={i === activeImageIndex ? 0 : -1}
+                  className={`gallery-tab ${i === activeImageIndex ? "is-active" : ""}`}
+                  onClick={() => setActiveImageIndex(i)}
+                  onKeyDown={(e) => handleGalleryKeyDown(e, i)}
                 >
-                  {copiedCmd === project.command ? <CheckIcon /> : <CopyIcon />}
-                  <span>{copiedCmd === project.command ? "Copied" : "Copy"}</span>
+                  <span className="gallery-tab-idx">0{i + 1}</span>
+                  <span>{img.title}</span>
                 </button>
-              </div>
-            )}
-
-            <ul className="project-features">
-              {project.features.map((feature) => (
-                <li key={feature}>{feature}</li>
-              ))}
-            </ul>
-
-            {project.note && (
-              <p className="project-note">
-                <strong>Architecture note:</strong> {project.note}
-              </p>
-            )}
-
-            <div className="stack-row" aria-label={`${project.title} technology stack`}>
-              {project.stack.map((tech) => (
-                <span key={tech} className="stack-chip">
-                  {tech}
-                </span>
               ))}
             </div>
+          )}
 
-            <div className="project-actions">
-              <a
-                href={project.live}
-                target="_blank"
-                rel="noreferrer"
-                className="os-btn os-btn-primary"
-              >
-                <span>{project.liveLabel}</span>
-                <ExternalIcon />
-              </a>
-              <a
-                href={project.repo}
-                target="_blank"
-                rel="noreferrer"
-                className="os-btn"
-              >
-                <span>View source</span>
-                <ExternalIcon />
-              </a>
-              {project.downloads?.map((dl) => (
-                <a
-                  key={dl.href}
-                  href={dl.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="os-btn"
-                >
-                  <DownloadIcon />
-                  <span>{dl.label}</span>
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <div className="project-media">
-            {project.images.length > 1 && (
-              <div
-                className="gallery-tabs"
-                role="tablist"
-                aria-label={`${project.title} screenshots`}
-              >
-                {project.images.map((img, i) => (
-                  <button
-                    key={img.image}
-                    type="button"
-                    role="tab"
-                    aria-selected={i === activeImageIndex}
-                    tabIndex={i === activeImageIndex ? 0 : -1}
-                    className={`gallery-tab ${i === activeImageIndex ? "is-active" : ""}`}
-                    onClick={() => setActiveImageIndex(i)}
-                    onKeyDown={(e) => handleGalleryKeyDown(e, i)}
-                  >
-                    <span className="gallery-tab-idx">0{i + 1}</span>
-                    <span>{img.title}</span>
-                  </button>
-                ))}
-              </div>
-            )}
-
-            <figure className="gallery-stage">
-              <button
-                type="button"
-                className="gallery-trigger"
-                onClick={() => onOpenLightbox(currentImage)}
-                aria-label={`Expand ${project.title} screenshot: ${currentImage.title}`}
-              >
-                <span className="gallery-frame">
-                  <img
-                    src={currentImage.image}
-                    alt={`${project.title} — ${currentImage.title}`}
-                    width={currentImage.width}
-                    height={currentImage.height}
-                    loading="lazy"
-                    decoding="async"
-                    className={`gallery-img ${currentImage.format === "phone" ? "is-phone" : ""}`}
-                  />
-                  <span className="gallery-expand-chip" aria-hidden="true">
-                    <ExpandIcon />
-                    <span>Inspect</span>
-                  </span>
+          <figure className="photo-card">
+            <span className="photo-tape" aria-hidden="true" />
+            <button
+              type="button"
+              className="photo-trigger"
+              onClick={() => onOpenLightbox(currentImage)}
+              aria-label={`Expand ${project.title} screenshot: ${currentImage.title}`}
+            >
+              <span className="photo-frame">
+                <img
+                  src={currentImage.image}
+                  alt={`${project.title} — ${currentImage.title}`}
+                  width={currentImage.width}
+                  height={currentImage.height}
+                  loading="lazy"
+                  decoding="async"
+                  className={`gallery-img ${currentImage.format === "phone" ? "is-phone" : ""}`}
+                />
+                <span className="photo-shine" aria-hidden="true" />
+                <span className="photo-inspect-badge" aria-hidden="true">
+                  <ExpandIcon />
+                  <span>INSPECT</span>
                 </span>
-              </button>
-              <figcaption className="gallery-caption">
-                <strong>{currentImage.title}</strong>
-                {currentImage.caption ? ` — ${currentImage.caption}` : ""}
-              </figcaption>
-            </figure>
+              </span>
+            </button>
+            <figcaption className="photo-caption">
+              <strong>{currentImage.title}</strong>
+              {currentImage.caption ? ` — ${currentImage.caption}` : ""}
+            </figcaption>
+          </figure>
+        </div>
+
+        <p className="post-body-copy">{project.description}</p>
+
+        {project.command && (
+          <div className="install-strip">
+            <span className="install-prompt" aria-hidden="true">
+              <TerminalIcon />
+            </span>
+            <code className="install-code">{project.command}</code>
+            <button
+              type="button"
+              className="os-btn os-btn-sm"
+              onClick={() => onCopyCommand(project.command)}
+              aria-label={`Copy command ${project.command}`}
+            >
+              {copiedCmd === project.command ? <CheckIcon /> : <CopyIcon />}
+              <span>{copiedCmd === project.command ? "Copied" : "Copy"}</span>
+            </button>
           </div>
+        )}
+
+        <div className="post-notes-box">
+          <h4 className="post-notes-title">Engineering Notes</h4>
+          <ul className="post-features">
+            {project.features.map((feature) => (
+              <li key={feature}>{feature}</li>
+            ))}
+          </ul>
+          {project.note && (
+            <p className="post-arch-note">
+              <strong>Architecture note:</strong> {project.note}
+            </p>
+          )}
+        </div>
+
+        <div className="stack-row" aria-label={`${project.title} technology stack`}>
+          {project.stack.map((tech) => (
+            <span key={tech} className="stack-chip">
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        <div className="dash-divider" aria-hidden="true" />
+
+        <div className="post-actions">
+          <a
+            href={project.live}
+            target="_blank"
+            rel="noreferrer"
+            className="os-btn os-btn-primary"
+          >
+            <span>{project.liveLabel}</span>
+            <ExternalIcon />
+          </a>
+          <a
+            href={project.repo}
+            target="_blank"
+            rel="noreferrer"
+            className="os-btn os-btn-sky"
+          >
+            <span>View source</span>
+            <ExternalIcon />
+          </a>
+          {project.downloads?.map((dl) => (
+            <a
+              key={dl.href}
+              href={dl.href}
+              target="_blank"
+              rel="noreferrer"
+              className="os-btn os-btn-warm"
+            >
+              <DownloadIcon />
+              <span>{dl.label}</span>
+            </a>
+          ))}
         </div>
       </div>
     </article>

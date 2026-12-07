@@ -2,6 +2,9 @@ export const projects = [
   {
     id: "groundwork",
     index: "01",
+    date: "Jun 2026",
+    category: "desktop",
+    categoryLabel: "Desktop & Systems",
     title: "Groundwork",
     kind: "Windows Desktop · Storage & Diagnostics",
     scope: "Personal project",
@@ -71,6 +74,9 @@ export const projects = [
   {
     id: "recon-qa",
     index: "02",
+    date: "Aug 2026",
+    category: "qa",
+    categoryLabel: "QA & Tooling",
     title: "Recon QA",
     kind: "Python Package · Automated API & Browser QA",
     scope: "Personal open-source package",
@@ -110,6 +116,9 @@ export const projects = [
   {
     id: "tenvora",
     index: "03",
+    date: "Mar 2026",
+    category: "fullstack",
+    categoryLabel: "Full-Stack & Mobile",
     title: "Tenvora",
     kind: "Web + Mobile · Bilingual Business Ledger",
     scope: "Personal project",
@@ -170,6 +179,9 @@ export const projects = [
   {
     id: "logiflow",
     index: "04",
+    date: "Oct 2025",
+    category: "fullstack",
+    categoryLabel: "Full-Stack & Mobile",
     title: "LogiFlow",
     kind: "Web + Mobile · Logistics & Dispatch",
     scope: "Academic team project (4 members) · Team Lead, Backend & Auth",
