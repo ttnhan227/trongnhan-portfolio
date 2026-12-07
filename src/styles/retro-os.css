@@ -1238,11 +1238,11 @@ body {
   box-shadow: 3px 3px 0 var(--shadow-ink);
 }
 
+/* Screenshots & Specs: full-width screenshot stage on top so captures are readable without clicking */
 .win-project-split {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: 1.1rem;
-  align-items: start;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.9rem;
 }
 
 .win-project-left {
@@ -1391,13 +1391,13 @@ body {
   border: 2px solid var(--border-ink);
   border-radius: 5px;
   overflow: hidden;
-  aspect-ratio: 16 / 9.8;
+  aspect-ratio: 16 / 10;
 }
 
 .gallery-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 
